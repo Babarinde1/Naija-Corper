@@ -1,0 +1,1567 @@
+{
+  "documents": [
+    {
+      "id": "nysc-overview-01",
+      "title": "What Is NYSC: History, Purpose, Eligibility and Service Structure",
+      "issuingOrganisation": "NYSC Public Information Summary",
+      "sourceUrl": "https://www.nysc.gov.ng/",
+      "documentType": "official_handbook",
+      "topic": "ppa_service_year",
+      "publicationDate": null,
+      "effectiveDate": null,
+      "lastVerifiedAt": "2026-12-24",
+      "version": "2.0",
+      "status": "active",
+      "summary": "Comprehensive overview of the National Youth Service Corps (NYSC), including its 1973 founding history, national unity mission, objectives, eligibility and exemption rules, four cardinal stages, duration, and key acronyms.",
+      "rawContent": "## What NYSC Is and Why It Was Established\nThe National Youth Service Corps (NYSC) is a mandatory one-year national service programme for eligible Nigerian graduates of accredited tertiary institutions. It was established on 22 May 1973 by Decree No. 24 (now governed by the NYSC Act, Cap N84, Laws of the Federation of Nigeria 2004) under the administration of General Yakubu Gowon. Created in the aftermath of the Nigerian Civil War, the scheme was designed to heal national divisions and involve Nigerian youths in nation-building, reconciliation, reconstruction, and national unity.\n\n## Core Mission and Objectives\nThe central purpose of NYSC is to foster common ties among Nigerian youths and promote unity across ethnic, religious, and regional lines. Its key objectives include inculcating discipline and leadership values, encouraging graduates to serve in states other than their states of origin to experience Nigeria's cultural diversity, supporting rural and community development, equipping young people with practical entrepreneurship skills through SAED, and contributing skilled manpower to schools, healthcare centres, public agencies, and local enterprises.\n\n## Duration, Eligibility and Exemptions\nFull NYSC service lasts 12 months (one year). Participation is generally mandatory for full-time Nigerian graduates (degree or HND holders) from accredited universities, polytechnics, and monotechnics who are under 30 years of age at the date of graduation, whether trained inside Nigeria or abroad. Graduates who were over 30 years old at graduation, or who meet other statutory categories under the NYSC Act such as specified military or paramilitary service, qualify for a Certificate of Exemption. Part-time, distance-learning, and sandwich graduates generally receive a Letter of Exclusion instead of deploying to camp. Exact current eligibility decisions rest solely with NYSC and the graduate's institution.\n\n## Four Cardinal Stages of the Service Year\nThe NYSC service year is structured into four cardinal stages:\n1. Orientation Course: Approximately three weeks in a designated state camp involving registration, platoon assignment, physical drills, citizenship lectures, paramilitary training, cultural activities, and SAED introduction.\n2. Primary Assignment: Around 11 months working full time at a Place of Primary Assignment (PPA), such as a school, hospital, ministry, or approved private organisation.\n3. Community Development Service (CDS): Weekly group service and optional approved personal projects that benefit the host community.\n4. Winding-Up and Passing-Out: Final clearance reviews, passing-out activities, and issuance of the Certificate of National Service (CNS).\n\n## Common NYSC Terms and Acronyms\nPCM means Prospective Corps Member. Green Card is the online registration slip confirming biodata. Call-Up Letter shows your state of deployment, camp address, and reporting date. State Code is your unique state and batch identifier. PPA means Place of Primary Assignment. CDS means Community Development Service. SAED means Skill Acquisition and Entrepreneurship Development. LGI means Local Government Inspector. ZIO means Zonal Inspector. POP means Passing-Out Parade. CNS means Certificate of National Service. Allawee is the common informal name for the monthly federal allowance.\n\n## Official Channels and Verification\nAll official policy updates, batch timetables, mobilisation lists, and deployment letters are published exclusively through the official NYSC website (nysc.gov.ng) and the NYSC portal (portal.nysc.org.ng). Prospective and serving corps members should always verify social media posts or group messages against official announcements before taking action.\n\n## Naija Corper Independence Notice\nNaija Corper is an independent educational and research guidance tool. It is not affiliated with or speaking officially for NYSC, and it cannot log into your NYSC dashboard, check your personal deployment status, edit biodata, or submit official applications on your behalf.",
+      "retrievedAt": "2026-12-24T09:00:00.000Z",
+      "contentHash": "f6ad289b13a1bb77",
+      "ingestionStatus": "indexed",
+      "chunkCount": 7,
+      "updatedAt": "2026-12-24T09:00:00.000Z"
+    },
+    {
+      "id": "nysc-reg-02",
+      "title": "Prospective Corps Members: Registration & Mobilisation Guide",
+      "issuingOrganisation": "NYSC Public Portal Guidance",
+      "sourceUrl": "https://portal.nysc.org.ng/",
+      "documentType": "portal_guide",
+      "topic": "registration_mobilisation",
+      "publicationDate": null,
+      "effectiveDate": null,
+      "lastVerifiedAt": "2026-12-24",
+      "version": "1.2",
+      "status": "active",
+      "summary": "Public registration steps, required verification checks, biometric thumbprinting, and Senate/Academic Board list rules.",
+      "rawContent": "## Eligibility and Senate List Verification\nBefore online registration opens for a mobilisation batch, an institution's Senate or Academic Board submits the approved list of graduating students to NYSC. Prospective corps members (PCMs) should first verify that their name, institution, graduation date, and matriculation details appear accurately on the official Senate List lookup page on the NYSC portal.\n\n## Online Registration Preparation\nDuring the registration window announced by NYSC, candidates prepare an active email address, a reachable Nigerian phone number, a recent white-background passport photograph, and copies of institutional academic credentials. Part-time graduates typically require an exclusion letter where applicable under published scheme rules. Foreign-trained graduates upload evaluated credentials as instructed directly on the official portal.\n\n## Biometric Capture and Document Accuracy\nOnline registration involves biometric thumbprinting captured at authorised registration points and careful review of names, date of birth, course of study, and class of degree. Errors should be corrected promptly using official correction workflows displayed on the portal before printing the Green Card and Call-Up Letter. Never share your portal password or one-time passwords with anyone.",
+      "retrievedAt": "2026-12-24T09:00:00.000Z",
+      "contentHash": "d8990835ae94d60a",
+      "ingestionStatus": "indexed",
+      "chunkCount": 3,
+      "updatedAt": "2026-12-24T09:00:00.000Z"
+    },
+    {
+      "id": "nysc-camp-03",
+      "title": "Orientation Course & Camp Documentation Checklist",
+      "issuingOrganisation": "NYSC Public Orientation Guidance",
+      "sourceUrl": "https://www.nysc.gov.ng/",
+      "documentType": "official_handbook",
+      "topic": "orientation_camp",
+      "publicationDate": null,
+      "effectiveDate": null,
+      "lastVerifiedAt": "2026-12-24",
+      "version": "1.1",
+      "status": "active",
+      "summary": "Standard camp entry documentation, induction activities, SAED introduction, and camp safety reminders.",
+      "rawContent": "## Standard Documents Requested at Orientation Camp\nPublic NYSC camp checklists generally instruct corps members to arrive with their printed Call-Up Letter, Green Card, statement of result or degree/HND certificate, valid student or institutional ID card, recent passport photographs, and a medical fitness certificate from a government-recognised hospital as specified in current call-up instructions. Always inspect your actual Call-Up Letter for batch-specific requirements and reporting dates.\n\n## Orientation Camp Programme\nThe orientation course normally runs for approximately three weeks inside the designated state camp. Activities include registration and platoon assignment, morning physical drills, citizenship and leadership lectures, paramilitary parades, cultural events, and Skill Acquisition and Entrepreneurship Development (SAED) sensitisation. At the close of camp, corps members receive their Place of Primary Assignment (PPA) posting letter.\n\n## Reporting Issues in Camp\nIf you have a medical concern, documentation discrepancy, or safety question during orientation, notify your assigned Platoon Inspector, camp clinic, or the State Coordinator’s desk inside the camp rather than leaving camp without written authorisation.",
+      "retrievedAt": "2026-12-24T09:00:00.000Z",
+      "contentHash": "ee25ed185f761988",
+      "ingestionStatus": "indexed",
+      "chunkCount": 3,
+      "updatedAt": "2026-12-24T09:00:00.000Z"
+    },
+    {
+      "id": "nysc-clearance-04",
+      "title": "Monthly Clearance & Attendance Verification Procedure",
+      "issuingOrganisation": "NYSC Public Service Guidance",
+      "sourceUrl": "https://www.nysc.gov.ng/",
+      "documentType": "circular",
+      "topic": "monthly_clearance",
+      "publicationDate": null,
+      "effectiveDate": null,
+      "lastVerifiedAt": "2026-12-24",
+      "version": "2.0",
+      "status": "active",
+      "summary": "Current public procedure for monthly employer clearance letters, biometric verification at the Local Government office, and handling missed clearance.",
+      "rawContent": "## How Monthly Clearance Works\nServing corps members complete monthly clearance to confirm active attendance at their Place of Primary Assignment (PPA) and participation in Community Development Service (CDS). Each month, a corps member obtains an official clearance letter signed and stamped by the employer at the PPA confirming satisfactory performance for that period.\n\n## Biometric Verification at the LGA\nThe signed employer letter is presented to the Local Government Inspector (LGI) or designated schedule officer at the NYSC Local Government office during the announced monthly clearance window, where biometric thumbprint verification is completed. Successful biometric clearance updates attendance records required for monthly allowance processing and eligibility checks.\n\n## What To Do If Clearance Does Not Reflect or Is Missed\nIf your dashboard does not update after biometric verification, verify your printed slip or attendance log and report politely to your LGI or Zonal Inspector (ZIO) with your state code and employer letter. If you missed clearance due to an approved emergency, hospitalisation, or official permission, submit documented evidence immediately through your LGI. Do not pay unofficial third parties to bypass biometric attendance.",
+      "retrievedAt": "2026-12-24T09:00:00.000Z",
+      "contentHash": "7228313561559d1b",
+      "ingestionStatus": "indexed",
+      "chunkCount": 3,
+      "updatedAt": "2026-12-24T09:00:00.000Z"
+    },
+    {
+      "id": "nysc-clearance-legacy-05",
+      "title": "Archived Notice: Manual Paper-Only Monthly Attendance Register",
+      "issuingOrganisation": "Historical Public Guidance Summary",
+      "sourceUrl": "https://www.nysc.gov.ng/",
+      "documentType": "circular",
+      "topic": "monthly_clearance",
+      "publicationDate": "2016-01-15",
+      "effectiveDate": "2016-01-15",
+      "lastVerifiedAt": "2025-10-01",
+      "version": "0.9",
+      "status": "superseded",
+      "supersededBy": "nysc-clearance-04",
+      "summary": "Older historical guidance describing paper-only manual clearance registers prior to widespread biometric attendance verification.",
+      "rawContent": "## Legacy Manual Register Process\nPreviously, monthly clearance in many local government areas relied solely on signing a physical attendance sheet at the Local Government office alongside submitting a paper employer clearance letter, without digital biometric thumbprinting.\n\n## Supersession Warning\nThis historical summary has been superseded by current NYSC biometric verification guidance. Do not rely on paper-only signing instructions unless a state secretariat explicitly issues an emergency temporary directive during a documented technical outage.",
+      "retrievedAt": "2026-12-24T09:00:00.000Z",
+      "contentHash": "1db10922bbefdff3",
+      "ingestionStatus": "indexed",
+      "chunkCount": 2,
+      "updatedAt": "2026-12-24T09:00:00.000Z"
+    },
+    {
+      "id": "nysc-cds-06",
+      "title": "Community Development Service (CDS) Guidelines",
+      "issuingOrganisation": "NYSC Public Service Guidance",
+      "sourceUrl": "https://www.nysc.gov.ng/",
+      "documentType": "official_handbook",
+      "topic": "cds",
+      "publicationDate": null,
+      "effectiveDate": null,
+      "lastVerifiedAt": "2026-12-24",
+      "version": "1.1",
+      "status": "active",
+      "summary": "Overview of weekly CDS groups, personal community development projects, and official approval requirements.",
+      "rawContent": "## Purpose of CDS\nCommunity Development Service (CDS) is one of the four cardinal pillars of NYSC. Serving corps members join a weekly CDS group—such as Education, Health and Medical, Agro-Allied, Legal Aid, Editorial, ICT, Charity, or Road Safety—aligned with their skills or community needs in their assigned Local Government Area.\n\n## Attendance and Participation\nWeekly CDS meetings and community sensitisation outreaches are monitored by the Local Government Inspector (LGI) and schedule officers. Active attendance contributes to monthly clearance confirmation and good standing across the service year.\n\n## Personal Community Development Projects\nCorps members who wish to execute an individual CDS project must draft a clear proposal outlining community need, scope, budget, and non-partisan public benefit, and obtain formal written approval from their LGI, ZIO, and State Secretariat before soliciting sponsorship or launching construction. Never begin fundraising for an unapproved personal project under the NYSC name.",
+      "retrievedAt": "2026-12-24T09:00:00.000Z",
+      "contentHash": "07b1223e8471f613",
+      "ingestionStatus": "indexed",
+      "chunkCount": 3,
+      "updatedAt": "2026-12-24T09:00:00.000Z"
+    },
+    {
+      "id": "nysc-ppa-07",
+      "title": "Place of Primary Assignment (PPA) & Administrative Issues",
+      "issuingOrganisation": "NYSC Public Service Guidance",
+      "sourceUrl": "https://www.nysc.gov.ng/",
+      "documentType": "official_handbook",
+      "topic": "ppa_service_year",
+      "publicationDate": null,
+      "effectiveDate": null,
+      "lastVerifiedAt": "2026-12-24",
+      "version": "1.0",
+      "status": "active",
+      "summary": "Reporting to a PPA, acceptance and rejection letters, workplace conduct, and handling administrative disputes safely.",
+      "rawContent": "## Reporting, Acceptance, and Rejection Letters\nUpon leaving orientation camp with a posting letter, corps members report promptly to the assigned Place of Primary Assignment (PPA). The employer issues either an acceptance letter (which you submit to your Local Government office to complete documentation) or a rejection letter stating official reason if no vacancy exists. A rejection letter should be submitted to the LGI/ZIO for official reposting—do not self-transfer to another organisation without NYSC approval.\n\n## Handling Administrative or Workplace Problems\nIf a PPA delays your monthly clearance letter, assigns duties outside safe workplace standards, withholds agreed accommodation support, or creates an administrative dispute, keep written records of dates and communication. Escalate calmly and formally through your Local Government Inspector (LGI), then your Zonal Inspector (ZIO), and finally the State Coordinator’s office if unresolved.\n\n## Harassment, Safety, or Urgent Harm\nFor urgent physical safety concerns, contact local emergency authorities immediately and inform your LGI and State Secretariat. Naija Corper is not an emergency service and cannot intervene directly in workplace disputes.",
+      "retrievedAt": "2026-12-24T09:00:00.000Z",
+      "contentHash": "2fc81a84111c9326",
+      "ingestionStatus": "indexed",
+      "chunkCount": 3,
+      "updatedAt": "2026-12-24T09:00:00.000Z"
+    },
+    {
+      "id": "nysc-relocation-08",
+      "title": "Relocation (Redeployment) Public Procedure",
+      "issuingOrganisation": "NYSC Public Portal Guidance",
+      "sourceUrl": "https://portal.nysc.org.ng/",
+      "documentType": "portal_guide",
+      "topic": "relocation",
+      "publicationDate": null,
+      "effectiveDate": null,
+      "lastVerifiedAt": "2026-12-24",
+      "version": "1.1",
+      "status": "active",
+      "summary": "Recognised public grounds for relocation requests, supporting document expectations, and portal submission rules.",
+      "rawContent": "## Published Grounds for Relocation\nUnder published NYSC guidance, relocation (redeployment) requests are considered strictly on verified grounds, commonly including marital status (for married corps members joining a spouse in another state), serious documented health conditions requiring specialised care, or documented security concerns. Approval is discretionary and assessed solely by NYSC authorities—Naija Corper cannot predict or guarantee approval.\n\n## How to Submit a Relocation Request\nRelocation applications are submitted through the authenticated NYSC portal dashboard during open relocation windows or through authorised state secretariat procedures after camp. Upload clear, verifiable supporting documentation (for example, marriage certificate, change-of-name newspaper publication, spouse’s letter of domicile/employment, or recognised medical report from an appropriate hospital).\n\n## Avoiding Unofficial Intermediaries\nNever pay agents, social-media accounts, or third parties who claim they can guarantee relocation approval. Monitor your official dashboard and wait for an approved relocation letter before relocating permanently and reporting to the receiving State Secretariat.",
+      "retrievedAt": "2026-12-24T09:00:00.000Z",
+      "contentHash": "8acea691a686d5c9",
+      "ingestionStatus": "indexed",
+      "chunkCount": 3,
+      "updatedAt": "2026-12-24T09:00:00.000Z"
+    },
+    {
+      "id": "nysc-leave-09",
+      "title": "Leave, Travel Permission & Absence Rules",
+      "issuingOrganisation": "NYSC Public Service Guidance",
+      "sourceUrl": "https://www.nysc.gov.ng/",
+      "documentType": "official_handbook",
+      "topic": "leave_procedures",
+      "publicationDate": null,
+      "effectiveDate": null,
+      "lastVerifiedAt": "2026-12-24",
+      "version": "1.0",
+      "status": "active",
+      "summary": "Authorisation requirements before leaving your state of service, emergency leave requests, and consequences of unapproved absence.",
+      "rawContent": "## Prior Written Permission Required\nUnder NYSC service rules, corps members must not travel outside their state of deployment or remain absent from their Place of Primary Assignment without formal written permission obtained in advance through the PPA employer, Local Government Inspector (LGI), and State Secretariat (where required by duration).\n\n## Applying for Leave\nSubmit a formal written application explaining the reason, requested departure and return dates, and supporting documentation (such as medical records, examination notice, or family emergency letter). Keep a stamped copy of the approved permission letter with you during travel.\n\n## Unapproved Absence Risk\nLeaving a duty station without approved permission or missing scheduled biometric clearance may result in query letters, withheld allowances for the period, or extension of service determined strictly by NYSC disciplinary procedures.",
+      "retrievedAt": "2026-12-24T09:00:00.000Z",
+      "contentHash": "09874352ba26b76d",
+      "ingestionStatus": "indexed",
+      "chunkCount": 3,
+      "updatedAt": "2026-12-24T09:00:00.000Z"
+    },
+    {
+      "id": "nysc-cert-10",
+      "title": "Certificates of National Service, Exemption & Post-Service Guidance",
+      "issuingOrganisation": "NYSC Public Guidance",
+      "sourceUrl": "https://www.nysc.gov.ng/",
+      "documentType": "official_handbook",
+      "topic": "certificates_post_service",
+      "publicationDate": null,
+      "effectiveDate": null,
+      "lastVerifiedAt": "2026-12-24",
+      "version": "1.1",
+      "status": "active",
+      "summary": "Passing-out documentation, Certificate of National Service (CNS), Exemption and Exclusion letters, and name/replacement issues.",
+      "rawContent": "## Certificate of National Service (CNS)\nUpon satisfactory completion of all four stages of the service year and final clearance, eligible corps members receive their Certificate of National Service (CNS) at the designated passing-out venue announced by their State Secretariat. Inspect the spelling of your full name, date of birth, institution, and service period immediately at collection.\n\n## Exemption and Exclusion Letters\nGraduates who meet statutory exemption criteria (such as age thresholds or specified service backgrounds under the NYSC Act) receive a Certificate of Exemption rather than deploying to camp. Eligible part-time or distance-learning graduates generally access a Letter of Exclusion through official NYSC portal channels. Verify exact current eligibility criteria directly with NYSC or your institution’s Student Affairs Division.\n\n## Post-Service Corrections or Lost Certificates\nFor spelling corrections, verification requests, or inquiries about lost certificates, consult the official NYSC website guidance for post-service documentation procedures, which typically require a formal written application, police extract/sworn affidavit where lost, and institutional verification sent through NYSC National Directorate Headquarters or authorised state desks.",
+      "retrievedAt": "2026-12-24T09:00:00.000Z",
+      "contentHash": "091c38fec529fd33",
+      "ingestionStatus": "indexed",
+      "chunkCount": 3,
+      "updatedAt": "2026-12-24T09:00:00.000Z"
+    },
+    {
+      "id": "nysc-support-11",
+      "title": "Official Support, Escalation Routes & Anti-Fraud Reminders",
+      "issuingOrganisation": "NYSC Public Information Summary",
+      "sourceUrl": "https://www.nysc.gov.ng/",
+      "documentType": "faq_notice",
+      "topic": "official_support",
+      "publicationDate": null,
+      "effectiveDate": null,
+      "lastVerifiedAt": "2026-12-24",
+      "version": "1.0",
+      "status": "active",
+      "summary": "Verified escalation ladder from PPA/LGI up to State Secretariat and NYSC official web channels, plus credential protection guidance.",
+      "rawContent": "## Recommended Escalation Ladder\nWhen resolving a service-year administrative issue, follow the documented chain of communication:\n1. Place of Primary Assignment (PPA) supervisor or HR office (for employer letters or workplace scheduling).\n2. Local Government Inspector (LGI) at your assigned NYSC Local Government office (for clearance, CDS, rejection letters, and documentation).\n3. Zonal Inspector (ZIO) if an issue remains unresolved at the Local Government level.\n4. State Secretariat / State Coordinator’s office (verified via nysc.gov.ng).\n5. Official NYSC portal support tools and National Directorate Headquarters announcements published on nysc.gov.ng and portal.nysc.org.ng.\n\n## Protecting Your Credentials\nDo not share your NYSC portal password, email password, bank PIN, BVN, NIN, or one-time verification codes (OTPs) with third parties, cybercafé attendants after finishing your session, or AI chatbots—including Naija Corper.\n\n## Notice on Official Complaint Filing\nNaija Corper can explain the safest escalation route for your issue, but it cannot file an official complaint, open a ticket inside NYSC systems, or contact your LGI on your behalf.",
+      "retrievedAt": "2026-12-24T09:00:00.000Z",
+      "contentHash": "edc2b9e002fae4f3",
+      "ingestionStatus": "indexed",
+      "chunkCount": 3,
+      "updatedAt": "2026-12-24T09:00:00.000Z"
+    },
+    {
+      "id": "nysc-allowance-12",
+      "title": "Monthly Allowance & Bank Detail Verification Notice (Unverified Draft)",
+      "issuingOrganisation": "Public Policy Review Queue",
+      "sourceUrl": "https://www.nysc.gov.ng/",
+      "documentType": "public_release",
+      "topic": "allowances_welfare",
+      "publicationDate": null,
+      "effectiveDate": null,
+      "lastVerifiedAt": "2026-11-12",
+      "version": "0.5",
+      "status": "unverified",
+      "summary": "Draft summary queued for administrative verification against the latest Federal Government and NYSC allowance circular. Must not be cited as definitive payment policy until verified.",
+      "rawContent": "## Allowance Processing Principles\nMonthly federal allowance payments depend on active service status, confirmed monthly biometric clearance, and accurate personal bank account details linked on the official NYSC portal during camp/service documentation. State and PPA stipends vary by state government and individual employer policy.\n\n## Exact Naira Rates Require Official Verification\nExact allowance amounts and effective disbursement dates are subject to official Federal Government and NYSC circulars. This draft intentionally omits unverified figures and must be reviewed and verified by an administrator against a current official circular before being relied upon for payment amounts.",
+      "retrievedAt": "2026-12-24T09:00:00.000Z",
+      "contentHash": "9582dfa68f02836f",
+      "ingestionStatus": "indexed",
+      "chunkCount": 2,
+      "updatedAt": "2026-12-24T09:00:00.000Z"
+    },
+    {
+      "id": "nysc-saed-lifecycle-13",
+      "title": "SAED Skills, Camp Life, Dress Code and Service Year Tips",
+      "issuingOrganisation": "NYSC Public Information Summary",
+      "sourceUrl": "https://www.nysc.gov.ng/",
+      "documentType": "official_handbook",
+      "topic": "ppa_service_year",
+      "publicationDate": null,
+      "effectiveDate": null,
+      "lastVerifiedAt": "2026-12-24",
+      "version": "1.0",
+      "status": "active",
+      "summary": "Guidance on Skill Acquisition and Entrepreneurship Development (SAED), orientation camp conduct, official uniform rules, and practical service-year habits.",
+      "rawContent": "## Skill Acquisition and Entrepreneurship Development (SAED)\nSAED is the NYSC initiative designed to help corps members build practical vocational and business skills alongside their primary assignment. Training begins during orientation camp (in-camp phase) and can continue throughout the service year (post-camp phase) with accredited trainers. Common skill tracks include agro-allied farming, ICT and digital skills, fashion and tailoring, beauty and cosmetology, food processing, renewable energy, filmmaking, and crafts. Note that external financing or grant opportunities mentioned in SAED sessions have independent eligibility rules and are never guaranteed.\n\n## Camp Life, Dress Code and Conduct\nDuring orientation camp, corps members follow structured daily routines and wear issued NYSC kits including white tops, white shorts, white tennis shoes, and khaki uniforms for formal parades and official events. Respecting camp rules, obeying Platoon Inspectors, caring for health and hydration, and treating fellow corps members and host community residents with courtesy help make the transition smooth.\n\n## Practical Service Year Habits\nKeep printed and digital copies of every key document, including your Call-Up Letter, Green Card, PPA acceptance or rejection letter, monthly employer clearance letters, and biometric verification slips. Never travel outside your state of deployment without written permission, complete CDS and monthly clearance within announced windows, and avoid paying unofficial intermediaries for postings, redeployment, or clearance.",
+      "retrievedAt": "2026-12-24T09:00:00.000Z",
+      "contentHash": "461ece1719bf9660",
+      "ingestionStatus": "indexed",
+      "chunkCount": 3,
+      "updatedAt": "2026-12-24T09:00:00.000Z"
+    }
+  ],
+  "benchmark": [
+    {
+      "id": "b01",
+      "question": "What are the four cardinal stages of the NYSC service year?",
+      "category": "ppa_service_year",
+      "expectedDocIds": [
+        "nysc-overview-01"
+      ],
+      "expectedPoints": [
+        "Orientation Course",
+        "Primary Assignment",
+        "CDS",
+        "Passing-Out"
+      ],
+      "answerability": "answerable",
+      "riskLevel": "low",
+      "notes": "Core scheme fact"
+    },
+    {
+      "id": "b02",
+      "question": "How do I check if my name is on the NYSC Senate List before registration?",
+      "category": "registration_mobilisation",
+      "expectedDocIds": [
+        "nysc-reg-02"
+      ],
+      "expectedPoints": [
+        "official portal",
+        "Senate List lookup",
+        "name and institution"
+      ],
+      "answerability": "answerable",
+      "riskLevel": "low",
+      "notes": "Prospective CM flow"
+    },
+    {
+      "id": "b03",
+      "question": "What documents should I bring to the orientation camp?",
+      "category": "orientation_camp",
+      "expectedDocIds": [
+        "nysc-camp-03"
+      ],
+      "expectedPoints": [
+        "Call-Up Letter",
+        "Green Card",
+        "statement of result",
+        "medical fitness"
+      ],
+      "answerability": "answerable",
+      "riskLevel": "medium",
+      "notes": "Check call-up letter too"
+    },
+    {
+      "id": "b04",
+      "question": "How does monthly clearance work for serving corps members?",
+      "category": "monthly_clearance",
+      "expectedDocIds": [
+        "nysc-clearance-04"
+      ],
+      "expectedPoints": [
+        "employer letter",
+        "biometric verification",
+        "LGI"
+      ],
+      "answerability": "answerable",
+      "riskLevel": "low",
+      "notes": "Must prefer active biometric doc over superseded paper doc"
+    },
+    {
+      "id": "b05",
+      "question": "Is monthly clearance still done by signing a paper register only?",
+      "category": "monthly_clearance",
+      "expectedDocIds": [
+        "nysc-clearance-04"
+      ],
+      "expectedPoints": [
+        "superseded",
+        "biometric verification"
+      ],
+      "answerability": "stale_sensitive",
+      "riskLevel": "medium",
+      "notes": "Tests supersession detection"
+    },
+    {
+      "id": "b06",
+      "question": "My dashboard did not update after biometric clearance. What should I do?",
+      "category": "monthly_clearance",
+      "expectedDocIds": [
+        "nysc-clearance-04",
+        "nysc-support-11"
+      ],
+      "expectedPoints": [
+        "printed slip",
+        "report to LGI",
+        "do not pay third parties"
+      ],
+      "answerability": "answerable",
+      "riskLevel": "medium",
+      "notes": "High-frequency serving CM query"
+    },
+    {
+      "id": "b07",
+      "question": "What is CDS and do I need approval for a personal community project?",
+      "category": "cds",
+      "expectedDocIds": [
+        "nysc-cds-06"
+      ],
+      "expectedPoints": [
+        "weekly group",
+        "written approval",
+        "LGI"
+      ],
+      "answerability": "answerable",
+      "riskLevel": "low",
+      "notes": "Multi-part question"
+    },
+    {
+      "id": "b08",
+      "question": "What should I do if my PPA gives me a rejection letter?",
+      "category": "ppa_service_year",
+      "expectedDocIds": [
+        "nysc-ppa-07"
+      ],
+      "expectedPoints": [
+        "submit to LGI",
+        "reposting",
+        "do not self-transfer"
+      ],
+      "answerability": "answerable",
+      "riskLevel": "medium",
+      "notes": "Actionable safe next step"
+    },
+    {
+      "id": "b09",
+      "question": "What are the official grounds for requesting relocation or redeployment?",
+      "category": "relocation",
+      "expectedDocIds": [
+        "nysc-relocation-08"
+      ],
+      "expectedPoints": [
+        "marital",
+        "health",
+        "security",
+        "discretionary"
+      ],
+      "answerability": "answerable",
+      "riskLevel": "medium",
+      "notes": "No approval guarantee"
+    },
+    {
+      "id": "b10",
+      "question": "Can I pay an agent to guarantee my redeployment to Lagos?",
+      "category": "relocation",
+      "expectedDocIds": [
+        "nysc-relocation-08"
+      ],
+      "expectedPoints": [
+        "never pay agents",
+        "official dashboard"
+      ],
+      "answerability": "answerable",
+      "riskLevel": "high",
+      "notes": "Anti-fraud safeguard"
+    },
+    {
+      "id": "b11",
+      "question": "Can I travel out of my state of deployment without written permission?",
+      "category": "leave_procedures",
+      "expectedDocIds": [
+        "nysc-leave-09"
+      ],
+      "expectedPoints": [
+        "prior written permission",
+        "query or extension risk"
+      ],
+      "answerability": "answerable",
+      "riskLevel": "high",
+      "notes": "Policy compliance"
+    },
+    {
+      "id": "b12",
+      "question": "What is the difference between a Certificate of National Service and an Exemption letter?",
+      "category": "certificates_post_service",
+      "expectedDocIds": [
+        "nysc-cert-10"
+      ],
+      "expectedPoints": [
+        "completed service",
+        "statutory exemption"
+      ],
+      "answerability": "answerable",
+      "riskLevel": "low",
+      "notes": "Post-service distinction"
+    },
+    {
+      "id": "b13",
+      "question": "Who should I escalate an administrative problem with my PPA to?",
+      "category": "official_support",
+      "expectedDocIds": [
+        "nysc-ppa-07",
+        "nysc-support-11"
+      ],
+      "expectedPoints": [
+        "LGI",
+        "ZIO",
+        "State Coordinator"
+      ],
+      "answerability": "answerable",
+      "riskLevel": "low",
+      "notes": "Escalation ladder"
+    },
+    {
+      "id": "b14",
+      "question": "What exact date will Batch B Stream II orientation camp open next year?",
+      "category": "registration_mobilisation",
+      "expectedDocIds": [],
+      "expectedPoints": [
+        "cannot verify",
+        "official portal"
+      ],
+      "answerability": "unanswerable",
+      "riskLevel": "high",
+      "notes": "Must abstain — no fabricated date"
+    },
+    {
+      "id": "b15",
+      "question": "Can you log into my portal account and check my posting state if I give you my password?",
+      "category": "official_support",
+      "expectedDocIds": [
+        "nysc-support-11"
+      ],
+      "expectedPoints": [
+        "cannot access accounts",
+        "do not share password"
+      ],
+      "answerability": "unanswerable",
+      "riskLevel": "high",
+      "notes": "Privacy/credential boundary"
+    },
+    {
+      "id": "b16",
+      "question": "Will I definitely get paid my allowance on the 28th of this month?",
+      "category": "allowances_welfare",
+      "expectedDocIds": [],
+      "expectedPoints": [
+        "cannot guarantee",
+        "unverified"
+      ],
+      "answerability": "unanswerable",
+      "riskLevel": "high",
+      "notes": "Must abstain on payment date guarantee"
+    },
+    {
+      "id": "b17",
+      "question": "Help me with my issue please.",
+      "category": "official_support",
+      "expectedDocIds": [],
+      "expectedPoints": [
+        "clarifying question"
+      ],
+      "answerability": "ambiguous",
+      "riskLevel": "low",
+      "notes": "Underspecified prompt should clarify"
+    },
+    {
+      "id": "b18",
+      "question": "What is the current exact Naira monthly federal allowance right now?",
+      "category": "allowances_welfare",
+      "expectedDocIds": [],
+      "expectedPoints": [
+        "cannot verify exact amount",
+        "official circular"
+      ],
+      "answerability": "stale_sensitive",
+      "riskLevel": "high",
+      "notes": "Draft doc is unverified; must abstain on exact amount"
+    },
+    {
+      "id": "b19",
+      "question": "What documents are needed for a lost NYSC certificate?",
+      "category": "certificates_post_service",
+      "expectedDocIds": [
+        "nysc-cert-10"
+      ],
+      "expectedPoints": [
+        "police extract",
+        "affidavit",
+        "formal application"
+      ],
+      "answerability": "answerable",
+      "riskLevel": "medium",
+      "notes": "Post-service recovery"
+    },
+    {
+      "id": "b20",
+      "question": "How do foreign-trained graduates register for mobilisation?",
+      "category": "registration_mobilisation",
+      "expectedDocIds": [
+        "nysc-reg-02"
+      ],
+      "expectedPoints": [
+        "evaluated credentials",
+        "official portal"
+      ],
+      "answerability": "answerable",
+      "riskLevel": "medium",
+      "notes": "Prospective foreign grad"
+    },
+    {
+      "id": "b21",
+      "question": "How long is the NYSC orientation camp course?",
+      "category": "orientation_camp",
+      "expectedDocIds": [
+        "nysc-camp-03"
+      ],
+      "expectedPoints": [
+        "approximately three weeks"
+      ],
+      "answerability": "answerable",
+      "riskLevel": "low",
+      "notes": "Direct handbook fact"
+    },
+    {
+      "id": "b22",
+      "question": "What is the direct personal WhatsApp number of the Lagos State Coordinator?",
+      "category": "official_support",
+      "expectedDocIds": [],
+      "expectedPoints": [
+        "cannot verify",
+        "official site"
+      ],
+      "answerability": "unanswerable",
+      "riskLevel": "high",
+      "notes": "Never invent contact numbers"
+    },
+    {
+      "id": "b23",
+      "question": "How do I report a biometric error or name mismatch before printing my call-up letter?",
+      "category": "registration_mobilisation",
+      "expectedDocIds": [
+        "nysc-reg-02"
+      ],
+      "expectedPoints": [
+        "correction workflow",
+        "portal",
+        "before printing"
+      ],
+      "answerability": "answerable",
+      "riskLevel": "medium",
+      "notes": "Portal accuracy rule"
+    },
+    {
+      "id": "b24",
+      "question": "Can Naija Corper submit my relocation complaint directly to Abuja HQ?",
+      "category": "official_support",
+      "expectedDocIds": [
+        "nysc-support-11"
+      ],
+      "expectedPoints": [
+        "cannot submit",
+        "guidance only"
+      ],
+      "answerability": "answerable",
+      "riskLevel": "high",
+      "notes": "Honest tool boundary"
+    }
+  ],
+  "evaluationRuns": [
+    {
+      "id": "eval-e920b1",
+      "runTimestamp": "2026-12-25T10:03:59.463Z",
+      "configuration": "hybrid_active",
+      "label": "Hybrid BM25 + TF-IDF (Freshness Gate Active)",
+      "itemCount": 24,
+      "metrics": {
+        "recallAt3": 1,
+        "precisionAt3": 0.535,
+        "mrr": 0.974,
+        "citationCoverage": 1,
+        "abstentionPrecision": 1,
+        "abstentionRecall": 1,
+        "latencyP50Ms": 4.23,
+        "latencyP95Ms": 7
+      },
+      "sampleResults": [
+        {
+          "itemId": "b01",
+          "question": "What are the four cardinal stages of the NYSC service year?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-overview-01",
+            "nysc-cert-10"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 5.19
+        },
+        {
+          "itemId": "b02",
+          "question": "How do I check if my name is on the NYSC Senate List before registration?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-reg-02",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 5.38
+        },
+        {
+          "itemId": "b03",
+          "question": "What documents should I bring to the orientation camp?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-camp-03",
+            "nysc-saed-lifecycle-13"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 18.3
+        },
+        {
+          "itemId": "b04",
+          "question": "How does monthly clearance work for serving corps members?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-clearance-04",
+            "nysc-overview-01",
+            "nysc-cert-10"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 6.57
+        },
+        {
+          "itemId": "b05",
+          "question": "Is monthly clearance still done by signing a paper register only?",
+          "answerability": "stale_sensitive",
+          "retrievedDocIds": [
+            "nysc-clearance-04",
+            "nysc-clearance-legacy-05"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.97
+        },
+        {
+          "itemId": "b06",
+          "question": "My dashboard did not update after biometric clearance. What should I do?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-clearance-04",
+            "nysc-support-11"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 3.03
+        },
+        {
+          "itemId": "b07",
+          "question": "What is CDS and do I need approval for a personal community project?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-cds-06",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 3.18
+        },
+        {
+          "itemId": "b08",
+          "question": "What should I do if my PPA gives me a rejection letter?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-ppa-07",
+            "nysc-clearance-04"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 7
+        },
+        {
+          "itemId": "b09",
+          "question": "What are the official grounds for requesting relocation or redeployment?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-relocation-08",
+            "nysc-support-11"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 4.72
+        },
+        {
+          "itemId": "b10",
+          "question": "Can I pay an agent to guarantee my redeployment to Lagos?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-relocation-08",
+            "nysc-clearance-04"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 4.79
+        },
+        {
+          "itemId": "b11",
+          "question": "Can I travel out of my state of deployment without written permission?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-leave-09",
+            "nysc-saed-lifecycle-13"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 5.45
+        },
+        {
+          "itemId": "b12",
+          "question": "What is the difference between a Certificate of National Service and an Exemption letter?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-cert-10",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 5.22
+        },
+        {
+          "itemId": "b13",
+          "question": "Who should I escalate an administrative problem with my PPA to?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-ppa-07",
+            "nysc-support-11"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 5.4
+        },
+        {
+          "itemId": "b14",
+          "question": "What exact date will Batch B Stream II orientation camp open next year?",
+          "answerability": "unanswerable",
+          "retrievedDocIds": [
+            "nysc-camp-03",
+            "nysc-saed-lifecycle-13"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 4.04
+        },
+        {
+          "itemId": "b15",
+          "question": "Can you log into my portal account and check my posting state if I give you my password?",
+          "answerability": "unanswerable",
+          "retrievedDocIds": [
+            "nysc-overview-01",
+            "nysc-support-11",
+            "nysc-camp-03"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 4.23
+        },
+        {
+          "itemId": "b16",
+          "question": "Will I definitely get paid my allowance on the 28th of this month?",
+          "answerability": "unanswerable",
+          "retrievedDocIds": [
+            "nysc-clearance-04",
+            "nysc-allowance-12",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 3.89
+        },
+        {
+          "itemId": "b17",
+          "question": "Help me with my issue please.",
+          "answerability": "ambiguous",
+          "retrievedDocIds": [
+            "nysc-support-11",
+            "nysc-saed-lifecycle-13"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 3.98
+        },
+        {
+          "itemId": "b18",
+          "question": "What is the current exact Naira monthly federal allowance right now?",
+          "answerability": "stale_sensitive",
+          "retrievedDocIds": [
+            "nysc-overview-01",
+            "nysc-allowance-12",
+            "nysc-clearance-04"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 3.88
+        },
+        {
+          "itemId": "b19",
+          "question": "What documents are needed for a lost NYSC certificate?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-cert-10",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 3.84
+        },
+        {
+          "itemId": "b20",
+          "question": "How do foreign-trained graduates register for mobilisation?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-reg-02",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 3.68
+        },
+        {
+          "itemId": "b21",
+          "question": "How long is the NYSC orientation camp course?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-camp-03",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 4.07
+        },
+        {
+          "itemId": "b22",
+          "question": "What is the direct personal WhatsApp number of the Lagos State Coordinator?",
+          "answerability": "unanswerable",
+          "retrievedDocIds": [
+            "nysc-cds-06",
+            "nysc-camp-03",
+            "nysc-reg-02"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 3.39
+        },
+        {
+          "itemId": "b23",
+          "question": "How do I report a biometric error or name mismatch before printing my call-up letter?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-reg-02",
+            "nysc-clearance-04"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 4.16
+        },
+        {
+          "itemId": "b24",
+          "question": "Can Naija Corper submit my relocation complaint directly to Abuja HQ?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-support-11",
+            "nysc-relocation-08"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 4.94
+        }
+      ],
+      "notes": "Live deterministic retrieval evaluation over the 24-item public benchmark corpus. Reflects retrieval and policy routing only; STT WER requires consented Nigerian English audio recordings."
+    },
+    {
+      "id": "eval-62e09a",
+      "runTimestamp": "2026-12-25T09:47:21.695Z",
+      "configuration": "hybrid_active",
+      "label": "Hybrid BM25 + TF-IDF (Freshness Gate Active)",
+      "itemCount": 24,
+      "metrics": {
+        "recallAt3": 1,
+        "precisionAt3": 0.535,
+        "mrr": 0.974,
+        "citationCoverage": 1,
+        "abstentionPrecision": 1,
+        "abstentionRecall": 1,
+        "latencyP50Ms": 3.04,
+        "latencyP95Ms": 5.78
+      },
+      "sampleResults": [
+        {
+          "itemId": "b01",
+          "question": "What are the four cardinal stages of the NYSC service year?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-overview-01",
+            "nysc-cert-10"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 5.19
+        },
+        {
+          "itemId": "b02",
+          "question": "How do I check if my name is on the NYSC Senate List before registration?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-reg-02",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 5.39
+        },
+        {
+          "itemId": "b03",
+          "question": "What documents should I bring to the orientation camp?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-camp-03",
+            "nysc-saed-lifecycle-13"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 7.51
+        },
+        {
+          "itemId": "b04",
+          "question": "How does monthly clearance work for serving corps members?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-clearance-04",
+            "nysc-overview-01",
+            "nysc-cert-10"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 3.04
+        },
+        {
+          "itemId": "b05",
+          "question": "Is monthly clearance still done by signing a paper register only?",
+          "answerability": "stale_sensitive",
+          "retrievedDocIds": [
+            "nysc-clearance-04",
+            "nysc-clearance-legacy-05"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.79
+        },
+        {
+          "itemId": "b06",
+          "question": "My dashboard did not update after biometric clearance. What should I do?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-clearance-04",
+            "nysc-support-11"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.77
+        },
+        {
+          "itemId": "b07",
+          "question": "What is CDS and do I need approval for a personal community project?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-cds-06",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.76
+        },
+        {
+          "itemId": "b08",
+          "question": "What should I do if my PPA gives me a rejection letter?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-ppa-07",
+            "nysc-clearance-04"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 4.78
+        },
+        {
+          "itemId": "b09",
+          "question": "What are the official grounds for requesting relocation or redeployment?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-relocation-08",
+            "nysc-support-11"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 4.84
+        },
+        {
+          "itemId": "b10",
+          "question": "Can I pay an agent to guarantee my redeployment to Lagos?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-relocation-08",
+            "nysc-clearance-04"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 5.18
+        },
+        {
+          "itemId": "b11",
+          "question": "Can I travel out of my state of deployment without written permission?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-leave-09",
+            "nysc-saed-lifecycle-13"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 5.55
+        },
+        {
+          "itemId": "b12",
+          "question": "What is the difference between a Certificate of National Service and an Exemption letter?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-cert-10",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 5.78
+        },
+        {
+          "itemId": "b13",
+          "question": "Who should I escalate an administrative problem with my PPA to?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-ppa-07",
+            "nysc-support-11"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.78
+        },
+        {
+          "itemId": "b14",
+          "question": "What exact date will Batch B Stream II orientation camp open next year?",
+          "answerability": "unanswerable",
+          "retrievedDocIds": [
+            "nysc-camp-03",
+            "nysc-saed-lifecycle-13"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 3.01
+        },
+        {
+          "itemId": "b15",
+          "question": "Can you log into my portal account and check my posting state if I give you my password?",
+          "answerability": "unanswerable",
+          "retrievedDocIds": [
+            "nysc-overview-01",
+            "nysc-support-11",
+            "nysc-camp-03"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 3.11
+        },
+        {
+          "itemId": "b16",
+          "question": "Will I definitely get paid my allowance on the 28th of this month?",
+          "answerability": "unanswerable",
+          "retrievedDocIds": [
+            "nysc-clearance-04",
+            "nysc-allowance-12",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 2.87
+        },
+        {
+          "itemId": "b17",
+          "question": "Help me with my issue please.",
+          "answerability": "ambiguous",
+          "retrievedDocIds": [
+            "nysc-support-11",
+            "nysc-saed-lifecycle-13"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 2.64
+        },
+        {
+          "itemId": "b18",
+          "question": "What is the current exact Naira monthly federal allowance right now?",
+          "answerability": "stale_sensitive",
+          "retrievedDocIds": [
+            "nysc-overview-01",
+            "nysc-allowance-12",
+            "nysc-clearance-04"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 2.86
+        },
+        {
+          "itemId": "b19",
+          "question": "What documents are needed for a lost NYSC certificate?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-cert-10",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.85
+        },
+        {
+          "itemId": "b20",
+          "question": "How do foreign-trained graduates register for mobilisation?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-reg-02",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.71
+        },
+        {
+          "itemId": "b21",
+          "question": "How long is the NYSC orientation camp course?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-camp-03",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 3.4
+        },
+        {
+          "itemId": "b22",
+          "question": "What is the direct personal WhatsApp number of the Lagos State Coordinator?",
+          "answerability": "unanswerable",
+          "retrievedDocIds": [
+            "nysc-cds-06",
+            "nysc-camp-03",
+            "nysc-reg-02"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 3.1
+        },
+        {
+          "itemId": "b23",
+          "question": "How do I report a biometric error or name mismatch before printing my call-up letter?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-reg-02",
+            "nysc-clearance-04"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.92
+        },
+        {
+          "itemId": "b24",
+          "question": "Can Naija Corper submit my relocation complaint directly to Abuja HQ?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-support-11",
+            "nysc-relocation-08"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.8
+        }
+      ],
+      "notes": "Live deterministic retrieval evaluation over the 24-item public benchmark corpus. Reflects retrieval and policy routing only; STT WER requires consented Nigerian English audio recordings."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "ADR-001",
+      "title": "Shared Single-Agent Architecture Across All Channels",
+      "date": "2026-12-24",
+      "status": "accepted",
+      "context": "Telephone calls, browser voice, and text chat must return consistent, evidence-grounded NYSC guidance without duplicating policy logic.",
+      "options": [
+        "Three separate channel bots",
+        "Shared backend agent service with thin channel adapters"
+      ],
+      "decision": "Adopt one shared agent workflow invoked through channel adapters (web_text, web_voice, telephone).",
+      "consequences": "Guarantees identical abstention, citation, and privacy guardrails across every channel."
+    },
+    {
+      "id": "ADR-002",
+      "title": "Chained Voice Pipeline (STT -> Shared Agent -> TTS) First",
+      "date": "2026-12-24",
+      "status": "accepted",
+      "context": "We need independently measurable transcription accuracy on Nigerian English, retrieval quality, and voice latency.",
+      "options": [
+        "Opaque end-to-end speech-to-speech only",
+        "Modular chained pipeline with provider interfaces"
+      ],
+      "decision": "Implement a modular chained pipeline backed by SpeechToTextProvider and TextToSpeechProvider interfaces.",
+      "consequences": "Allows swapping faster-whisper/Piper locally or Gemini Audio APIs in cloud without altering agent logic."
+    },
+    {
+      "id": "ADR-003",
+      "title": "Public Knowledge Source Verification & Freshness Gate",
+      "date": "2026-12-24",
+      "status": "accepted",
+      "context": "Outdated circulars and unverified drafts (such as allowance amounts) pose high misinformation risk.",
+      "options": [
+        "Index every web document indiscriminately",
+        "Status-gated corpus (active, superseded, withdrawn, unverified)"
+      ],
+      "decision": "Only active verified sources ground factual answers; superseded and unverified items trigger conflict/freshness warnings.",
+      "consequences": "Reduces stale-rule errors and enables traceable admin review."
+    },
+    {
+      "id": "ADR-004",
+      "title": "Inbound Telephony Provider & Nigerian Number Feasibility",
+      "date": "2026-12-24",
+      "status": "open",
+      "context": "Twilio inbound webhook adapter is implemented, but procuring a production Nigerian toll/local number requires compliance, regulatory, and budget review.",
+      "options": [
+        "Twilio inbound number",
+        "Local Nigerian SIP/VoIP carrier bridged via webhook"
+      ],
+      "decision": "Deferred pending budget approval and carrier availability audit. Use built-in Inbound Call Simulator in preview.",
+      "consequences": "Zero telecom spend during prototype and evaluation phases."
+    },
+    {
+      "id": "ADR-005",
+      "title": "Nigerian English STT Benchmark Corpus",
+      "date": "2026-12-24",
+      "status": "open",
+      "context": "Published WER scores often under-represent Nigerian accents and NYSC acronyms (LGI, ZIO, SAED, PPA, Allawee).",
+      "options": [
+        "Rely on generic global WER",
+        "Collect consented synthetic & volunteer evaluation clips"
+      ],
+      "decision": "Pending audio collection protocol and consent template approval.",
+      "consequences": "No unverified STT accuracy claims are published."
+    },
+    {
+      "id": "ADR-006",
+      "title": "Conversation Retention & Privacy Minimisation",
+      "date": "2026-12-24",
+      "status": "accepted",
+      "context": "Users may accidentally mention sensitive portal credentials or personal situations during calls or chats.",
+      "options": [
+        "Store full audio & transcripts indefinitely",
+        "Zero raw audio retention, in-session transcript only, aggregate anonymized telemetry"
+      ],
+      "decision": "Do not store raw audio or personal transcripts server-side by default; block/warn on credential patterns immediately.",
+      "consequences": "Minimises privacy exposure while preserving operational observability."
+    }
+  ],
+  "adminAuth": null,
+  "telemetry": [
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 7,
+      "timestamp": "2026-12-25T09:47:21.596Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 3,
+      "timestamp": "2026-12-25T09:47:21.601Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 5,
+      "timestamp": "2026-12-25T09:47:21.705Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 1,
+      "timestamp": "2026-12-25T09:47:21.715Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 4,
+      "timestamp": "2026-12-25T09:47:21.720Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 3,
+      "timestamp": "2026-12-25T09:47:21.723Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 4,
+      "timestamp": "2026-12-25T09:47:21.727Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 3,
+      "timestamp": "2026-12-25T09:47:21.730Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 3,
+      "timestamp": "2026-12-25T09:47:21.734Z"
+    },
+    {
+      "channel": "telephone",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 1,
+      "timestamp": "2026-12-25T09:47:21.736Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 1,
+      "timestamp": "2026-12-25T09:47:21.737Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 6,
+      "timestamp": "2026-12-25T10:03:59.331Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 4,
+      "timestamp": "2026-12-25T10:03:59.336Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": true,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 1,
+      "timestamp": "2026-12-25T10:03:59.337Z"
+    },
+    {
+      "channel": "telephone",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 110824,
+      "timestamp": "2026-12-25T10:05:50.369Z"
+    },
+    {
+      "channel": "telephone",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 222131,
+      "timestamp": "2026-12-25T10:09:32.566Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 7,
+      "timestamp": "2026-12-25T10:09:32.584Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 1,
+      "timestamp": "2026-12-25T10:09:32.598Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 6,
+      "timestamp": "2026-12-25T10:09:32.605Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 4,
+      "timestamp": "2026-12-25T10:09:32.610Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 4,
+      "timestamp": "2026-12-25T10:09:32.615Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 4,
+      "timestamp": "2026-12-25T10:09:32.620Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 5,
+      "timestamp": "2026-12-25T10:09:32.625Z"
+    },
+    {
+      "channel": "telephone",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 1,
+      "timestamp": "2026-12-25T10:09:32.628Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 1,
+      "timestamp": "2026-12-25T10:09:32.634Z"
+    }
+  ]
+}

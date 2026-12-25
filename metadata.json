@@ -1,0 +1,6 @@
+{
+  "name": "Naija Corper",
+  "description": "Independent voice-first AI guidance platform for Nigeria's National Youth Service Corps (NYSC) featuring real-time Gemini Live calls with ringback audio, interactive camp directions for all 37 camps using free OpenStreetMap/OSRM routing with Naira fare estimates, RAG-grounded citations, inbound telephony adapters, knowledge administration, and research evaluation.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

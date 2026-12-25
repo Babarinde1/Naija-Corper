@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Naija Corper Design Tokens */
+  --color-deep-forest: #123b32;
+  --color-emerald-brand: #16845b;
+  --color-warm-gold: #e6b84a;
+  --color-off-white: #f7f8f5;
+  --color-surface-white: #ffffff;
+  --color-charcoal: #202b28;
+  --color-muted-grey: #718078;
+  --color-border-grey: #e2e8e3;
+  --color-pale-green: #eaf3ee;
+  --color-error-red: #b93838;
+  --color-warning-amber: #946200;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-off-white);
+    color: var(--color-charcoal);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Soft luminous hero aurora in Naija Corper forest/emerald/gold palette */
+.naija-hero-aurora {
+  background:
+    radial-gradient(62% 58% at 74% 38%, rgba(22, 132, 91, 0.22) 0%, rgba(22, 132, 91, 0.06) 48%, transparent 74%),
+    radial-gradient(46% 48% at 22% 18%, rgba(230, 184, 74, 0.14) 0%, rgba(230, 184, 74, 0.03) 50%, transparent 75%),
+    radial-gradient(50% 55% at 88% 82%, rgba(18, 59, 50, 0.11) 0%, transparent 70%),
+    linear-gradient(180deg, #f3faf6 0%, #f7f8f5 100%);
+}
+
+/* Subtle emerald highlight card matching modern bento layout */
+.naija-card-featured {
+  background:
+    radial-gradient(110% 90% at 50% 100%, rgba(22, 132, 91, 0.18) 0%, rgba(22, 132, 91, 0.04) 55%, rgba(255, 255, 255, 0.96) 100%),
+    #ffffff;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSoft {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sweepLine {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes drawRoute {
+  from {
+    stroke-dashoffset: 220;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes sceneProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-rise-in {
+  animation: riseIn 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-rise-delay-1 {
+  animation: riseIn 650ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
+}
+
+.animate-rise-delay-2 {
+  animation: riseIn 700ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+}
+
+.animate-rise-delay-3 {
+  animation: riseIn 750ms cubic-bezier(0.16, 1, 0.3, 1) 210ms both;
+}
+
+.animate-fade-soft {
+  animation: fadeSoft 360ms ease-out both;
+}
+
+.animate-sweep {
+  animation: sweepLine 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-float-slow {
+  animation: gentleFloat 5.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: gentleFloat 6.2s ease-in-out 1.2s infinite;
+}
+
+.animate-draw-route {
+  stroke-dasharray: 220;
+  animation: drawRoute 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-eq-bar {
+  transform-origin: center;
+  animation: eqPulse 1.1s ease-in-out infinite;
+}
+
+.animate-scene-progress {
+  transform-origin: left center;
+  animation: sceneProgress 4200ms linear forwards;
+}
+
+.civic-card-hover {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+
+.civic-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: #9cb5aa;
+  box-shadow: 0 18px 40px -24px rgba(18, 59, 50, 0.26);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c7d1cc;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9aa8a1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise-in,
+  .animate-rise-delay-1,
+  .animate-rise-delay-2,
+  .animate-rise-delay-3,
+  .animate-fade-soft,
+  .animate-sweep,
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-draw-route,
+  .animate-eq-bar,
+  .animate-scene-progress {
+    animation: none !important;
+  }
+  .civic-card-hover:hover {
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
