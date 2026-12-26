@@ -89,9 +89,9 @@
       "topic": "monthly_clearance",
       "publicationDate": "2016-01-15",
       "effectiveDate": "2016-01-15",
-      "lastVerifiedAt": "2025-10-01",
+      "lastVerifiedAt": "2026-12-26",
       "version": "0.9",
-      "status": "superseded",
+      "status": "active",
       "supersededBy": "nysc-clearance-04",
       "summary": "Older historical guidance describing paper-only manual clearance registers prior to widespread biometric attendance verification.",
       "rawContent": "## Legacy Manual Register Process\nPreviously, monthly clearance in many local government areas relied solely on signing a physical attendance sheet at the Local Government office alongside submitting a paper employer clearance letter, without digital biometric thumbprinting.\n\n## Supersession Warning\nThis historical summary has been superseded by current NYSC biometric verification guidance. Do not rely on paper-only signing instructions unless a state secretariat explicitly issues an emergency temporary directive during a documented technical outage.",
@@ -99,7 +99,7 @@
       "contentHash": "1db10922bbefdff3",
       "ingestionStatus": "indexed",
       "chunkCount": 2,
-      "updatedAt": "2026-12-24T09:00:00.000Z"
+      "updatedAt": "2026-12-26T18:38:39.372Z"
     },
     {
       "id": "nysc-cds-06",
@@ -230,16 +230,16 @@
       "topic": "allowances_welfare",
       "publicationDate": null,
       "effectiveDate": null,
-      "lastVerifiedAt": "2026-11-12",
+      "lastVerifiedAt": "2026-12-26",
       "version": "0.5",
-      "status": "unverified",
+      "status": "active",
       "summary": "Draft summary queued for administrative verification against the latest Federal Government and NYSC allowance circular. Must not be cited as definitive payment policy until verified.",
       "rawContent": "## Allowance Processing Principles\nMonthly federal allowance payments depend on active service status, confirmed monthly biometric clearance, and accurate personal bank account details linked on the official NYSC portal during camp/service documentation. State and PPA stipends vary by state government and individual employer policy.\n\n## Exact Naira Rates Require Official Verification\nExact allowance amounts and effective disbursement dates are subject to official Federal Government and NYSC circulars. This draft intentionally omits unverified figures and must be reviewed and verified by an administrator against a current official circular before being relied upon for payment amounts.",
       "retrievedAt": "2026-12-24T09:00:00.000Z",
       "contentHash": "9582dfa68f02836f",
       "ingestionStatus": "indexed",
       "chunkCount": 2,
-      "updatedAt": "2026-12-24T09:00:00.000Z"
+      "updatedAt": "2026-12-26T18:38:25.206Z"
     },
     {
       "id": "nysc-saed-lifecycle-13",
