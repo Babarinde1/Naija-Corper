@@ -23,7 +23,7 @@ export function PrivacyView() {
         <section>
           <h2 className="font-display text-[23px] font-medium text-[#123B32]">Independent Service Statement</h2>
           <p className="mt-2.5">
-            Naija Corper is an independent public-information and AI research assistant designed to help
+            Naija Corper is an independent public-information and guidance platform designed to help
             prospective, serving, and former members of Nigeria’s National Youth Service Corps understand
             publicly available guidance. It is <strong className="font-semibold text-[#202B28]">not</strong>{' '}
             operated, endorsed, funded, or affiliated with NYSC or the Federal Government of Nigeria, and

@@ -1,8 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Lock, LogOut, Plus, RefreshCw, Trash2 } from 'lucide-react';
+import { Lock, LogOut, PhoneCall, Plus, RefreshCw, Trash2 } from 'lucide-react';
 import { TOPIC_LABELS } from '../constants/assets';
 import { api } from '../services/api';
-import type { DocumentStatus, DocumentTopic, KnowledgeDocument, OperationalMetrics } from '../types';
+import type {
+  AdminTelephonyInfo,
+  DocumentStatus,
+  DocumentTopic,
+  KnowledgeDocument,
+  OperationalMetrics,
+} from '../types';
 
 export function AdminView() {
   // Bearer token held strictly in React state memory (never localStorage)
@@ -14,6 +20,8 @@ export function AdminView() {
   const [authLoading, setAuthLoading] = useState(false);
 
   const [metrics, setMetrics] = useState<OperationalMetrics | null>(null);
+  const [telephony, setTelephony] = useState<AdminTelephonyInfo | null>(null);
+  const [callStats, setCallStats] = useState<{ activeCount: number; recentEnded: number } | null>(null);
   const [documents, setDocuments] = useState<KnowledgeDocument[]>([]);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -41,6 +49,8 @@ export function AdminView() {
     try {
       const [m, d] = await Promise.all([api.getAdminMetrics(activeToken), api.getAdminDocuments(activeToken)]);
       setMetrics(m.metrics);
+      setTelephony(m.telephony);
+      setCallStats(m.callStats);
       setDocuments(d.documents);
       setErrorMsg(null);
     } catch (err) {
@@ -88,6 +98,8 @@ export function AdminView() {
     }
     setToken(null);
     setMetrics(null);
+    setTelephony(null);
+    setCallStats(null);
     setDocuments([]);
   };
 
@@ -177,8 +189,8 @@ export function AdminView() {
           </h1>
           <p className="mt-2 text-[14px] leading-relaxed text-[#718078]">
             {needsBootstrap
-              ? 'First-run setup: create an admin password (stored as a salted scrypt hash on the server) to lock and manage knowledge ingestion, source freshness, and metrics.'
-              : 'Sign in to review ingested documents, mark outdated sources superseded, and inspect privacy-conscious operational metrics.'}
+              ? 'First-run setup: create a secure admin password to lock and manage knowledge ingestion, telephony configuration, source freshness, and metrics.'
+              : 'Sign in to view active telephony status, review ingested documents, mark outdated sources superseded, and inspect operational metrics.'}
           </p>
 
           <form onSubmit={handleAuthSubmit} className="mt-6 space-y-4">
@@ -291,6 +303,100 @@ export function AdminView() {
           </div>
         </section>
       )}
+
+      {/* Active Telephony Status (Admin-Only Visibility) */}
+      {telephony && (() => {
+        const activeAdapter = telephony.providers.find((p) => p.name === telephony.activeProvider);
+        return (
+          <section className="mt-6 rounded-xl border border-[#E2E8E3] bg-white p-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8E3] pb-4">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#EAF3EE] text-[#16845B]">
+                  <PhoneCall className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#718078]">
+                    Active Telephony (Hidden from Public)
+                  </p>
+                  <div className="mt-0.5 flex flex-wrap items-center gap-2.5">
+                    <h2 className="font-display text-[20px] font-semibold uppercase text-[#123B32]">
+                      {telephony.activeProvider}
+                    </h2>
+                    <span
+                      className={`rounded-md px-2 py-0.5 text-[11.5px] font-medium ${
+                        activeAdapter?.configured
+                          ? 'bg-[#EAF3EE] text-[#16845B]'
+                          : 'bg-[#FCF7EC] text-[#946200]'
+                      }`}
+                    >
+                      {activeAdapter?.configured ? 'Configured' : 'Sandbox / Needs Setup'}
+                    </span>
+                    {activeAdapter?.maskedNumber && (
+                      <span className="font-mono text-[12px] text-[#52655C]">
+                        {activeAdapter.maskedNumber}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {callStats && (
+                <div className="flex items-center gap-6 text-right">
+                  <div>
+                    <p className="font-mono text-[18px] font-medium tabular-nums text-[#123B32]">
+                      {callStats.activeCount}
+                    </p>
+                    <p className="text-[11.5px] text-[#718078]">Active Calls</p>
+                  </div>
+                  <div>
+                    <p className="font-mono text-[18px] font-medium tabular-nums text-[#123B32]">
+                      {callStats.recentEnded}
+                    </p>
+                    <p className="text-[11.5px] text-[#718078]">Recent Ended</p>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+              {telephony.providers.map((p) => {
+                const isActive = p.name === telephony.activeProvider;
+                return (
+                  <div
+                    key={p.name}
+                    className={`rounded-lg border p-3.5 ${
+                      isActive ? 'border-[#16845B] bg-[#F4FAF6]' : 'border-[#E2E8E3] bg-[#F9FAF8]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[13px] font-semibold uppercase text-[#123B32]">
+                        {p.name}
+                      </span>
+                      <span
+                        className={`text-[11px] font-medium ${
+                          isActive
+                            ? 'text-[#16845B]'
+                            : p.configured
+                              ? 'text-[#52655C]'
+                              : 'text-[#946200]'
+                        }`}
+                      >
+                        {isActive ? 'Active' : p.configured ? 'Ready' : 'Not configured'}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-[12px] text-[#52655C]">
+                      {p.capabilities.speechTransport}
+                    </p>
+                    <p className="mt-1 text-[11px] text-[#718078]">
+                      Security: {p.capabilities.webhookSignatureVerification}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })()}
 
       {/* Document Ingestion Form */}
       {showIngest && (

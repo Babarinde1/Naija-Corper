@@ -1,4 +1,5 @@
 import type {
+  AdminTelephonyInfo,
   BenchmarkItem,
   Channel,
   ChatResponsePayload,
@@ -93,7 +94,6 @@ export const api = {
     requestJson<{
       session: { callSid: string; startedAt: string; status: string };
       greeting: string;
-      twimlPreview: string;
     }>('/api/v1/telephony/simulate/start', { method: 'POST' }),
 
   endSimulatedCall: (callSid: string) =>
@@ -139,10 +139,11 @@ export const api = {
     }),
 
   getAdminMetrics: (token: string) =>
-    requestJson<{ metrics: OperationalMetrics; callStats: { activeCount: number; recentEnded: number } }>(
-      '/api/v1/admin/metrics',
-      { headers: { Authorization: `Bearer ${token}` } }
-    ),
+    requestJson<{
+      metrics: OperationalMetrics;
+      callStats: { activeCount: number; recentEnded: number };
+      telephony: AdminTelephonyInfo;
+    }>('/api/v1/admin/metrics', { headers: { Authorization: `Bearer ${token}` } }),
 
   getAdminDocuments: (token: string) =>
     requestJson<{ documents: KnowledgeDocument[] }>('/api/v1/admin/documents', {

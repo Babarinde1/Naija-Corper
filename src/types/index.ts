@@ -212,17 +212,9 @@ export interface OperationalMetrics {
   totalChunks: number;
 }
 
-export interface PublicConfig {
-  productName: string;
-  tagline: string;
-  independentDisclaimer: string;
-  geminiConfigured: boolean;
-  ttsConfigured: boolean;
-  sttConfigured: boolean;
-  telephonyConfigured: boolean;
-  telephonyNumberMasked: string | null;
-  activeTelephonyProvider: 'mock' | 'voicebip' | 'twilio';
-  telephonyProviders: Array<{
+export interface AdminTelephonyInfo {
+  activeProvider: 'mock' | 'voicebip' | 'twilio';
+  providers: Array<{
     name: 'mock' | 'voicebip' | 'twilio';
     configured: boolean;
     maskedNumber: string | null;
@@ -238,6 +230,15 @@ export interface PublicConfig {
       billingCurrency: string;
     };
   }>;
+}
+
+export interface PublicConfig {
+  productName: string;
+  tagline: string;
+  independentDisclaimer: string;
+  geminiConfigured: boolean;
+  ttsConfigured: boolean;
+  sttConfigured: boolean;
   humanHandoffConfigured: boolean;
   liveVoiceAvailable?: boolean;
   adminAuthConfigured: boolean;

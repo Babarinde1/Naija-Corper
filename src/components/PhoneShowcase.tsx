@@ -202,7 +202,7 @@ export function PhoneShowcase({ onSelectFeature }: PhoneShowcaseProps) {
                   <div className="absolute left-3 top-3 rounded-lg bg-white/95 px-2.5 py-1.5 text-[10px] font-medium text-[#123B32] shadow-xs">
                     <span className="inline-flex items-center gap-1">
                       <Navigation className="h-3 w-3 text-[#16845B]" />
-                      OSRM Live Route
+                      Live Route
                     </span>
                   </div>
                   <div className="absolute bottom-3 left-3 rounded-md bg-[#123B32] px-2 py-0.5 text-[9.5px] font-medium text-white">
@@ -311,7 +311,7 @@ export function PhoneShowcase({ onSelectFeature }: PhoneShowcaseProps) {
                   <div className="animate-rise-delay-2 rounded-2xl border border-[#EFE2BD] bg-[#FCF8EC] p-3 text-[10.5px] leading-relaxed text-[#6E4B00]">
                     <p className="font-semibold">Zero Passwords Stored</p>
                     <p className="mt-0.5">
-                      Sensitive inputs like OTPs, BVN, NIN, or portal passwords are blocked before reaching any AI model.
+                      Sensitive inputs like OTPs, BVN, NIN, or portal passwords are blocked automatically.
                     </p>
                   </div>
                 </div>

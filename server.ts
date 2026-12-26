@@ -205,11 +205,9 @@ export function createApp() {
 
   // --- Health & Public Config ---
   app.get('/health', (_req, res) => {
-    const provider = getTelephonyProvider();
     res.json({
       status: 'ok',
       service: 'naija-corper',
-      telephonyProvider: provider.name,
       timestamp: new Date().toISOString(),
     });
   });
@@ -217,20 +215,15 @@ export function createApp() {
   app.get('/api/v1/config/public', (_req, res) => {
     const docs = getDocuments();
     const metrics = getOperationalMetrics();
-    const registry = listTelephonyProviders();
-    const activeProviderObj = getTelephonyProvider();
+    const aiAvailable = isGeminiConfigured();
     const config: PublicConfig = {
       productName: 'Naija Corper',
       tagline: 'Your intelligent guide through national service.',
       independentDisclaimer: INDEPENDENT_DISCLAIMER,
-      geminiConfigured: isGeminiConfigured(),
-      ttsConfigured: isGeminiConfigured(),
-      sttConfigured: isGeminiConfigured(),
-      liveVoiceAvailable: isGeminiConfigured(),
-      telephonyConfigured: activeProviderObj.name !== 'mock' && activeProviderObj.isConfigured(),
-      telephonyNumberMasked: activeProviderObj.getMaskedNumber(),
-      activeTelephonyProvider: registry.activeProvider,
-      telephonyProviders: registry.providers,
+      geminiConfigured: aiAvailable,
+      ttsConfigured: aiAvailable,
+      sttConfigured: aiAvailable,
+      liveVoiceAvailable: aiAvailable,
       humanHandoffConfigured: process.env.HUMAN_HANDOFF_CONFIGURED === 'true',
       adminAuthConfigured: isEnvAdminConfigured(),
       adminClaimed: isAdminClaimed(),
@@ -397,8 +390,8 @@ export function createApp() {
     }
   });
 
-  // --- Unified Telephony Provider Registry & Routes ---
-  app.get('/api/v1/telephony/providers', (_req, res) => {
+  // --- Unified Telephony Provider Registry & Routes (admin-only inspection) ---
+  app.get('/api/v1/telephony/providers', requireAdmin, (_req, res) => {
     res.json({
       ...listTelephonyProviders(),
       callStats: callManager.getStats(),
@@ -645,29 +638,15 @@ export function createApp() {
 
   app.post('/api/v1/telephony/simulate/start', (_req, res) => {
     const activeProvider = getTelephonyProvider();
-    const callSid = `INBOUND-SIM-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+    const callSid = `CALL-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
     const session = callManager.getOrCreateSession(callSid, getSelectedProviderName());
-    const preview = activeProvider.formatResponse({
-      callId: callSid,
-      replyText: activeProvider.getDisclosureText(),
-      actionUrl: '/api/v1/telephony/twilio/gather',
-      isDisclosure: true,
-    });
     res.json({
       session: {
         callSid: session.callId,
-        provider: session.provider,
         startedAt: session.startedAt,
         status: session.status,
       },
       greeting: activeProvider.getDisclosureText(),
-      webhookPreviewLabel:
-        activeProvider.name === 'twilio'
-          ? 'Twilio TwiML XML'
-          : activeProvider.name === 'voicebip'
-            ? 'Voicebip BYOM JSON'
-            : 'Mock Sandbox JSON',
-      twimlPreview: preview.body,
     });
   });
 
@@ -705,7 +684,25 @@ export function createApp() {
   });
 
   app.get('/api/v1/decisions', (_req, res) => {
-    res.json({ decisions: loadStore().decisions });
+    const cleanText = (value: string) =>
+      value
+        .replace(/\bTwilio\b/gi, 'inbound carrier')
+        .replace(/\bVoicebip\b/gi, 'inbound carrier')
+        .replace(/\bfaster-whisper\/Piper locally or Gemini Audio APIs in cloud\b/gi, 'speech providers seamlessly')
+        .replace(/\bGemini Audio APIs?\b/gi, 'cloud voice services')
+        .replace(/\bGemini\b/gi, 'voice and text services')
+        .replace(/\bfaster-whisper\b/gi, 'speech recognition')
+        .replace(/\bPiper\b/gi, 'speech synthesis')
+        .replace(/\bSIP\/VoIP\b/gi, 'phone line');
+    const decisions = loadStore().decisions.map((d) => ({
+      ...d,
+      title: cleanText(d.title),
+      context: cleanText(d.context),
+      decision: cleanText(d.decision),
+      consequences: cleanText(d.consequences),
+      options: d.options.map(cleanText),
+    }));
+    res.json({ decisions });
   });
 
   // --- Directions & Free OpenStreetMap / OSRM Camp Routing ---
@@ -796,6 +793,7 @@ export function createApp() {
     res.json({
       metrics: getOperationalMetrics(),
       callStats: callManager.getStats(),
+      telephony: listTelephonyProviders(),
     });
   });
 

@@ -401,7 +401,7 @@ export function DirectionsView({ initialCampId, initialOriginQuery }: Directions
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <p className="text-[12.5px] font-medium uppercase tracking-[0.06em] text-[#16845B]">
-              Free OpenStreetMap &amp; OSRM Routing
+              Interactive Camp Route Planner
             </p>
             <h1 className="mt-1 font-display text-[32px] font-semibold tracking-[-0.02em] text-[#123B32]">
               NYSC Camp Directions &amp; Fare Guide
@@ -555,7 +555,7 @@ export function DirectionsView({ initialCampId, initialOriginQuery }: Directions
               rel="noopener noreferrer"
               className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#16845B] hover:underline"
             >
-              Open full map in OpenStreetMap
+              Open full map externally
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
@@ -567,7 +567,7 @@ export function DirectionsView({ initialCampId, initialOriginQuery }: Directions
             <div
               ref={mapContainerRef}
               className="h-[400px] w-full md:h-[440px] z-0"
-              aria-label="Interactive OpenStreetMap showing NYSC camps and driving route"
+              aria-label="Interactive map showing NYSC camps and driving route"
             />
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8E3] bg-[#F7F8F5] px-4 py-2.5 text-[12px] text-[#718078]">
               <div className="flex flex-wrap items-center gap-4">
@@ -620,9 +620,9 @@ export function DirectionsView({ initialCampId, initialOriginQuery }: Directions
                   <div>
                     <p className="text-[12px] text-[#718078]">Route Source</p>
                     <p className="text-[14px] font-semibold text-[#123B32]">
-                      {routeData.provider === 'osrm' ? 'Live OSRM Driving Route' : 'Estimated Road Fallback'}
+                      {routeData.provider === 'osrm' ? 'Live Driving Route' : 'Estimated Road Route'}
                     </p>
-                    <p className="text-[11.5px] text-[#718078]">Free OpenStreetMap data</p>
+                    <p className="text-[11.5px] text-[#718078]">Road distance &amp; travel time</p>
                   </div>
                 </div>
               </div>

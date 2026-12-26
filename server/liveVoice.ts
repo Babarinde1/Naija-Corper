@@ -379,7 +379,7 @@ export function handleLiveVoiceConnection(clientWs: WebSocket): void {
       });
     } catch (err) {
       connecting = false;
-      const msg = err instanceof Error ? err.message : 'Unable to start Gemini Live voice session.';
+      const msg = err instanceof Error ? err.message : 'Unable to start live voice session.';
       sendJson(clientWs, { type: 'error', error: msg });
       closeAll();
     }

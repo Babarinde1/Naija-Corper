@@ -11,9 +11,9 @@ export function SourcesView() {
   const [statusFilter, setStatusFilter] = useState('all');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // Live Hybrid Retrieval Sandbox
+  // Live Retrieval Sandbox
   const [searchQuery, setSearchQuery] = useState('');
-  const [searchMode, setSearchMode] = useState<'hybrid' | 'keyword'>('hybrid');
+  const searchMode = 'hybrid' as const;
   const [searchResults, setSearchResults] = useState<RetrievedChunk[] | null>(null);
   const [searchNote, setSearchNote] = useState<string | null>(null);
   const [searching, setSearching] = useState(false);
@@ -75,12 +75,11 @@ export function SourcesView() {
       <div className="border-b border-[#E2E8E3] pb-7">
         <p className="text-[13px] font-medium text-[#946200]">Approved Public Corpus</p>
         <h1 className="mt-1.5 font-display text-[clamp(2rem,3.4vw,2.75rem)] font-medium tracking-[-0.02em] text-[#123B32]">
-          Knowledge Sources &amp; Retrieval Inspector
+          Knowledge Sources
         </h1>
         <p className="mt-2 max-w-[66ch] text-[15px] leading-relaxed text-[#718078]">
-          Every document carries explicit verification status, issuing source, and content hash. Test the
-          hybrid BM25 + TF-IDF retriever directly below to see how active, superseded, and unverified
-          sources are ranked.
+          Every document carries a clear verification status and issuing source. Search below to inspect
+          active, superseded, and unverified guidance.
         </p>
       </div>
 
@@ -98,15 +97,6 @@ export function SourcesView() {
             />
           </div>
           <div className="flex items-center gap-2">
-            <select
-              aria-label="Retrieval ranking mode"
-              value={searchMode}
-              onChange={(e) => setSearchMode(e.target.value as 'hybrid' | 'keyword')}
-              className="rounded-lg border border-[#C8D1C4] bg-white px-3 py-2.5 text-[13px] font-medium text-[#202B28]"
-            >
-              <option value="hybrid">Hybrid (BM25 + Vector)</option>
-              <option value="keyword">Keyword (BM25 Only)</option>
-            </select>
             <button
               type="submit"
               disabled={searching || !searchQuery.trim()}
@@ -159,7 +149,7 @@ export function SourcesView() {
                       </p>
                     </div>
                     <p className="font-mono text-[12px] tabular-nums text-[#16845B]">
-                      score {rc.score.toFixed(3)} · bm25 {rc.bm25Score.toFixed(2)} · vec {rc.vectorScore.toFixed(2)}
+                      {Math.min(99, Math.max(10, Math.round(rc.score * 100)))}% match
                     </p>
                   </div>
                   <p className="mt-2 text-[13.5px] leading-relaxed text-[#35463C]">{rc.chunk.text}</p>
@@ -215,7 +205,7 @@ export function SourcesView() {
               <th className="px-5 py-3.5">Document Title</th>
               <th className="px-4 py-3.5">Topic</th>
               <th className="px-4 py-3.5">Status</th>
-              <th className="px-4 py-3.5 text-right">Chunks</th>
+              <th className="px-4 py-3.5 text-right">Passages</th>
               <th className="px-4 py-3.5">Verified</th>
               <th className="px-4 py-3.5 text-right">Source</th>
             </tr>
@@ -247,8 +237,6 @@ export function SourcesView() {
                       {doc.issuingOrganisation}
                       <span className="mx-1.5" aria-hidden="true">·</span>
                       v{doc.version}
-                      <span className="mx-1.5" aria-hidden="true">·</span>
-                      <span className="font-mono">{doc.contentHash.slice(0, 8)}</span>
                     </p>
                   </td>
                   <td className="px-4 py-4 text-[#3D4F44]">{TOPIC_LABELS[doc.topic] ?? doc.topic}</td>
@@ -299,8 +287,7 @@ export function SourcesView() {
             <div className="flex items-start justify-between gap-4 border-b border-[#E2E8E3] pb-4">
               <div>
                 <p className="text-[12px] text-[#718078]">
-                  {TOPIC_LABELS[activeDoc.topic]} · Status: {activeDoc.status} · SHA-256:{' '}
-                  <span className="font-mono">{activeDoc.contentHash}</span>
+                  {TOPIC_LABELS[activeDoc.topic]} · Status: {activeDoc.status}
                 </p>
                 <h2 className="mt-1 font-display text-[23px] font-medium text-[#123B32]">{activeDoc.title}</h2>
               </div>
@@ -321,7 +308,7 @@ export function SourcesView() {
                 Indexed passages ({activeChunks.length})
               </h3>
               {loadingChunks ? (
-                <p className="text-[13px] text-[#718078]">Loading chunks…</p>
+                <p className="text-[13px] text-[#718078]">Loading passages…</p>
               ) : (
                 activeChunks.map((ch) => (
                   <div key={ch.id} className="rounded-lg border border-[#E2E8E3] bg-[#F9FAF8] p-4">

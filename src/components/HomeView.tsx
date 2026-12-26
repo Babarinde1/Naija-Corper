@@ -25,17 +25,17 @@ const HIGHLIGHTS = [
   {
     id: 'grounded',
     title: 'Grounded in public NYSC guidance',
-    body: 'Every answer pulls active documents first using hybrid retrieval, flags outdated notices visibly, and attaches official portal links so you can double-check directly.',
+    body: 'Every answer draws from verified active documents first, flags outdated notices clearly, and attaches official portal links so you can double-check directly.',
   },
   {
     id: 'privacy',
     title: 'Built to protect your personal details',
-    body: 'Passwords, OTPs, BVN, NIN, and bank PINs are blocked automatically before reaching any AI model. No user accounts or call recordings are stored by default.',
+    body: 'Passwords, OTPs, BVN, NIN, and bank PINs are blocked automatically before processing. No user accounts or call recordings are stored by default.',
   },
   {
     id: 'channels',
     title: 'Works across chat, live voice, and calls',
-    body: 'Ask by typing, talk naturally in a real-time browser voice call with interruption support, or dial in through our Voicebip and Twilio-ready phone adapters.',
+    body: 'Ask by typing, talk naturally in a real-time browser voice call with interruption support, or dial in through our inbound voice line.',
   },
 ] as const;
 
@@ -48,7 +48,7 @@ const FAQS = [
   {
     num: '02.',
     q: 'How accurate are the camp addresses and Naira fares?',
-    a: 'All 37 state and FCT orientation camp addresses are mapped using free OpenStreetMap and OSRM routing. Transport cost ranges in Naira are indicative estimates across public buses, private fuel, ride-hailing, and local transfers—confirm any temporary batch camp on your printed Call-Up Letter.',
+    a: 'All 37 state and FCT orientation camp addresses are mapped with live road routing. Transport cost ranges in Naira are indicative estimates across public buses, private fuel, ride-hailing, and local transfers—confirm any temporary batch camp on your printed Call-Up Letter.',
   },
   {
     num: '03.',
@@ -75,7 +75,7 @@ export function HomeView({ config, onNavigate }: HomeViewProps) {
     <div className="relative bg-[#F7F8F5]">
       {/* 1. Modern Aurora Hero with Auto-Playing Phone App Showcase */}
       <section className="naija-hero-aurora relative overflow-hidden border-b border-[#E0EBE4]">
-        <ParticleCanvas variant="light" density={34} />
+        <ParticleCanvas variant="light" density={42} />
         <div className="relative mx-auto max-w-[1240px] px-5 pt-12 pb-16 sm:px-8 md:pt-16 md:pb-20 lg:px-10 lg:pt-18 lg:pb-22">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
             {/* Left Copy Column */}
@@ -169,10 +169,10 @@ export function HomeView({ config, onNavigate }: HomeViewProps) {
             {[
               'nysc.gov.ng',
               'portal.nysc.org.ng',
-              'OpenStreetMap',
-              'OSRM Routing',
-              'Voicebip Ready',
-              'Twilio Ready',
+              '37 Camps Mapped',
+              'Live Voice Support',
+              'Naira Fare Estimates',
+              'Privacy First',
             ].map((item) => (
               <span
                 key={item}
@@ -391,12 +391,7 @@ export function HomeView({ config, onNavigate }: HomeViewProps) {
 
                     <div className="flex items-center gap-2.5 px-1 text-[12.5px] text-[#52655C]">
                       <ShieldCheck className="h-4 w-4 shrink-0 text-[#16845B]" />
-                      <span>
-                        Active telephony:{' '}
-                        <span className="font-semibold uppercase text-[#123B32]">
-                          {config?.activeTelephonyProvider ?? 'mock'}
-                        </span>
-                      </span>
+                      <span>Zero call audio or passwords retained</span>
                     </div>
                   </div>
                 </div>
@@ -435,7 +430,7 @@ export function HomeView({ config, onNavigate }: HomeViewProps) {
                 3
               </p>
               <p className="mt-2 max-w-[28ch] text-[13.5px] leading-relaxed text-[#718078]">
-                Text chat, live browser voice, and Voicebip/Twilio-ready telephone calls sharing one core.
+                Text chat, live browser voice, and inbound phone calls sharing one unified guide.
               </p>
             </div>
             <div>

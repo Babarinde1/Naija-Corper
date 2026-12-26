@@ -17,7 +17,6 @@ import {
 } from 'lucide-react';
 import { api } from '../services/api';
 import type {
-  AgentTrace,
   Channel,
   Citation,
   ConversationMessage,
@@ -66,7 +65,6 @@ export function AssistantView({
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [selectedMessageId, setSelectedMessageId] = useState<string | null>(null);
-  const [inspectorTab, setInspectorTab] = useState<'citations' | 'trace'>('citations');
   const [conflictBanner, setConflictBanner] = useState<string | null>(null);
 
   // Voice pipeline state
@@ -78,16 +76,13 @@ export function AssistantView({
   const [voiceName, setVoiceName] = useState<'Kore' | 'Puck' | 'Charon' | 'Fenrir' | 'Zephyr'>('Kore');
   const [wsStatus, setWsStatus] = useState<'disconnected' | 'reconnecting' | 'connected'>('disconnected');
 
-  // Inbound telephone simulator state
+  // Inbound call state
   const [callActive, setCallActive] = useState(false);
   const [callRinging, setCallRinging] = useState(false);
   const [callSid, setCallSid] = useState<string | null>(null);
   const [callDurationSec, setCallDurationSec] = useState(0);
-  const [webhookPreview, setWebhookPreview] = useState<string>('');
-  const [webhookLabel, setWebhookLabel] = useState<string>('Webhook Payload');
-  const [showWebhook, setShowWebhook] = useState(false);
 
-  // Real-time Gemini Live full-duplex voice state
+  // Real-time full-duplex voice state
   const [liveActive, setLiveActive] = useState(false);
   const [liveConnecting, setLiveConnecting] = useState(false);
   const [liveRinging, setLiveRinging] = useState(false);
@@ -395,7 +390,7 @@ export function AssistantView({
       setLiveConnecting(true);
       setLiveRinging(true);
       setVoiceState('processing');
-      setTtsSourceNote('Live real-time voice (gemini-4-live) · Speak naturally or interrupt anytime');
+      setTtsSourceNote('Live real-time voice · Speak naturally or interrupt anytime');
 
       try {
         // Prepare output AudioContext immediately inside the click gesture so ringback plays right away
@@ -462,26 +457,7 @@ export function AssistantView({
               setVoiceState('listening');
               if (targetChannel === 'telephone') {
                 setCallActive(true);
-                setCallSid(msg.sessionId || `live-${Date.now()}`);
-                setWebhookLabel('Live Stream');
-                setWebhookPreview(
-                  JSON.stringify(
-                    {
-                      transport: 'gemini-4-live (bidirectional PCM)',
-                      inputAudio: '16kHz 16-bit PCM mono',
-                      outputAudio: '24kHz 16-bit PCM mono',
-                      bargeIn: true,
-                      groundedTools: [
-                        'search_nysc_knowledge',
-                        'get_official_source_links',
-                        'open_camp_directions',
-                        'create_escalation_guidance',
-                      ],
-                    },
-                    null,
-                    2
-                  )
-                );
+                setCallSid(msg.sessionId || `call-${Date.now()}`);
               }
 
               // Start streaming 16kHz PCM mic chunks immediately
@@ -945,42 +921,6 @@ export function AssistantView({
         }, 1200);
       }
 
-      if (replyChannel === 'telephone') {
-        const activeProvider = config?.activeTelephonyProvider ?? 'mock';
-        const formattedPayload =
-          activeProvider === 'twilio'
-            ? `<Response>\n  <Say voice="alice">${reply.spokenSummary.replace(/[<>&]/g, '')}</Say>\n  <Gather input="speech" action="/api/v1/telephony/twilio/gather" method="POST" />\n</Response>`
-            : activeProvider === 'voicebip'
-              ? JSON.stringify(
-                  {
-                    received: true,
-                    call_id: callSid || reply.conversationId,
-                    response: reply.spokenSummary,
-                    end_call: false,
-                  },
-                  null,
-                  2
-                )
-              : JSON.stringify(
-                  {
-                    provider: 'mock',
-                    call_id: callSid || reply.conversationId,
-                    response_text: reply.spokenSummary,
-                    end_call: false,
-                  },
-                  null,
-                  2
-                );
-        setWebhookPreview(formattedPayload);
-        setWebhookLabel(
-          activeProvider === 'twilio'
-            ? 'Twilio TwiML XML'
-            : activeProvider === 'voicebip'
-              ? 'Voicebip BYOM JSON'
-              : 'Mock Sandbox JSON'
-        );
-      }
-
       if ((replyChannel === 'web_voice' || replyChannel === 'telephone') && autoSpeak) {
         void speakResponse(reply.spokenSummary, {
           onEnd: () => {
@@ -1000,7 +940,7 @@ export function AssistantView({
         }
       }
     },
-    [autoSpeak, callSid, config?.activeTelephonyProvider, speakResponse, startAutoListenTurn]
+    [autoSpeak, speakResponse, startAutoListenTurn]
   );
 
   // Connect & auto-reconnect classic scoped WebSocket only when NOT using live voice mode
@@ -1325,19 +1265,17 @@ export function AssistantView({
         window.setTimeout(resolve, 1800);
       });
 
-      const res = (await Promise.race([
-        api.startSimulatedCall() as Promise<
-          Awaited<ReturnType<typeof api.startSimulatedCall>> & { webhookPreviewLabel?: string }
-        >,
+      const res = await Promise.race([
+        api.startSimulatedCall(),
         timeoutPromise,
-      ])) as Awaited<ReturnType<typeof api.startSimulatedCall>> & { webhookPreviewLabel?: string };
+      ]);
 
       if (callRingTimerRef.current) {
         window.clearTimeout(callRingTimerRef.current);
         callRingTimerRef.current = null;
       }
 
-      // Let at least one natural ring sound complete before the telephony agent picks up
+      // Let at least one natural ring sound complete before the call agent picks up
       await minRingPromise;
       if (callAttemptIdRef.current !== attemptId) return;
 
@@ -1346,8 +1284,6 @@ export function AssistantView({
       callHandsFreeRef.current = true;
       callMicMutedRef.current = false;
       setCallMicMuted(false);
-      setWebhookPreview(res.twimlPreview);
-      setWebhookLabel(res.webhookPreviewLabel || 'Webhook Payload');
 
       // Warm self-introduction without reading long rules aloud
       const greetingText =
@@ -1454,8 +1390,6 @@ export function AssistantView({
 
   const citations: Citation[] = selectedMessage?.citations ?? [];
   const retrievedChunks: RetrievedChunk[] = selectedMessage?.retrievedChunks ?? [];
-  const trace: AgentTrace | undefined = selectedMessage?.trace;
-  const activeTel = config?.activeTelephonyProvider ?? 'mock';
 
   const formatDuration = (sec: number) => {
     const m = Math.floor(sec / 60);
@@ -1496,18 +1430,6 @@ export function AssistantView({
             ))}
           </div>
 
-          <select
-            aria-label="Reasoning engine mode"
-            value={engineMode}
-            onChange={(e) => setEngineMode(e.target.value as 'gemini' | 'local_rag')}
-            className="rounded-lg border border-[#E2E8E3] bg-white px-3 py-2 text-[13px] font-medium text-[#202B28] focus:border-[#16845B] focus:outline-none cursor-pointer"
-          >
-            <option value="gemini" disabled={!config?.geminiConfigured}>
-              Gemini Grounded {!config?.geminiConfigured ? '(no key)' : ''}
-            </option>
-            <option value="local_rag">Local Retrieval Mode</option>
-          </select>
-
           <button
             onClick={resetConversation}
             className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8E3] bg-white px-3.5 py-2 text-[13px] font-medium text-[#202B28] transition-colors hover:border-[#16845B] whitespace-nowrap shrink-0 cursor-pointer"
@@ -1526,14 +1448,14 @@ export function AssistantView({
               <div className="relative overflow-hidden border-b border-[#1E4F43] bg-[#123B32] p-6 text-[#F7F8F5]">
                 <ParticleCanvas
                   variant="dark"
-                  density={32}
-                  energyBoost={voiceState === 'listening' || voiceState === 'speaking' ? 2.1 : voiceState === 'muted' ? 0.35 : 1}
+                  density={36}
+                  energyBoost={voiceState === 'listening' || voiceState === 'speaking' ? 1.85 : voiceState === 'muted' ? 0.4 : 1}
                 />
                 <div className="relative flex flex-col gap-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="text-[13px] text-[#CBE0D6]">
                       <span className="font-medium text-white">
-                        {liveModeEnabled ? 'Real-Time Voice' : 'Push-to-Talk Voice'}:{' '}
+                        {liveModeEnabled ? 'Real-Time Voice' : 'Browser Voice'}:{' '}
                       </span>
                       <span className="capitalize">
                         {liveRinging ? 'ringing…' : liveConnecting ? 'connecting…' : voiceState}
@@ -1547,10 +1469,10 @@ export function AssistantView({
                               ? 'Live (speak freely or interrupt)'
                               : 'Instant natural conversation'
                           : wsStatus === 'connected'
-                            ? 'WebSocket connected'
+                            ? 'Connected'
                             : wsStatus === 'reconnecting'
-                              ? 'reconnecting…'
-                              : 'REST fallback'}
+                              ? 'Reconnecting…'
+                              : 'Standard mode'}
                       </span>
                     </div>
                     <div className="flex items-center gap-3">
@@ -1672,7 +1594,7 @@ export function AssistantView({
                     <p className="text-[12px] text-[#B8CFC5]">
                       {liveModeEnabled
                         ? 'Talk naturally without clicking Stop · Interrupt anytime · Live captions appear below'
-                        : ttsSourceNote ?? 'Classic transcribe-then-reply mode · Switch to text anytime below'}
+                        : ttsSourceNote ?? 'Tap to speak · Switch to text anytime below'}
                     </p>
                   </div>
                 </div>
@@ -1682,14 +1604,14 @@ export function AssistantView({
 
           {channel === 'telephone' && (
             <div className="relative overflow-hidden border-b border-[#1E4F43] bg-[#123B32] p-6 text-[#F7F8F5]">
-              <ParticleCanvas variant="dark" density={26} energyBoost={callActive || callRinging ? 1.8 : 0.7} />
+              <ParticleCanvas variant="dark" density={32} energyBoost={callActive || callRinging ? 1.65 : 0.8} />
               <div className="relative space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <p className="text-[13px] font-medium text-[#E6B84A]">
                       {liveActive && channel === 'telephone'
-                        ? `Live Telephony Call · Provider: ${activeTel.toUpperCase()} (Real-Time Two-Way)`
-                        : `Phone Line Simulator · Provider: ${activeTel.toUpperCase()} (Turn-Based)`}
+                        ? 'Live Voice Call · Two-Way Conversation'
+                        : 'Inbound Call Line · Hands-Free'}
                     </p>
                     <p className="mt-1 text-[14px] text-[#DDEAE4]">
                       {callRinging || liveRinging
@@ -1783,23 +1705,9 @@ export function AssistantView({
                   <span>
                     {callActive
                       ? 'Audio is not recorded · Keep passwords & OTPs private · Camp directions spoken aloud'
-                      : 'Independent NYSC line · Rings until answered (no long rules read aloud)'}
+                      : 'Independent NYSC guidance line · Rings until answered'}
                   </span>
-                  {webhookPreview && (
-                    <button
-                      onClick={() => setShowWebhook((s) => !s)}
-                      className="font-medium text-[#E6B84A] hover:underline cursor-pointer"
-                    >
-                      {showWebhook ? `Hide ${webhookLabel}` : `Inspect ${webhookLabel}`}
-                    </button>
-                  )}
                 </div>
-
-                {showWebhook && webhookPreview && (
-                  <pre className="overflow-x-auto rounded-lg border border-[#2C5D50] bg-[#0B241E] p-3 font-mono text-[11px] leading-relaxed text-[#CFE4DB]">
-                    {webhookPreview}
-                  </pre>
-                )}
               </div>
             </div>
           )}
@@ -1985,148 +1893,65 @@ export function AssistantView({
           </form>
         </div>
 
-        {/* Right: Citations & Agent Graph Trace */}
+        {/* Right: Clean Public Sources & Evidence */}
         <aside className="flex flex-col overflow-hidden rounded-xl border border-[#E2E8E3] bg-white lg:col-span-5">
           <div className="flex items-center justify-between border-b border-[#E2E8E3] px-5 py-3.5">
-            <div className="flex items-center gap-1 rounded-lg bg-[#EAF3EE] p-1">
-              <button
-                onClick={() => setInspectorTab('citations')}
-                className={`rounded-md px-3 py-1 text-[12.5px] font-medium transition-colors cursor-pointer ${
-                  inspectorTab === 'citations' ? 'bg-white text-[#123B32]' : 'text-[#52655C] hover:text-[#202B28]'
-                }`}
-              >
-                Sources &amp; Evidence ({citations.length})
-              </button>
-              <button
-                onClick={() => setInspectorTab('trace')}
-                className={`rounded-md px-3 py-1 text-[12.5px] font-medium transition-colors cursor-pointer ${
-                  inspectorTab === 'trace' ? 'bg-white text-[#123B32]' : 'text-[#52655C] hover:text-[#202B28]'
-                }`}
-              >
-                Agent Trace
-              </button>
-            </div>
+            <h2 className="text-[13px] font-semibold text-[#123B32]">
+              Sources &amp; Evidence ({citations.length})
+            </h2>
           </div>
 
           <div className="flex-1 overflow-y-auto p-5">
-            {inspectorTab === 'citations' ? (
-              citations.length === 0 ? (
-                <div className="py-10 text-center">
-                  <FileText className="mx-auto h-6 w-6 text-[#96A59D]" />
-                  <p className="mt-3 text-[14px] font-medium text-[#202B28]">No citations selected yet</p>
-                  <p className="mx-auto mt-1 max-w-xs text-[13px] leading-relaxed text-[#718078]">
-                    Ask a policy or procedure question to inspect the exact supporting passages, source
-                    freshness status, and official links.
-                  </p>
-                </div>
-              ) : (
-                <div className="space-y-5 divide-y divide-[#E2E8E3]">
-                  {citations.map((c, idx) => (
-                    <div key={`${c.documentId}-${idx}`} className={idx > 0 ? 'pt-5' : ''}>
-                      <div className="flex items-start justify-between gap-3">
-                        <h3 className="text-[14.5px] font-semibold leading-snug text-[#123B32]">{c.title}</h3>
-                        <span className="shrink-0 font-mono text-[11.5px] tabular-nums text-[#718078]">
-                          {c.status}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-[12.5px] text-[#718078]">
-                        {c.issuingOrganisation}
-                        <span className="mx-1.5" aria-hidden="true">·</span>
-                        {c.sectionHeading}
-                      </p>
-                      <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#2F3E3A]">{c.excerpt}</p>
-                      <a
-                        href={c.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-2.5 inline-flex items-center gap-1 text-[12.5px] font-medium text-[#16845B] hover:underline"
-                      >
-                        Verify on {new URL(c.sourceUrl).hostname}
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
-                    </div>
-                  ))}
-
-                  {retrievedChunks.length > 0 && (
-                    <div className="pt-5">
-                      <p className="text-[12px] font-medium text-[#718078]">Hybrid retrieval scores</p>
-                      <div className="mt-2.5 space-y-2">
-                        {retrievedChunks.map((rc) => (
-                          <div
-                            key={rc.chunk.id}
-                            className="flex items-center justify-between text-[12px] text-[#2F3E3A]"
-                          >
-                            <span className="truncate pr-3">{rc.chunk.sectionHeading}</span>
-                            <span className="shrink-0 font-mono tabular-nums text-[#16845B]">
-                              {rc.score.toFixed(2)} (bm25 {rc.bm25Score.toFixed(2)} / vec {rc.vectorScore.toFixed(2)})
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )
-            ) : !trace ? (
-              <p className="py-10 text-center text-[13.5px] text-[#718078]">
-                Send a question to inspect the shared agent workflow trace, allowlisted tools, and latency breakdown.
-              </p>
+            {citations.length === 0 ? (
+              <div className="py-10 text-center">
+                <FileText className="mx-auto h-6 w-6 text-[#96A59D]" />
+                <p className="mt-3 text-[14px] font-medium text-[#202B28]">No sources selected yet</p>
+                <p className="mx-auto mt-1 max-w-xs text-[13px] leading-relaxed text-[#718078]">
+                  Ask a policy or procedure question to inspect the exact supporting passages, source
+                  freshness status, and official links.
+                </p>
+              </div>
             ) : (
-              <div className="space-y-6">
-                <div className="grid grid-cols-2 gap-4 border-b border-[#E2E8E3] pb-4 text-[13px]">
-                  <div>
-                    <p className="text-[#718078]">Intent</p>
-                    <p className="mt-0.5 font-mono text-[12.5px] text-[#123B32]">{trace.intent}</p>
-                  </div>
-                  <div>
-                    <p className="text-[#718078]">Evidence</p>
-                    <p className="mt-0.5 font-mono text-[12.5px] text-[#123B32]">{trace.evidenceSufficiency}</p>
-                  </div>
-                  <div>
-                    <p className="text-[#718078]">Engine</p>
-                    <p className="mt-0.5 font-mono text-[12.5px] text-[#123B32]">{trace.modelName}</p>
-                  </div>
-                  <div>
-                    <p className="text-[#718078]">Total Latency</p>
-                    <p className="mt-0.5 font-mono text-[12.5px] tabular-nums text-[#123B32]">
-                      {trace.latencyMetrics.totalMs} ms
+              <div className="space-y-5 divide-y divide-[#E2E8E3]">
+                {citations.map((c, idx) => (
+                  <div key={`${c.documentId}-${idx}`} className={idx > 0 ? 'pt-5' : ''}>
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="text-[14.5px] font-semibold leading-snug text-[#123B32]">{c.title}</h3>
+                      <span className="shrink-0 font-mono text-[11.5px] tabular-nums text-[#718078]">
+                        {c.status}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-[12.5px] text-[#718078]">
+                      {c.issuingOrganisation}
+                      <span className="mx-1.5" aria-hidden="true">·</span>
+                      {c.sectionHeading}
                     </p>
+                    <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#2F3E3A]">{c.excerpt}</p>
+                    <a
+                      href={c.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2.5 inline-flex items-center gap-1 text-[12.5px] font-medium text-[#16845B] hover:underline"
+                    >
+                      Verify on {new URL(c.sourceUrl).hostname}
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
                   </div>
-                </div>
+                ))}
 
-                {trace.abstentionReason && (
-                  <div className="rounded-lg border border-[#E8D09A] bg-[#FCF7EC] px-3.5 py-2.5 text-[12.5px] text-[#946200]">
-                    <span className="font-medium">Abstention / policy note: </span>
-                    {trace.abstentionReason}
-                  </div>
-                )}
-
-                <div>
-                  <h3 className="text-[12.5px] font-semibold text-[#202B28]">Workflow nodes executed</h3>
-                  <ol className="mt-2.5 space-y-2.5">
-                    {trace.steps.map((st, idx) => (
-                      <li key={idx} className="flex items-start justify-between gap-3 text-[12.5px]">
-                        <div>
-                          <p className="font-mono font-medium text-[#16845B]">{st.node}</p>
-                          <p className="mt-0.5 text-[#718078]">{st.detail}</p>
-                        </div>
-                        <span className="shrink-0 font-mono tabular-nums text-[#718078]">{st.durationMs}ms</span>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-
-                {trace.toolCalls.length > 0 && (
-                  <div className="border-t border-[#E2E8E3] pt-4">
-                    <h3 className="text-[12.5px] font-semibold text-[#202B28]">Allowlisted tools invoked</h3>
-                    <div className="mt-2.5 space-y-3">
-                      {trace.toolCalls.map((tc, idx) => (
-                        <div key={idx} className="text-[12.5px]">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono font-medium text-[#123B32]">{tc.name}</span>
-                            <span className="font-mono text-[11.5px] text-[#718078]">{tc.status}</span>
-                          </div>
-                          <p className="mt-0.5 text-[#718078]">{tc.outputSummary}</p>
+                {retrievedChunks.length > 0 && (
+                  <div className="pt-5">
+                    <p className="text-[12px] font-medium text-[#718078]">Matched sections</p>
+                    <div className="mt-2.5 space-y-2">
+                      {retrievedChunks.map((rc) => (
+                        <div
+                          key={rc.chunk.id}
+                          className="flex items-center justify-between text-[12px] text-[#2F3E3A]"
+                        >
+                          <span className="truncate pr-3">{rc.chunk.sectionHeading}</span>
+                          <span className="shrink-0 font-mono tabular-nums text-[#16845B]">
+                            {Math.min(99, Math.max(10, Math.round(rc.score * 100)))}% match
+                          </span>
                         </div>
                       ))}
                     </div>

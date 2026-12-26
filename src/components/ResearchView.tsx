@@ -4,33 +4,33 @@ import { api } from '../services/api';
 import type { BenchmarkItem, DecisionRecord, EvaluationRun } from '../types';
 
 const RESEARCH_QUESTIONS = [
-  '1. Does RAG improve the factual accuracy of NYSC-related answers compared with a standalone LLM?',
-  '2. How does retrieval quality (Recall@k, MRR) affect grounded answer quality and citation coverage?',
-  '3. How accurately does the selected STT provider transcribe Nigerian English and NYSC terminology?',
-  '4. What is the end-to-end latency of the chained voice architecture (STT → Agent → TTS)?',
-  '5. How does conversation-scoped multi-turn context affect task completion?',
+  '1. Does grounded retrieval improve the factual accuracy of NYSC-related answers compared with ungrounded responses?',
+  '2. How does search quality (Recall@k, MRR) affect answer reliability and citation coverage?',
+  '3. How accurately does voice input understand Nigerian English and NYSC terminology?',
+  '4. What is the end-to-end response latency during live voice and phone conversations?',
+  '5. How does multi-turn conversation context affect task completion across topics?',
   '6. How reliably does the system abstain when sources are outdated, missing, or contradictory?',
 ];
 
 const ROADMAP_PHASES = [
-  { phase: 'Phase 0–1', title: 'Scope, Source Audit & Backend Foundation', status: 'Completed' },
-  { phase: 'Phase 2', title: 'Knowledge Ingestion, Chunking & Hybrid RAG', status: 'Completed' },
-  { phase: 'Phase 3', title: 'Shared Multi-Turn Agent & Allowlisted Tools', status: 'Completed' },
-  { phase: 'Phase 4', title: 'Editorial Web Chat & Evidence UI', status: 'Completed' },
-  { phase: 'Phase 5', title: 'Browser Voice (WebSocket, STT, TTS & Interrupt)', status: 'Active' },
-  { phase: 'Phase 6', title: 'Inbound Telephony (Twilio Webhook + Simulator)', status: 'Adapter Ready' },
-  { phase: 'Phase 7', title: 'Protected Admin Console & Security Controls', status: 'Completed' },
-  { phase: 'Phase 8', title: 'Nigerian English Audio WER & Full Benchmark', status: 'Open Research' },
-  { phase: 'Phase 9', title: 'Production Deployment & Live Number Audit', status: 'Pending Approval' },
+  { phase: 'Phase 0–1', title: 'Scope, Source Audit & Core Foundation', status: 'Completed' },
+  { phase: 'Phase 2', title: 'Document Ingestion & Source Freshness Gating', status: 'Completed' },
+  { phase: 'Phase 3', title: 'Shared Multi-Turn Guidance & Safety Checks', status: 'Completed' },
+  { phase: 'Phase 4', title: 'Web Chat & Evidence Panel', status: 'Completed' },
+  { phase: 'Phase 5', title: 'Live Browser Voice & Interruption Support', status: 'Active' },
+  { phase: 'Phase 6', title: 'Inbound Phone Line Support', status: 'Ready' },
+  { phase: 'Phase 7', title: 'Protected Admin Console & Privacy Controls', status: 'Completed' },
+  { phase: 'Phase 8', title: 'Nigerian English Speech Accuracy Benchmark', status: 'Open Research' },
+  { phase: 'Phase 9', title: 'Production Rollout & Ongoing Audits', status: 'Active' },
 ];
 
-const PROVIDER_INTERFACES = [
-  { name: 'TelephonyProvider', current: 'Mock / Voicebip (NGN BYOM) / Twilio', localAlt: 'TELEPHONY_PROVIDER env switch' },
-  { name: 'SpeechToTextProvider', current: 'gemini-3.5-transcribe (cloud)', localAlt: 'faster-whisper candidate' },
-  { name: 'TextToSpeechProvider', current: 'gemini-3.8-flash-lite-tts (WAV)', localAlt: 'Piper TTS candidate' },
-  { name: 'LanguageModelProvider', current: 'gemini-helium (Interactions API)', localAlt: 'Local RAG synthesizer' },
-  { name: 'VectorStore', current: 'In-process Hybrid BM25 + TF-IDF', localAlt: 'FAISS / Chroma / pgvector' },
-  { name: 'EmbeddingProvider', current: 'Term-frequency semantic vectors', localAlt: 'gemini-embedding-2' },
+const DESIGN_PILLARS = [
+  { name: 'Grounded Answers', detail: 'Every factual reply draws from verified active public NYSC documents first.' },
+  { name: 'Freshness & Conflict Checks', detail: 'Outdated or unverified notices are clearly flagged instead of presented as current.' },
+  { name: 'Natural Voice Support', detail: 'Supports real-time two-way browser calls and inbound phone conversations.' },
+  { name: 'Strict Scope Guard', detail: 'Politely redirects unrelated non-NYSC topics back to service-year guidance.' },
+  { name: 'Credential Safety', detail: 'Blocks passwords, OTPs, BVN, NIN, and PINs automatically before processing.' },
+  { name: 'Camp Route Guidance', detail: 'Covers all 37 state and FCT orientation camps with indicative Naira fare ranges.' },
 ];
 
 export function ResearchView() {
@@ -98,9 +98,9 @@ export function ResearchView() {
             onChange={(e) => setConfigChoice(e.target.value as EvaluationRun['configuration'])}
             className="rounded-lg border border-[#C8D1C4] bg-white px-3.5 py-2.5 text-[13px] font-medium text-[#202B28]"
           >
-            <option value="hybrid_active">Hybrid + Freshness Gate</option>
-            <option value="keyword_only">Keyword BM25 Only</option>
-            <option value="unfiltered_freshness">Unfiltered Ablation</option>
+            <option value="hybrid_active">Standard (Freshness Gate)</option>
+            <option value="keyword_only">Keyword Match Only</option>
+            <option value="unfiltered_freshness">Unfiltered Comparison</option>
           </select>
           <button
             onClick={() => void handleRun()}
@@ -125,7 +125,7 @@ export function ResearchView() {
           [
             { id: 'evaluations', label: 'Evaluation Runs' },
             { id: 'benchmark', label: `Benchmark (${benchmark.length})` },
-            { id: 'architecture', label: 'Roadmap & Adapters' },
+            { id: 'architecture', label: 'Roadmap & Design' },
             { id: 'decisions', label: `Decision Log (${decisions.length})` },
           ] as const
         ).map((tab) => (
@@ -295,19 +295,15 @@ export function ResearchView() {
           </div>
 
           <div className="rounded-xl border border-[#E2E8E3] bg-white p-6 lg:col-span-6">
-            <h2 className="font-display text-[22px] font-medium text-[#123B32]">Provider Abstraction Interfaces</h2>
+            <h2 className="font-display text-[22px] font-medium text-[#123B32]">Core Design Pillars</h2>
             <p className="mt-1.5 text-[13.5px] text-[#718078]">
-              Every external model or telephony service sits behind a swappable contract.
+              Every guidance channel follows the same safety, privacy, and verification rules.
             </p>
             <div className="mt-5 divide-y divide-[#E2E8E3]">
-              {PROVIDER_INTERFACES.map((p) => (
+              {DESIGN_PILLARS.map((p) => (
                 <div key={p.name} className="py-3">
-                  <p className="font-mono text-[13px] font-medium text-[#16845B]">{p.name}</p>
-                  <p className="mt-0.5 text-[13px] text-[#35463C]">
-                    Active: {p.current}
-                    <span className="mx-2 text-[#B6C2B8]" aria-hidden="true">·</span>
-                    Swap option: {p.localAlt}
-                  </p>
+                  <p className="text-[14px] font-semibold text-[#16845B]">{p.name}</p>
+                  <p className="mt-0.5 text-[13px] text-[#35463C]">{p.detail}</p>
                 </div>
               ))}
             </div>
