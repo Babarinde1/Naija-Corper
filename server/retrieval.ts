@@ -200,7 +200,7 @@ export function retrieveKnowledge(query: string, options: RetrievalOptions = {})
       if (combined > 0.24) sawSupersededMatch = true;
       if (!includeSuperseded) {
         combined *= 0.42;
-        statusNote = 'Superseded historical source — prefer current active guidance.';
+        statusNote = 'Superseded historical source. Prefer current active guidance.';
       } else {
         statusNote = 'Superseded historical source.';
       }
@@ -208,7 +208,7 @@ export function retrieveKnowledge(query: string, options: RetrievalOptions = {})
       if (combined > 0.24) sawUnverifiedMatch = true;
       if (!includeUnverified) {
         combined *= 0.58;
-        statusNote = 'Unverified draft — cannot be used as definitive policy.';
+        statusNote = 'Unverified draft. Cannot be used as definitive policy.';
       } else {
         statusNote = 'Unverified draft pending admin verification.';
       }

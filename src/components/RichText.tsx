@@ -6,7 +6,9 @@ function stripMarkdownArtifacts(text: string): string {
     .replace(/[*`~_|<>\\]/g, '')
     .replace(/^[ \t]*#{1,6}[ \t]+/gm, '')
     .replace(/^[ \t]*[-•][ \t]+/gm, '')
-    .replace(/[—–]/g, ' - ')
+    .replace(/\s*—\s*/g, ', ')
+    .replace(/(\d)\s*–\s*(\d)/g, '$1-$2')
+    .replace(/\s*–\s*/g, ', ')
     .trim();
 }
 

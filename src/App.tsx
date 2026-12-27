@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ExternalLink, Menu, X } from 'lucide-react';
 import { AdminView } from './components/AdminView';
 import { AssistantView } from './components/AssistantView';
@@ -7,9 +7,10 @@ import { type AppRoute, HomeView } from './components/HomeView';
 import { PrivacyView } from './components/PrivacyView';
 import { ResearchView } from './components/ResearchView';
 import { SourcesView } from './components/SourcesView';
+import { SupportModal } from './components/SupportModal';
 import { ASSETS } from './constants/assets';
 import { api } from './services/api';
-import type { Channel, PublicConfig } from './types';
+import type { Channel, PublicConfig, SupportAccountConfig } from './types';
 
 const NAV_ITEMS: Array<{ id: AppRoute; label: string }> = [
   { id: 'home', label: 'Home' },
@@ -59,6 +60,9 @@ export default function App() {
   );
   const [initialChannel, setInitialChannel] = useState<Channel>('web_text');
   const [config, setConfig] = useState<PublicConfig | null>(null);
+  const [supportAccount, setSupportAccount] = useState<SupportAccountConfig | null>(null);
+  const [supportModalOpen, setSupportModalOpen] = useState(false);
+  const hasAutoShownSupportRef = useRef(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -76,7 +80,20 @@ export default function App() {
   useEffect(() => {
     api
       .getPublicConfig()
-      .then(setConfig)
+      .then((loaded) => {
+        setConfig(loaded);
+        if (loaded.supportAccount) {
+          setSupportAccount(loaded.supportAccount);
+          if (
+            loaded.supportAccount.enabled &&
+            !hasAutoShownSupportRef.current &&
+            getRouteFromPath(window.location.pathname) !== 'admin'
+          ) {
+            hasAutoShownSupportRef.current = true;
+            setSupportModalOpen(true);
+          }
+        }
+      })
       .catch(() => {
         // Keep app usable even if config request retries
       });
@@ -114,10 +131,10 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F7F8F5] text-[#202B28]">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#F7F8F5] text-[#202B28]">
       {/* Strict 3-Zone Top Bar Contract */}
       <header className="sticky top-0 z-40 border-b border-[#E2E8E3] bg-[#F7F8F5]/92 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-8 px-6 md:px-10">
+        <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-3 px-4 sm:gap-8 sm:px-6 md:px-10">
           {/* Zone 1: New logo mark + clean single-line wordmark */}
           <button
             type="button"
@@ -224,7 +241,14 @@ export default function App() {
         {route === 'sources' && <SourcesView />}
         {route === 'research' && <ResearchView />}
         {route === 'privacy' && <PrivacyView />}
-        {route === 'admin' && <AdminView />}
+        {route === 'admin' && (
+          <AdminView
+            onSupportAccountUpdated={(updated) => {
+              setSupportAccount(updated);
+              setConfig((prev) => (prev ? { ...prev, supportAccount: updated } : prev));
+            }}
+          />
+        )}
       </main>
 
       {/* Quiet Editorial Footer */}
@@ -264,6 +288,15 @@ export default function App() {
               <button onClick={() => navigate('privacy')} className="hover:text-[#16845B] cursor-pointer">
                 Privacy
               </button>
+              {supportAccount && (
+                <button
+                  type="button"
+                  onClick={() => setSupportModalOpen(true)}
+                  className="font-medium text-[#16845B] hover:text-[#123B32] cursor-pointer"
+                >
+                  Support Project
+                </button>
+              )}
               <a
                 href="https://www.nysc.gov.ng/"
                 target="_blank"
@@ -302,6 +335,14 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {supportAccount && (
+        <SupportModal
+          open={supportModalOpen}
+          account={supportAccount}
+          onClose={() => setSupportModalOpen(false)}
+        />
+      )}
     </div>
   );
 }

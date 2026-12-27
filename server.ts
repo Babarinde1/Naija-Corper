@@ -26,6 +26,7 @@ import {
   getDocumentById,
   getDocuments,
   getOperationalMetrics,
+  getSupportAccount,
   isAdminClaimed,
   isEnvAdminConfigured,
   loadStore,
@@ -36,6 +37,7 @@ import {
   revokeAdminToken,
   updateDecisionRecord,
   updateDocumentStatus,
+  updateSupportAccount,
   verifyAdminToken,
 } from './server/store.js';
 import {
@@ -230,8 +232,13 @@ export function createApp() {
       officialLinks: OFFICIAL_LINKS,
       documentCount: docs.length,
       chunkCount: metrics.totalChunks,
+      supportAccount: getSupportAccount(),
     };
     res.json(config);
+  });
+
+  app.get('/api/v1/support-account', (_req, res) => {
+    res.json({ supportAccount: getSupportAccount() });
   });
 
   // --- Shared Agent Chat Endpoint (with scoped server-side session isolation) ---
@@ -794,7 +801,31 @@ export function createApp() {
       metrics: getOperationalMetrics(),
       callStats: callManager.getStats(),
       telephony: listTelephonyProviders(),
+      supportAccount: getSupportAccount(),
     });
+  });
+
+  const patchSupportAccountSchema = z.object({
+    enabled: z.boolean().optional(),
+    header: z.string().trim().min(2, 'Header must be at least 2 characters.').max(80).optional(),
+    message: z.string().trim().min(10, 'Message must be at least 10 characters.').max(800).optional(),
+    bankName: z.string().trim().min(2, 'Bank name must be at least 2 characters.').max(60).optional(),
+    accountNumber: z
+      .string()
+      .trim()
+      .regex(/^\d{6,20}$/, 'Account number must contain 6 to 20 digits only.')
+      .optional(),
+    accountName: z.string().trim().min(2, 'Account name must be at least 2 characters.').max(100).optional(),
+  });
+
+  app.patch('/api/v1/admin/support-account', requireAdmin, rateLimit(20), (req, res) => {
+    const parsed = patchSupportAccountSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid support account details.' });
+      return;
+    }
+    const updated = updateSupportAccount(parsed.data);
+    res.json({ supportAccount: updated });
   });
 
   app.get('/api/v1/admin/documents', requireAdmin, (_req, res) => {

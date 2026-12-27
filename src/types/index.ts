@@ -232,6 +232,16 @@ export interface AdminTelephonyInfo {
   }>;
 }
 
+export interface SupportAccountConfig {
+  enabled: boolean;
+  header: string;
+  message: string;
+  bankName: string;
+  accountNumber: string;
+  accountName: string;
+  updatedAt: string;
+}
+
 export interface PublicConfig {
   productName: string;
   tagline: string;
@@ -246,4 +256,5 @@ export interface PublicConfig {
   officialLinks: Array<{ label: string; url: string; description: string }>;
   documentCount: number;
   chunkCount: number;
+  supportAccount: SupportAccountConfig;
 }

@@ -12,6 +12,7 @@ import type {
   OperationalMetrics,
   PublicConfig,
   RetrievedChunk,
+  SupportAccountConfig,
 } from '../types';
 
 async function requestJson<T>(url: string, options: RequestInit = {}): Promise<T> {
@@ -31,6 +32,8 @@ async function requestJson<T>(url: string, options: RequestInit = {}): Promise<T
 
 export const api = {
   getPublicConfig: () => requestJson<PublicConfig>('/api/v1/config/public'),
+
+  getSupportAccount: () => requestJson<{ supportAccount: SupportAccountConfig }>('/api/v1/support-account'),
 
   sendChat: (payload: {
     conversationId?: string;
@@ -143,7 +146,18 @@ export const api = {
       metrics: OperationalMetrics;
       callStats: { activeCount: number; recentEnded: number };
       telephony: AdminTelephonyInfo;
+      supportAccount: SupportAccountConfig;
     }>('/api/v1/admin/metrics', { headers: { Authorization: `Bearer ${token}` } }),
+
+  updateSupportAccount: (
+    token: string,
+    updates: Partial<Omit<SupportAccountConfig, 'updatedAt'>>
+  ) =>
+    requestJson<{ supportAccount: SupportAccountConfig }>('/api/v1/admin/support-account', {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(updates),
+    }),
 
   getAdminDocuments: (token: string) =>
     requestJson<{ documents: KnowledgeDocument[] }>('/api/v1/admin/documents', {

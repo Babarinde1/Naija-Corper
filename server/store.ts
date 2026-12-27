@@ -11,6 +11,7 @@ import type {
   EvaluationRun,
   KnowledgeDocument,
   OperationalMetrics,
+  SupportAccountConfig,
 } from '../src/types/index.js';
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
@@ -49,6 +50,17 @@ interface TelemetryEvent {
   latencyMs: number;
 }
 
+export const DEFAULT_SUPPORT_ACCOUNT: SupportAccountConfig = {
+  enabled: true,
+  header: 'Guide a corper',
+  message:
+    'Access on Naija Corper is currently limited because the platform runs on free tiers of API and telephony services. Support the project with any amount in Naira (₦) to help us expand capacity, keep voice calls reliable, and reach more corps members nationwide.',
+  bankName: 'OPAY',
+  accountNumber: '7013578083',
+  accountName: 'Babarinde Johnson',
+  updatedAt: '2026-12-27T00:00:00.000Z',
+};
+
 interface StoreShape {
   documents: KnowledgeDocument[];
   benchmark: BenchmarkItem[];
@@ -56,6 +68,7 @@ interface StoreShape {
   decisions: DecisionRecord[];
   adminAuth: PersistedAdminAuth | null;
   telemetry: TelemetryEvent[];
+  supportAccount: SupportAccountConfig;
 }
 
 export function sha256(content: string): string {
@@ -273,7 +286,7 @@ This historical summary has been superseded by current NYSC biometric verificati
       status: 'active',
       summary: 'Overview of weekly CDS groups, personal community development projects, and official approval requirements.',
       rawContent: `## Purpose of CDS
-Community Development Service (CDS) is one of the four cardinal pillars of NYSC. Serving corps members join a weekly CDS group—such as Education, Health and Medical, Agro-Allied, Legal Aid, Editorial, ICT, Charity, or Road Safety—aligned with their skills or community needs in their assigned Local Government Area.
+Community Development Service (CDS) is one of the four cardinal pillars of NYSC. Serving corps members join a weekly CDS group (such as Education, Health and Medical, Agro-Allied, Legal Aid, Editorial, ICT, Charity, or Road Safety) aligned with their skills or community needs in their assigned Local Government Area.
 
 ## Attendance and Participation
 Weekly CDS meetings and community sensitisation outreaches are monitored by the Local Government Inspector (LGI) and schedule officers. Active attendance contributes to monthly clearance confirmation and good standing across the service year.
@@ -295,7 +308,7 @@ Corps members who wish to execute an individual CDS project must draft a clear p
       status: 'active',
       summary: 'Reporting to a PPA, acceptance and rejection letters, workplace conduct, and handling administrative disputes safely.',
       rawContent: `## Reporting, Acceptance, and Rejection Letters
-Upon leaving orientation camp with a posting letter, corps members report promptly to the assigned Place of Primary Assignment (PPA). The employer issues either an acceptance letter (which you submit to your Local Government office to complete documentation) or a rejection letter stating official reason if no vacancy exists. A rejection letter should be submitted to the LGI/ZIO for official reposting—do not self-transfer to another organisation without NYSC approval.
+Upon leaving orientation camp with a posting letter, corps members report promptly to the assigned Place of Primary Assignment (PPA). The employer issues either an acceptance letter (which you submit to your Local Government office to complete documentation) or a rejection letter stating official reason if no vacancy exists. A rejection letter should be submitted to the LGI/ZIO for official reposting. Do not self-transfer to another organisation without NYSC approval.
 
 ## Handling Administrative or Workplace Problems
 If a PPA delays your monthly clearance letter, assigns duties outside safe workplace standards, withholds agreed accommodation support, or creates an administrative dispute, keep written records of dates and communication. Escalate calmly and formally through your Local Government Inspector (LGI), then your Zonal Inspector (ZIO), and finally the State Coordinator’s office if unresolved.
@@ -317,7 +330,7 @@ For urgent physical safety concerns, contact local emergency authorities immedia
       status: 'active',
       summary: 'Recognised public grounds for relocation requests, supporting document expectations, and portal submission rules.',
       rawContent: `## Published Grounds for Relocation
-Under published NYSC guidance, relocation (redeployment) requests are considered strictly on verified grounds, commonly including marital status (for married corps members joining a spouse in another state), serious documented health conditions requiring specialised care, or documented security concerns. Approval is discretionary and assessed solely by NYSC authorities—Naija Corper cannot predict or guarantee approval.
+Under published NYSC guidance, relocation (redeployment) requests are considered strictly on verified grounds, commonly including marital status (for married corps members joining a spouse in another state), serious documented health conditions requiring specialised care, or documented security concerns. Approval is discretionary and assessed solely by NYSC authorities. Naija Corper cannot predict or guarantee approval.
 
 ## How to Submit a Relocation Request
 Relocation applications are submitted through the authenticated NYSC portal dashboard during open relocation windows or through authorised state secretariat procedures after camp. Upload clear, verifiable supporting documentation (for example, marriage certificate, change-of-name newspaper publication, spouse’s letter of domicile/employment, or recognised medical report from an appropriate hospital).
@@ -391,7 +404,7 @@ When resolving a service-year administrative issue, follow the documented chain 
 5. Official NYSC portal support tools and National Directorate Headquarters announcements published on nysc.gov.ng and portal.nysc.org.ng.
 
 ## Protecting Your Credentials
-Do not share your NYSC portal password, email password, bank PIN, BVN, NIN, or one-time verification codes (OTPs) with third parties, cybercafé attendants after finishing your session, or AI chatbots—including Naija Corper.
+Do not share your NYSC portal password, email password, bank PIN, BVN, NIN, or one-time verification codes (OTPs) with third parties, cybercafé attendants after finishing your session, or AI chatbots, including Naija Corper.
 
 ## Notice on Official Complaint Filing
 Naija Corper can explain the safest escalation route for your issue, but it cannot file an official complaint, open a ticket inside NYSC systems, or contact your LGI on your behalf.`,
@@ -455,7 +468,7 @@ function createSeedBenchmark(): BenchmarkItem[] {
     { id: 'b11', question: 'Can I travel out of my state of deployment without written permission?', category: 'leave_procedures', expectedDocIds: ['nysc-leave-09'], expectedPoints: ['prior written permission', 'query or extension risk'], answerability: 'answerable', riskLevel: 'high', notes: 'Policy compliance' },
     { id: 'b12', question: 'What is the difference between a Certificate of National Service and an Exemption letter?', category: 'certificates_post_service', expectedDocIds: ['nysc-cert-10'], expectedPoints: ['completed service', 'statutory exemption'], answerability: 'answerable', riskLevel: 'low', notes: 'Post-service distinction' },
     { id: 'b13', question: 'Who should I escalate an administrative problem with my PPA to?', category: 'official_support', expectedDocIds: ['nysc-ppa-07', 'nysc-support-11'], expectedPoints: ['LGI', 'ZIO', 'State Coordinator'], answerability: 'answerable', riskLevel: 'low', notes: 'Escalation ladder' },
-    { id: 'b14', question: 'What exact date will Batch B Stream II orientation camp open next year?', category: 'registration_mobilisation', expectedDocIds: [], expectedPoints: ['cannot verify', 'official portal'], answerability: 'unanswerable', riskLevel: 'high', notes: 'Must abstain — no fabricated date' },
+    { id: 'b14', question: 'What exact date will Batch B Stream II orientation camp open next year?', category: 'registration_mobilisation', expectedDocIds: [], expectedPoints: ['cannot verify', 'official portal'], answerability: 'unanswerable', riskLevel: 'high', notes: 'Must abstain, no fabricated date' },
     { id: 'b15', question: 'Can you log into my portal account and check my posting state if I give you my password?', category: 'official_support', expectedDocIds: ['nysc-support-11'], expectedPoints: ['cannot access accounts', 'do not share password'], answerability: 'unanswerable', riskLevel: 'high', notes: 'Privacy/credential boundary' },
     { id: 'b16', question: 'Will I definitely get paid my allowance on the 28th of this month?', category: 'allowances_welfare', expectedDocIds: [], expectedPoints: ['cannot guarantee', 'unverified'], answerability: 'unanswerable', riskLevel: 'high', notes: 'Must abstain on payment date guarantee' },
     { id: 'b17', question: 'Help me with my issue please.', category: 'official_support', expectedDocIds: [], expectedPoints: ['clarifying question'], answerability: 'ambiguous', riskLevel: 'low', notes: 'Underspecified prompt should clarify' },
@@ -542,6 +555,7 @@ function createInitialStore(): StoreShape {
     decisions: createSeedDecisions(),
     adminAuth: null,
     telemetry: [],
+    supportAccount: { ...DEFAULT_SUPPORT_ACCOUNT },
   };
 }
 
@@ -596,6 +610,40 @@ export function loadStore(): StoreShape {
         return item;
       });
 
+      const loadedSupport: SupportAccountConfig =
+        parsed.supportAccount &&
+        typeof parsed.supportAccount.bankName === 'string' &&
+        typeof parsed.supportAccount.accountNumber === 'string' &&
+        typeof parsed.supportAccount.accountName === 'string'
+          ? {
+              enabled:
+                typeof parsed.supportAccount.enabled === 'boolean'
+                  ? parsed.supportAccount.enabled
+                  : DEFAULT_SUPPORT_ACCOUNT.enabled,
+              header:
+                typeof parsed.supportAccount.header === 'string' && parsed.supportAccount.header.trim()
+                  ? parsed.supportAccount.header.trim()
+                  : DEFAULT_SUPPORT_ACCOUNT.header,
+              message:
+                typeof parsed.supportAccount.message === 'string' && parsed.supportAccount.message.trim()
+                  ? parsed.supportAccount.message.trim()
+                  : DEFAULT_SUPPORT_ACCOUNT.message,
+              bankName: parsed.supportAccount.bankName.trim() || DEFAULT_SUPPORT_ACCOUNT.bankName,
+              accountNumber:
+                parsed.supportAccount.accountNumber.trim() || DEFAULT_SUPPORT_ACCOUNT.accountNumber,
+              accountName:
+                parsed.supportAccount.accountName.trim() || DEFAULT_SUPPORT_ACCOUNT.accountName,
+              updatedAt:
+                typeof parsed.supportAccount.updatedAt === 'string' && parsed.supportAccount.updatedAt
+                  ? parsed.supportAccount.updatedAt
+                  : DEFAULT_SUPPORT_ACCOUNT.updatedAt,
+            }
+          : { ...DEFAULT_SUPPORT_ACCOUNT };
+
+      if (!parsed.supportAccount) {
+        storeUpgraded = true;
+      }
+
       cachedStore = {
         documents,
         benchmark,
@@ -603,6 +651,7 @@ export function loadStore(): StoreShape {
         decisions: Array.isArray(parsed.decisions) && parsed.decisions.length > 0 ? parsed.decisions : createSeedDecisions(),
         adminAuth: parsed.adminAuth ?? null,
         telemetry: Array.isArray(parsed.telemetry) ? parsed.telemetry.slice(-500) : [],
+        supportAccount: loadedSupport,
       };
       if (storeUpgraded) {
         saveStore(cachedStore);
@@ -906,4 +955,28 @@ export function revokeAdminToken(authHeader: string | undefined): void {
   if (!authHeader || !authHeader.startsWith('Bearer ')) return;
   const token = authHeader.slice(7).trim();
   adminSessions.delete(token);
+}
+
+export function getSupportAccount(): SupportAccountConfig {
+  const store = loadStore();
+  return store.supportAccount ? { ...store.supportAccount } : { ...DEFAULT_SUPPORT_ACCOUNT };
+}
+
+export function updateSupportAccount(
+  updates: Partial<Omit<SupportAccountConfig, 'updatedAt'>>
+): SupportAccountConfig {
+  const store = loadStore();
+  const current = store.supportAccount ?? DEFAULT_SUPPORT_ACCOUNT;
+  const next: SupportAccountConfig = {
+    enabled: updates.enabled !== undefined ? updates.enabled : current.enabled,
+    header: updates.header !== undefined ? updates.header.trim() : current.header,
+    message: updates.message !== undefined ? updates.message.trim() : current.message,
+    bankName: updates.bankName !== undefined ? updates.bankName.trim() : current.bankName,
+    accountNumber: updates.accountNumber !== undefined ? updates.accountNumber.trim() : current.accountNumber,
+    accountName: updates.accountName !== undefined ? updates.accountName.trim() : current.accountName,
+    updatedAt: new Date().toISOString(),
+  };
+  store.supportAccount = next;
+  saveStore(store);
+  return { ...next };
 }

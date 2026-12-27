@@ -884,7 +884,7 @@ export function AssistantView({
         window.setTimeout(notifyStart, 900);
       } else {
         notifyStart();
-        setTtsSourceNote('No audio playback engine available — read transcript below.');
+        setTtsSourceNote('No audio playback engine available. Please read the transcript below.');
         notifyEnd('idle');
       }
     },
@@ -912,7 +912,7 @@ export function AssistantView({
       setSelectedMessageId(reply.messageId);
       setLoading(false);
 
-      // Only auto-redirect the browser page for web chat & browser voice — telephone callers hear spoken camp directions instead
+      // Only auto-redirect the browser page for web chat & browser voice; telephone callers hear spoken camp directions instead
       if (reply.navigationAction?.route === 'directions' && replyChannel !== 'telephone') {
         const { campId, originQuery } = reply.navigationAction;
         if (navRedirectTimerRef.current) window.clearTimeout(navRedirectTimerRef.current);
@@ -1257,7 +1257,7 @@ export function AssistantView({
 
       const timeoutPromise = new Promise<never>((_, reject) => {
         callRingTimerRef.current = window.setTimeout(() => {
-          reject(new Error('No answer — the call agent did not respond in time.'));
+          reject(new Error('No answer. The call agent did not respond in time.'));
         }, 12000);
       });
 
@@ -1622,7 +1622,7 @@ export function AssistantView({
                             ? liveActive
                               ? `Connected (${callSid}) · ${formatDuration(callDurationSec)} · Live hands-free call`
                               : voiceState === 'listening'
-                                ? `Connected (${callSid}) · ${formatDuration(callDurationSec)} · Listening — just speak naturally`
+                                ? `Connected (${callSid}) · ${formatDuration(callDurationSec)} · Listening, just speak naturally`
                                 : `Connected (${callSid}) · ${formatDuration(callDurationSec)} · Hands-free call active`
                             : 'Rings until the agent picks up, introduces itself warmly, and converses with you.'}
                     </p>
@@ -1962,7 +1962,7 @@ export function AssistantView({
           </div>
 
           <div className="border-t border-[#E2E8E3] bg-[#F7F8F5] px-5 py-3 text-[11.5px] leading-relaxed text-[#718078]">
-            Independent project — not endorsed by or connected to NYSC portals.
+            Independent project, not endorsed by or connected to NYSC portals.
           </div>
         </aside>
       </div>

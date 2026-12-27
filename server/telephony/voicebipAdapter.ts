@@ -27,7 +27,7 @@ function safeHexEqual(receivedHex: string, expectedHex: string): boolean {
 }
 
 /**
- * VoicebipAdapter — Built strictly against verified official documentation (docs.voicebip.com):
+ * VoicebipAdapter: Built strictly against verified official documentation (docs.voicebip.com):
  * - Auth: Bearer token (pk_test_ for sandbox at NGN 0 / pk_live_ for production)
  * - Webhook Verification: HMAC-SHA256 over "{X-Voicebip-Timestamp}.{raw_body}"
  *   Headers: X-Voicebip-Signature ("sha256=<hex>"), X-Voicebip-Signature-Previous (rotation grace),

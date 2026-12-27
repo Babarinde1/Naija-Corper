@@ -270,8 +270,10 @@ export function formatCleanStructuredOutput(text: string): string {
     .replace(/^[ \t]*>[ \t]+/gm, '')
     // Strip bold/italic/code/strikethrough/table/decorator symbols
     .replace(/[*`~_|<>\\^]/g, '')
-    // Replace em-dash and en-dash with spaced hyphen or comma-like dash
-    .replace(/[—–]/g, ' - ')
+    // Replace em-dashes with natural commas and numeric en-dashes with plain hyphens
+    .replace(/\s*—\s*/g, ', ')
+    .replace(/(\d)\s*–\s*(\d)/g, '$1-$2')
+    .replace(/\s*–\s*/g, ', ')
     // Normalize fancy quotes to plain ASCII quotes
     .replace(/[“”]/g, '"')
     .replace(/[‘’]/g, "'")

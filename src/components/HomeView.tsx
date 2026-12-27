@@ -48,7 +48,7 @@ const FAQS = [
   {
     num: '02.',
     q: 'How accurate are the camp addresses and Naira fares?',
-    a: 'All 37 state and FCT orientation camp addresses are mapped with live road routing. Transport cost ranges in Naira are indicative estimates across public buses, private fuel, ride-hailing, and local transfers—confirm any temporary batch camp on your printed Call-Up Letter.',
+    a: 'All 37 state and FCT orientation camp addresses are mapped with live road routing. Transport cost ranges in Naira are indicative estimates across public buses, private fuel, ride-hailing, and local transfers. Always confirm any temporary batch camp on your printed Call-Up Letter.',
   },
   {
     num: '03.',
@@ -93,7 +93,7 @@ export function HomeView({ config, onNavigate }: HomeViewProps) {
 
               <p className="animate-rise-delay-2 mt-5 max-w-[49ch] text-[16px] leading-[1.68] text-[#43564D]">
                 Ask anything about registration, camp, clearance, CDS, PPA issues, relocation, or
-                certificates by chat, live voice, or call—and map your route to any of Nigeria’s 37
+                certificates by chat, live voice, or call, and map your route to any of Nigeria’s 37
                 orientation camps with estimated Naira fares.
               </p>
 

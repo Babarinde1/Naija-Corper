@@ -76,7 +76,7 @@ export function PrivacyView() {
               </h3>
               <p className="mt-1.5 text-[14px] leading-relaxed text-[#718078]">
                 Only aggregate operational counters (channel used, latency, abstention outcome, retrieval
-                hit rate, and error count) are kept to monitor reliability—never user transcripts or secrets.
+                hit rate, and error count) are kept to monitor reliability, never user transcripts or secrets.
               </p>
             </div>
           </div>

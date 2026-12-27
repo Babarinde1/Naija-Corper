@@ -475,6 +475,97 @@ test('Telephone channel speaks full camp address without claiming to open a map 
   assert.equal(webFrom.navigationAction?.originQuery, 'Ikeja');
 });
 
+test('Support account config is exposed publicly and editable only by authenticated admin', async () => {
+  const pubRes = await fetch(`${baseUrl}/api/v1/config/public`);
+  assert.equal(pubRes.status, 200);
+  const pubJson = (await pubRes.json()) as {
+    supportAccount: {
+      enabled: boolean;
+      header: string;
+      message: string;
+      bankName: string;
+      accountNumber: string;
+      accountName: string;
+    };
+  };
+  const original = pubJson.supportAccount;
+  assert.equal(original.header, 'Guide a corper');
+  assert.equal(original.bankName, 'OPAY');
+  assert.equal(original.accountNumber, '7013578083');
+  assert.equal(original.accountName, 'Babarinde Johnson');
+  assert.equal(original.enabled, true);
+
+  // Unauthenticated mutation rejected
+  const denied = await fetch(`${baseUrl}/api/v1/admin/support-account`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ accountNumber: '0123456789' }),
+  });
+  assert.equal(denied.status, 401);
+
+  const loginRes = await fetch(`${baseUrl}/api/v1/admin/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password: TEST_ADMIN_PASS }),
+  });
+  const { token } = (await loginRes.json()) as { token: string };
+
+  try {
+    // Invalid account number rejected
+    const bad = await fetch(`${baseUrl}/api/v1/admin/support-account`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ accountNumber: 'not-digits!' }),
+    });
+    assert.equal(bad.status, 400);
+
+    // Valid update persists and appears publicly
+    const patchRes = await fetch(`${baseUrl}/api/v1/admin/support-account`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        bankName: 'GTBank',
+        accountNumber: '0123456789',
+        accountName: 'Naija Corper Test',
+      }),
+    });
+    assert.equal(patchRes.status, 200);
+
+    const checkRes = await fetch(`${baseUrl}/api/v1/support-account`);
+    const checkJson = (await checkRes.json()) as { supportAccount: typeof original };
+    assert.equal(checkJson.supportAccount.bankName, 'GTBank');
+    assert.equal(checkJson.supportAccount.accountNumber, '0123456789');
+    assert.equal(checkJson.supportAccount.accountName, 'Naija Corper Test');
+  } finally {
+    // Restore original persisted account details
+    await fetch(`${baseUrl}/api/v1/admin/support-account`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        enabled: original.enabled,
+        header: original.header,
+        message: original.message,
+        bankName: original.bankName,
+        accountNumber: original.accountNumber,
+        accountName: original.accountName,
+      }),
+    });
+    await fetch(`${baseUrl}/api/v1/admin/logout`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  }
+});
+
 
 
 

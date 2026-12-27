@@ -501,7 +501,7 @@ export function DirectionsView({ initialCampId, initialOriginQuery }: Directions
                   <optgroup key={zone} label={zone}>
                     {NYSC_CAMPS.filter((c) => c.zone === zone).map((camp) => (
                       <option key={camp.id} value={camp.id}>
-                        {camp.state} — {camp.shortName}
+                        {camp.state} ({camp.shortName})
                       </option>
                     ))}
                   </optgroup>

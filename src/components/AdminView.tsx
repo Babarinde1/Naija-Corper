@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Lock, LogOut, PhoneCall, Plus, RefreshCw, Trash2 } from 'lucide-react';
+import { HeartHandshake, Lock, LogOut, PhoneCall, Plus, RefreshCw, Save, Trash2 } from 'lucide-react';
 import { TOPIC_LABELS } from '../constants/assets';
 import { api } from '../services/api';
 import type {
@@ -8,9 +8,14 @@ import type {
   DocumentTopic,
   KnowledgeDocument,
   OperationalMetrics,
+  SupportAccountConfig,
 } from '../types';
 
-export function AdminView() {
+interface AdminViewProps {
+  onSupportAccountUpdated?: (account: SupportAccountConfig) => void;
+}
+
+export function AdminView({ onSupportAccountUpdated }: AdminViewProps) {
   // Bearer token held strictly in React state memory (never localStorage)
   const [token, setToken] = useState<string | null>(null);
   const [authStatus, setAuthStatus] = useState<{ envConfigured: boolean; claimed: boolean; authenticated: boolean } | null>(null);
@@ -25,6 +30,16 @@ export function AdminView() {
   const [documents, setDocuments] = useState<KnowledgeDocument[]>([]);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  // Editable support modal & bank account state
+  const [supportEnabled, setSupportEnabled] = useState(true);
+  const [supportHeader, setSupportHeader] = useState('Guide a corper');
+  const [supportMessage, setSupportMessage] = useState('');
+  const [supportBankName, setSupportBankName] = useState('OPAY');
+  const [supportAccountNumber, setSupportAccountNumber] = useState('7013578083');
+  const [supportAccountName, setSupportAccountName] = useState('Babarinde Johnson');
+  const [supportUpdatedAt, setSupportUpdatedAt] = useState<string | null>(null);
+  const [savingSupport, setSavingSupport] = useState(false);
 
   // Ingest new document form
   const [showIngest, setShowIngest] = useState(false);
@@ -52,6 +67,15 @@ export function AdminView() {
       setTelephony(m.telephony);
       setCallStats(m.callStats);
       setDocuments(d.documents);
+      if (m.supportAccount) {
+        setSupportEnabled(m.supportAccount.enabled);
+        setSupportHeader(m.supportAccount.header);
+        setSupportMessage(m.supportAccount.message);
+        setSupportBankName(m.supportAccount.bankName);
+        setSupportAccountNumber(m.supportAccount.accountNumber);
+        setSupportAccountName(m.supportAccount.accountName);
+        setSupportUpdatedAt(m.supportAccount.updatedAt);
+      }
       setErrorMsg(null);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Unable to load admin data.');
@@ -101,6 +125,37 @@ export function AdminView() {
     setTelephony(null);
     setCallStats(null);
     setDocuments([]);
+  };
+
+  const handleSaveSupportAccount = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!token) return;
+    setSavingSupport(true);
+    setErrorMsg(null);
+    setFeedback(null);
+    try {
+      const res = await api.updateSupportAccount(token, {
+        enabled: supportEnabled,
+        header: supportHeader.trim(),
+        message: supportMessage.trim(),
+        bankName: supportBankName.trim(),
+        accountNumber: supportAccountNumber.trim().replace(/\s+/g, ''),
+        accountName: supportAccountName.trim(),
+      });
+      setSupportEnabled(res.supportAccount.enabled);
+      setSupportHeader(res.supportAccount.header);
+      setSupportMessage(res.supportAccount.message);
+      setSupportBankName(res.supportAccount.bankName);
+      setSupportAccountNumber(res.supportAccount.accountNumber);
+      setSupportAccountName(res.supportAccount.accountName);
+      setSupportUpdatedAt(res.supportAccount.updatedAt);
+      onSupportAccountUpdated?.(res.supportAccount);
+      setFeedback('Support modal and bank account details saved and published live.');
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Unable to save support account details.');
+    } finally {
+      setSavingSupport(false);
+    }
   };
 
   const handleIngest = async (e: React.FormEvent) => {
@@ -397,6 +452,144 @@ export function AdminView() {
           </section>
         );
       })()}
+
+      {/* Support Modal & Bank Account Details (Admin Editable) */}
+      <section className="mt-6 rounded-xl border border-[#E2E8E3] bg-white p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8E3] pb-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#EAF3EE] text-[#16845B]">
+              <HeartHandshake className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#718078]">
+                Support Modal &amp; Donation Account
+              </p>
+              <h2 className="font-display text-[20px] font-semibold text-[#123B32]">
+                Guide a corper Settings
+              </h2>
+            </div>
+          </div>
+
+          <label className="inline-flex items-center gap-2.5 text-[13.5px] font-medium text-[#123B32] cursor-pointer">
+            <input
+              type="checkbox"
+              checked={supportEnabled}
+              onChange={(e) => setSupportEnabled(e.target.checked)}
+              className="h-4 w-4 rounded border-[#C8D1C4] accent-[#16845B]"
+            />
+            Show modal when app loads
+          </label>
+        </div>
+
+        <form onSubmit={(e) => void handleSaveSupportAccount(e)} className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-3">
+          <div className="space-y-4 lg:col-span-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label className="block text-[12.5px] font-medium text-[#202B28]">Modal Header</label>
+                <input
+                  required
+                  minLength={2}
+                  maxLength={80}
+                  value={supportHeader}
+                  onChange={(e) => setSupportHeader(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#C8D1C4] bg-[#FBFBF9] px-3.5 py-2 text-[14px] focus:border-[#16845B] focus:bg-white focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-[12.5px] font-medium text-[#202B28]">Bank / Wallet Name</label>
+                <input
+                  required
+                  minLength={2}
+                  maxLength={60}
+                  value={supportBankName}
+                  onChange={(e) => setSupportBankName(e.target.value)}
+                  placeholder="OPAY"
+                  className="mt-1 w-full rounded-lg border border-[#C8D1C4] bg-[#FBFBF9] px-3.5 py-2 text-[14px] focus:border-[#16845B] focus:bg-white focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-[12.5px] font-medium text-[#202B28]">Account Number</label>
+                <input
+                  required
+                  inputMode="numeric"
+                  pattern="\d{6,20}"
+                  title="Enter 6 to 20 digits only"
+                  maxLength={20}
+                  value={supportAccountNumber}
+                  onChange={(e) => setSupportAccountNumber(e.target.value.replace(/\D/g, ''))}
+                  placeholder="7013578083"
+                  className="mt-1 w-full rounded-lg border border-[#C8D1C4] bg-[#FBFBF9] px-3.5 py-2 font-mono text-[14px] tabular-nums focus:border-[#16845B] focus:bg-white focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-[12.5px] font-medium text-[#202B28]">Account Name</label>
+                <input
+                  required
+                  minLength={2}
+                  maxLength={100}
+                  value={supportAccountName}
+                  onChange={(e) => setSupportAccountName(e.target.value)}
+                  placeholder="Babarinde Johnson"
+                  className="mt-1 w-full rounded-lg border border-[#C8D1C4] bg-[#FBFBF9] px-3.5 py-2 text-[14px] focus:border-[#16845B] focus:bg-white focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[12.5px] font-medium text-[#202B28]">Modal Message</label>
+              <textarea
+                rows={3}
+                required
+                minLength={10}
+                maxLength={800}
+                value={supportMessage}
+                onChange={(e) => setSupportMessage(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-[#C8D1C4] bg-[#FBFBF9] px-3.5 py-2.5 text-[14px] leading-relaxed focus:border-[#16845B] focus:bg-white focus:outline-none"
+              />
+            </div>
+          </div>
+
+          {/* Live Preview & Save */}
+          <div className="flex flex-col justify-between rounded-xl border border-[#C8DBD0] bg-[#EAF3EE]/60 p-4">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#52655C]">
+                Live Modal Preview
+              </p>
+              <h3 className="mt-2 font-display text-[19px] font-bold text-[#123B32]">
+                {supportHeader || 'Guide a corper'}
+              </h3>
+              <div className="mt-3 rounded-lg border border-[#D4E2DA] bg-white p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] text-[#718078]">Bank</span>
+                  <span className="rounded bg-[#123B32] px-2 py-0.5 text-[11px] font-semibold text-[#E6B84A]">
+                    {supportBankName || 'OPAY'}
+                  </span>
+                </div>
+                <p className="mt-2 font-mono text-[20px] font-semibold tabular-nums text-[#123B32]">
+                  {supportAccountNumber || '7013578083'}
+                </p>
+                <p className="mt-1 text-[13px] font-medium text-[#35463C]">
+                  {supportAccountName || 'Babarinde Johnson'}
+                </p>
+              </div>
+              {supportUpdatedAt && (
+                <p className="mt-2.5 text-[11.5px] text-[#718078]">
+                  Last updated {new Date(supportUpdatedAt).toLocaleString()}
+                </p>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              disabled={savingSupport}
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#16845B] px-4 py-2.5 text-[13.5px] font-medium text-white transition-colors hover:bg-[#123B32] disabled:opacity-50 cursor-pointer"
+            >
+              <Save className="h-4 w-4" />
+              {savingSupport ? 'Saving…' : 'Save Support Details'}
+            </button>
+          </div>
+        </form>
+      </section>
 
       {/* Document Ingestion Form */}
       {showIngest && (

@@ -86,7 +86,7 @@ export function ResearchView() {
             Research &amp; Benchmark Lab
           </h1>
           <p className="mt-2 max-w-[64ch] text-[15px] leading-relaxed text-[#718078]">
-            Reproducible retrieval evaluation across 24 public NYSC test cases—including ambiguous,
+            Reproducible retrieval evaluation across 24 public NYSC test cases, including ambiguous,
             stale-sensitive, and unanswerable prompts. Targets are treated as hypotheses, never claims.
           </p>
         </div>
