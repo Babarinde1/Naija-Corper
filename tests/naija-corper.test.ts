@@ -12,8 +12,8 @@ import {
   TwilioAdapter,
   VoicebipAdapter,
 } from '../server/telephony/index.js';
-import { estimateTransportFaresNgn } from '../server/directions.js';
-import { findCampByMention, NYSC_CAMPS } from '../src/data/nyscCamps.js';
+import { estimateTransportFaresNgn, resolvePpaDestinationAndRoute } from '../server/directions.js';
+import { findCampById, findCampByMention, NYSC_CAMPS } from '../src/data/nyscCamps.js';
 
 let server: http.Server;
 let baseUrl: string;
@@ -564,6 +564,143 @@ test('Support account config is exposed publicly and editable only by authentica
       headers: { Authorization: `Bearer ${token}` },
     });
   }
+});
+
+test('resolvePpaDestinationAndRoute routes to exact PPA when matched in the same state', async () => {
+  const lagosCamp = findCampById('lagos');
+  assert.ok(lagosCamp);
+
+  const res = await resolvePpaDestinationAndRoute(
+    {
+      camp: lagosCamp,
+      ppaName: 'Ikeja High School',
+      ppaAddress: '14 Obafemi Awolowo Way, Ikeja',
+      lga: 'Ikeja',
+    },
+    {
+      geocode: async (q) => {
+        if (q.toLowerCase().includes('obafemi awolowo')) {
+          return [
+            {
+              label: 'Ikeja High School, Obafemi Awolowo Way, Ikeja, Lagos, Nigeria',
+              lat: 6.6018,
+              lng: 3.3515,
+              source: 'nominatim',
+            },
+          ];
+        }
+        return [];
+      },
+      route: async (origin, destination) => ({
+        distanceKm: 12.4,
+        durationMinutes: 28,
+        polyline: [
+          [origin.lat, origin.lng],
+          [destination.lat, destination.lng],
+        ],
+        steps: ['Head east toward Ikeja (12.4 km)', 'Arrive at the NYSC Orientation Camp area'],
+        provider: 'osrm',
+        fareEstimates: estimateTransportFaresNgn(12.4),
+        fareDisclaimer: 'Indicative Naira estimates only.',
+      }),
+    }
+  );
+
+  assert.equal(res.destination.resolutionType, 'ppa');
+  assert.equal(res.destination.fallbackReason, null);
+  assert.equal(res.destination.title, 'Ikeja High School');
+  assert.equal(res.distanceKm, 12.4);
+  assert.ok(res.steps.some((s) => s.includes('Ikeja High School')));
+  assert.equal(res.steps.some((s) => /NYSC Orientation Camp area/i.test(s)), false);
+});
+
+test('resolvePpaDestinationAndRoute falls back to Local Government Secretariat when PPA address is unknown', async () => {
+  const lagosCamp = findCampById('lagos');
+  assert.ok(lagosCamp);
+
+  const res = await resolvePpaDestinationAndRoute(
+    {
+      camp: lagosCamp,
+      ppaName: 'Unlisted Community Ventures Ltd',
+      ppaAddress: 'Plot 99 Hidden Estate Crescent',
+      lga: 'Alimosho',
+    },
+    {
+      geocode: async (q) => {
+        const lower = q.toLowerCase();
+        // Return only a generic state hit for the PPA address so it must NOT be treated as an exact PPA match
+        if (lower.includes('hidden estate') || lower.includes('unlisted community')) {
+          return [
+            {
+              label: 'Lagos State, Nigeria',
+              lat: 6.5244,
+              lng: 3.3792,
+              source: 'nominatim',
+            },
+          ];
+        }
+        if (lower.includes('alimosho local government secretariat')) {
+          return [
+            {
+              label: 'Alimosho Local Government Secretariat, Ikotun, Lagos, Nigeria',
+              lat: 6.5568,
+              lng: 3.2711,
+              source: 'nominatim',
+            },
+          ];
+        }
+        return [];
+      },
+      route: async (origin, destination) => ({
+        distanceKm: 9.2,
+        durationMinutes: 22,
+        polyline: [
+          [origin.lat, origin.lng],
+          [destination.lat, destination.lng],
+        ],
+        steps: ['Head south (9.2 km)', 'Arrive at the NYSC Orientation Camp area'],
+        provider: 'osrm',
+        fareEstimates: estimateTransportFaresNgn(9.2),
+        fareDisclaimer: 'Indicative Naira estimates only.',
+      }),
+    }
+  );
+
+  assert.equal(res.destination.resolutionType, 'lga_secretariat');
+  assert.equal(res.destination.title, 'Alimosho Local Government Secretariat');
+  assert.ok(res.destination.fallbackReason);
+  assert.match(res.destination.fallbackReason, /Local Government Secretariat/i);
+  assert.match(res.destination.fallbackReason, /LGI/i);
+  assert.ok(res.steps.some((s) => s.includes('Alimosho Local Government Secretariat')));
+});
+
+test('Posting letter parse and PPA route endpoints enforce strict input validation', async () => {
+  // Reject unsupported MIME type on parse-posting-letter
+  const badMime = await fetch(`${baseUrl}/api/v1/directions/parse-posting-letter`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      dataBase64: Buffer.from('hello world').toString('base64'),
+      mimeType: 'text/plain',
+    }),
+  });
+  assert.equal(badMime.status, 400);
+
+  // Reject missing PPA name/address/LGA on ppa-route
+  const emptyPpa = await fetch(`${baseUrl}/api/v1/directions/ppa-route`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ campId: 'lagos' }),
+  });
+  assert.equal(emptyPpa.status, 400);
+
+  // Reject unknown campId on ppa-route
+  const badCamp = await fetch(`${baseUrl}/api/v1/directions/ppa-route`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ campId: 'not-a-real-state', lga: 'Ikeja' }),
+  });
+  assert.equal(badCamp.status, 404);
 });
 
 

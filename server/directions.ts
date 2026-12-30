@@ -324,3 +324,227 @@ export async function calculateDrivingRoute(
     fareDisclaimer,
   };
 }
+
+export interface PpaRouteInput {
+  camp: NyscCamp;
+  ppaName?: string;
+  ppaAddress?: string;
+  lga?: string;
+  lgaSecretariatHint?: string;
+}
+
+export interface PpaRouteResponse extends RouteResponse {
+  camp: { id: string; state: string; shortName: string; address: string; lat: number; lng: number };
+  destination: {
+    resolutionType: 'ppa' | 'lga_secretariat' | 'state_fallback';
+    title: string;
+    address: string;
+    lat: number;
+    lng: number;
+    queryUsed: string;
+    fallbackReason: string | null;
+  };
+}
+
+const STOP_WORDS = new Set([
+  'the', 'and', 'for', 'with', 'near', 'along', 'road', 'street', 'avenue', 'close',
+  'area', 'zone', 'plot', 'block', 'unit', 'no', 'nigeria', 'state', 'local', 'government',
+  'lga', 'nysc', 'ministry', 'school', 'limited', 'ltd', 'plc', 'office', 'secretariat',
+]);
+
+function significantTokens(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length >= 3 && !STOP_WORDS.has(w));
+}
+
+function normalizeStateName(state: string): string {
+  return state
+    .replace(/\s*\(Abuja\)\s*/i, ' Abuja')
+    .replace(/\bState\b/i, '')
+    .trim();
+}
+
+function candidateMatchesState(label: string, camp: NyscCamp): boolean {
+  const lower = label.toLowerCase();
+  const stateCore = normalizeStateName(camp.state).toLowerCase();
+  if (camp.id === 'fct') {
+    return lower.includes('abuja') || lower.includes('federal capital') || lower.includes('fct');
+  }
+  return lower.includes(stateCore);
+}
+
+function isSpecificPpaMatch(label: string, input: PpaRouteInput): boolean {
+  if (!candidateMatchesState(label, input.camp)) return false;
+  const lower = label.toLowerCase();
+  const nameTokens = significantTokens(input.ppaName || '');
+  const addrTokens = significantTokens(input.ppaAddress || '');
+  const lgaCore = significantTokens(input.lga || '');
+
+  // Reject bare state-level or generic Nigeria matches
+  const nonStateSpecific = [...nameTokens, ...addrTokens].filter(
+    (t) => !lgaCore.includes(t) && t !== normalizeStateName(input.camp.state).toLowerCase()
+  );
+
+  if (nonStateSpecific.length === 0) {
+    return false;
+  }
+
+  let hits = 0;
+  for (const tok of nonStateSpecific) {
+    if (lower.includes(tok)) hits += 1;
+  }
+
+  // Require at least one concrete street/landmark/organization token hit (or 2+ for long inputs)
+  const requiredHits = nonStateSpecific.length >= 4 ? 2 : 1;
+  return hits >= requiredHits;
+}
+
+export async function resolvePpaDestinationAndRoute(
+  input: PpaRouteInput,
+  deps?: {
+    geocode?: (q: string) => Promise<GeocodeResult[]>;
+    route?: (
+      origin: { lat: number; lng: number },
+      destination: Pick<NyscCamp, 'lat' | 'lng' | 'state' | 'shortName'>
+    ) => Promise<RouteResponse>;
+  }
+): Promise<PpaRouteResponse> {
+  const geocodeFn = deps?.geocode ?? geocodeNigerianAddress;
+  const routeFn = deps?.route ?? calculateDrivingRoute;
+  const { camp } = input;
+  const stateClean = camp.id === 'fct' ? 'Abuja FCT' : camp.state;
+  const ppaName = (input.ppaName || '').trim();
+  const ppaAddress = (input.ppaAddress || '').trim();
+  const lga = (input.lga || '').trim();
+  const lgaHint = (input.lgaSecretariatHint || '').trim();
+
+  let destination: PpaRouteResponse['destination'] | null = null;
+
+  // Step 1: Attempt exact PPA lookup on the map (most specific -> broader)
+  const ppaQueries = Array.from(
+    new Set(
+      [
+        ppaName && ppaAddress && lga ? `${ppaName}, ${ppaAddress}, ${lga}, ${stateClean}` : '',
+        ppaName && ppaAddress ? `${ppaName}, ${ppaAddress}, ${stateClean}` : '',
+        ppaAddress && lga ? `${ppaAddress}, ${lga}, ${stateClean}` : '',
+        ppaName && lga ? `${ppaName}, ${lga}, ${stateClean}` : '',
+        ppaAddress ? `${ppaAddress}, ${stateClean}` : '',
+        ppaName ? `${ppaName}, ${stateClean}` : '',
+      ].filter((q) => q.length >= 5)
+    )
+  );
+
+  for (const q of ppaQueries) {
+    const hits = await geocodeFn(q);
+    const matched = hits.find((h) => isSpecificPpaMatch(h.label, input));
+    if (matched) {
+      destination = {
+        resolutionType: 'ppa',
+        title: ppaName || ppaAddress || 'Posted PPA Location',
+        address: matched.label,
+        lat: matched.lat,
+        lng: matched.lng,
+        queryUsed: q,
+        fallbackReason: null,
+      };
+      break;
+    }
+  }
+
+  // Step 2: If PPA address is unknown on map, route to the Local Government Secretariat!
+  if (!destination) {
+    const lgaToUse = lga || camp.lga;
+    const isFct = camp.id === 'fct';
+    const secQueries = Array.from(
+      new Set(
+        [
+          lgaHint ? `${lgaHint}, ${stateClean}` : '',
+          lga ? `${lga} Local Government Secretariat, ${stateClean}` : '',
+          lga && isFct ? `${lga} Area Council Secretariat, Abuja` : '',
+          lga ? `${lga} LGA Secretariat, ${stateClean}` : '',
+          lga ? `${lga} Local Government Council, ${stateClean}` : '',
+          lga ? `${lga}, ${stateClean}` : '',
+          `${lgaToUse} Local Government Secretariat, ${stateClean}`,
+        ].filter((q) => q.length >= 5)
+      )
+    );
+
+    const hasPpaText = Boolean(ppaName || ppaAddress);
+    const fallbackReason = hasPpaText
+      ? `The exact PPA address (${[ppaName, ppaAddress].filter(Boolean).join(', ')}) was not found on the map. Showing the route to your Local Government Secretariat instead so your Local Government Inspector (LGI) can direct you to the exact PPA.`
+      : 'No street address was entered for the PPA. Showing the route to your Local Government Secretariat where you can confirm directions with your Local Government Inspector (LGI).';
+
+    for (const q of secQueries) {
+      const hits = await geocodeFn(q);
+      const matched = hits.find((h) => candidateMatchesState(h.label, camp)) ?? hits[0];
+      if (matched) {
+        destination = {
+          resolutionType: 'lga_secretariat',
+          title: lga ? `${lga} Local Government Secretariat` : `${camp.state} LGA Secretariat`,
+          address: matched.label,
+          lat: matched.lat,
+          lng: matched.lng,
+          queryUsed: q,
+          fallbackReason,
+        };
+        break;
+      }
+    }
+  }
+
+  // Step 3: Last-resort fallback to state capital area so the corper still gets guidance
+  if (!destination) {
+    const stateHits = await geocodeFn(stateClean);
+    const matched = stateHits[0];
+    if (matched) {
+      destination = {
+        resolutionType: 'state_fallback',
+        title: `${camp.state} Secretariat Area`,
+        address: matched.label,
+        lat: matched.lat,
+        lng: matched.lng,
+        queryUsed: stateClean,
+        fallbackReason:
+          'Neither the exact PPA nor the Local Government Secretariat could be pinpointed on the map. Showing the route to the main state hub. Please confirm directions with your LGI or add your LGA name.',
+      };
+    } else {
+      destination = {
+        resolutionType: 'state_fallback',
+        title: `${camp.state} Orientation Camp Area`,
+        address: camp.address,
+        lat: camp.lat,
+        lng: camp.lng,
+        queryUsed: camp.address,
+        fallbackReason:
+          'Map lookup is temporarily busy. Please try again in a moment or add your town and Local Government Area.',
+      };
+    }
+  }
+
+  const route = await routeFn(
+    { lat: camp.lat, lng: camp.lng },
+    { lat: destination.lat, lng: destination.lng, state: camp.state, shortName: destination.title }
+  );
+
+  // Rewrite generic "camp gate" arrive wording for PPA / LGA Secretariat journeys
+  const rewrittenSteps = route.steps.map((step) =>
+    step.replace(/NYSC Orientation Camp area/i, destination.title)
+  );
+
+  return {
+    camp: {
+      id: camp.id,
+      state: camp.state,
+      shortName: camp.shortName,
+      address: camp.address,
+      lat: camp.lat,
+      lng: camp.lng,
+    },
+    destination,
+    ...route,
+    steps: rewrittenSteps,
+  };
+}

@@ -250,5 +250,61 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
+
+  parsePostingLetter: (payload: {
+    dataBase64: string;
+    mimeType: 'image/jpeg' | 'image/png' | 'image/webp' | 'application/pdf';
+  }) =>
+    requestJson<{
+      extracted: {
+        state: string;
+        campId: string | null;
+        ppaName: string;
+        ppaAddress: string;
+        lga: string;
+        lgaSecretariatHint: string;
+        confidence: 'high' | 'medium' | 'low';
+        notes: string;
+      };
+    }>('/api/v1/directions/parse-posting-letter', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  calculatePpaRoute: (payload: {
+    campId: string;
+    ppaName?: string;
+    ppaAddress?: string;
+    lga?: string;
+    lgaSecretariatHint?: string;
+  }) =>
+    requestJson<{
+      camp: { id: string; state: string; shortName: string; address: string; lat: number; lng: number };
+      destination: {
+        resolutionType: 'ppa' | 'lga_secretariat' | 'state_fallback';
+        title: string;
+        address: string;
+        lat: number;
+        lng: number;
+        queryUsed: string;
+        fallbackReason: string | null;
+      };
+      distanceKm: number;
+      durationMinutes: number;
+      polyline: Array<[number, number]>;
+      steps: string[];
+      provider: 'osrm' | 'estimated_fallback';
+      fareEstimates: Array<{
+        id: 'public_bus' | 'private_car' | 'ride_hailing' | 'local_transfer';
+        label: string;
+        minNgn: number;
+        maxNgn: number;
+        note: string;
+      }>;
+      fareDisclaimer: string;
+    }>('/api/v1/directions/ppa-route', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
 };
 

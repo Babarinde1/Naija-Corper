@@ -1398,111 +1398,253 @@ export function AssistantView({
   };
 
   return (
-    <div className="mx-auto max-w-[1320px] px-5 py-8 md:px-10">
-      <div className="flex flex-col justify-between gap-4 border-b border-[#E2E8E3] pb-6 lg:flex-row lg:items-end">
-        <div>
-          <h1 className="font-display text-[32px] font-semibold tracking-[-0.02em] text-[#123B32]">
-            Naija Corper Assistant
-          </h1>
-          <p className="mt-1 text-[14px] text-[#718078]">
-            Independent guide grounded in public NYSC sources · Audio is never retained by default
-          </p>
-        </div>
+    <div className="bg-[#F7F8F5]">
+      {/* Luminous Studio Header Band */}
+      <section className="naija-aurora-sage relative overflow-hidden border-b border-[#E0EBE4]">
+        <ParticleCanvas variant="light" density={28} />
+        <div className="relative mx-auto max-w-[1320px] px-5 py-9 sm:px-8 md:py-11 lg:px-10">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="animate-rise-in">
+              <div className="mb-2.5 flex flex-wrap items-center gap-2 text-[13px] text-[#53665D]">
+                <span className="font-semibold text-[#123B32]">Guided Workspace</span>
+                <span aria-hidden="true" className="text-[#B7C7BE]">·</span>
+                <span>Public NYSC sources only</span>
+                <span aria-hidden="true" className="text-[#B7C7BE]">·</span>
+                <span>Audio never retained</span>
+              </div>
+              <h1 className="font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#123B32]">
+                Naija Corper Assistant
+              </h1>
+              <p className="mt-2 max-w-[56ch] text-[15px] leading-relaxed text-[#4E645A]">
+                Switch seamlessly between typed chat, real-time two-way browser voice, and inbound phone calls.
+              </p>
+            </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-1 rounded-lg bg-[#EAF3EE] p-1">
-            {(
-              [
-                { id: 'web_text', label: 'Text Chat' },
-                { id: 'web_voice', label: 'Browser Voice' },
-                { id: 'telephone', label: 'Inbound Call' },
-              ] as const
-            ).map((tab) => (
+            <div className="animate-rise-delay-1 flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-1 rounded-2xl border border-[#DCE7E0] bg-white/85 p-1 backdrop-blur-sm">
+                {(
+                  [
+                    { id: 'web_text', label: 'Text Chat' },
+                    { id: 'web_voice', label: 'Browser Voice' },
+                    { id: 'telephone', label: 'Inbound Call' },
+                  ] as const
+                ).map((tab) => (
+                  <button
+                    key={tab.id}
+                    onClick={() => switchChannel(tab.id)}
+                    className={`rounded-xl px-4 py-2 text-[13px] font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                      channel === tab.id
+                        ? 'bg-[#123B32] text-white shadow-sm'
+                        : 'text-[#52655C] hover:text-[#123B32]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+
               <button
-                key={tab.id}
-                onClick={() => switchChannel(tab.id)}
-                className={`rounded-md px-3.5 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  channel === tab.id ? 'bg-white text-[#123B32] shadow-xs' : 'text-[#52655C] hover:text-[#202B28]'
-                }`}
+                onClick={resetConversation}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#C6D5CC] bg-white px-4 py-2.5 text-[13px] font-medium text-[#123B32] transition-all duration-200 hover:border-[#16845B] hover:text-[#16845B] whitespace-nowrap shrink-0 cursor-pointer"
               >
-                {tab.label}
+                <RotateCcw className="h-3.5 w-3.5" />
+                New Session
               </button>
-            ))}
+            </div>
           </div>
-
-          <button
-            onClick={resetConversation}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8E3] bg-white px-3.5 py-2 text-[13px] font-medium text-[#202B28] transition-colors hover:border-[#16845B] whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            New Session
-          </button>
         </div>
-      </div>
+      </section>
 
-      <div className="mt-7 grid grid-cols-1 gap-7 lg:grid-cols-12">
-        <div className="flex min-h-[600px] flex-col overflow-hidden rounded-xl border border-[#E2E8E3] bg-white lg:col-span-7">
-          {channel === 'web_voice' && (() => {
-            const liveModeEnabled = Boolean(config?.liveVoiceAvailable && engineMode === 'gemini' && !useClassicMode);
-            return (
-              <div className="relative overflow-hidden border-b border-[#1E4F43] bg-[#123B32] p-6 text-[#F7F8F5]">
-                <ParticleCanvas
-                  variant="dark"
-                  density={36}
-                  energyBoost={voiceState === 'listening' || voiceState === 'speaking' ? 1.85 : voiceState === 'muted' ? 0.4 : 1}
-                />
-                <div className="relative flex flex-col gap-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="text-[13px] text-[#CBE0D6]">
-                      <span className="font-medium text-white">
-                        {liveModeEnabled ? 'Real-Time Voice' : 'Browser Voice'}:{' '}
-                      </span>
-                      <span className="capitalize">
-                        {liveRinging ? 'ringing…' : liveConnecting ? 'connecting…' : voiceState}
-                      </span>
-                      <span className="mx-2 text-[#477366]" aria-hidden="true">·</span>
-                      <span>
-                        {liveModeEnabled
-                          ? liveRinging
-                            ? 'Ringing until assistant answers…'
-                            : liveActive
-                              ? 'Live (speak freely or interrupt)'
-                              : 'Instant natural conversation'
-                          : wsStatus === 'connected'
-                            ? 'Connected'
-                            : wsStatus === 'reconnecting'
-                              ? 'Reconnecting…'
-                              : 'Standard mode'}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <select
-                        aria-label="Spoken voice"
-                        value={voiceName}
-                        onChange={(e) => setVoiceName(e.target.value as typeof voiceName)}
-                        disabled={liveActive}
-                        className="rounded-md border border-[#306356] bg-[#174A3E] px-2.5 py-1 text-[12px] text-[#F7F8F5] disabled:opacity-60"
-                      >
-                        <option value="Kore">Voice: Kore</option>
-                        <option value="Puck">Voice: Puck</option>
-                        <option value="Charon">Voice: Charon</option>
-                        <option value="Fenrir">Voice: Fenrir</option>
-                        <option value="Zephyr">Voice: Zephyr</option>
-                      </select>
-                      {config?.liveVoiceAvailable && engineMode === 'gemini' && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            stopLiveVoice();
-                            stopPlayback();
-                            stopMicrophone();
-                            setUseClassicMode((v) => !v);
-                          }}
-                          className="text-[12px] text-[#CBE0D6] underline-offset-2 hover:text-white hover:underline cursor-pointer"
+      {/* Main Studio Workspace */}
+      <div className="mx-auto max-w-[1320px] px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
+        <div className="grid grid-cols-1 gap-7 lg:grid-cols-12">
+          <div className="naija-panel-elevated animate-rise-delay-1 flex min-h-[620px] flex-col overflow-hidden rounded-3xl border border-[#DCE7E0] bg-white lg:col-span-8">
+            {channel === 'web_voice' && (() => {
+              const liveModeEnabled = Boolean(config?.liveVoiceAvailable && engineMode === 'gemini' && !useClassicMode);
+              return (
+                <div className="relative overflow-hidden border-b border-[#1E4F43] bg-[#123B32] p-6 text-[#F7F8F5] sm:p-7">
+                  <ParticleCanvas
+                    variant="dark"
+                    density={38}
+                    energyBoost={voiceState === 'listening' || voiceState === 'speaking' ? 1.85 : voiceState === 'muted' ? 0.4 : 1}
+                  />
+                  <div className="relative flex flex-col gap-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="text-[13px] text-[#CBE0D6]">
+                        <span className="font-semibold text-white">
+                          {liveModeEnabled ? 'Real-Time Voice' : 'Browser Voice'}:{' '}
+                        </span>
+                        <span className="capitalize">
+                          {liveRinging ? 'ringing…' : liveConnecting ? 'connecting…' : voiceState}
+                        </span>
+                        <span className="mx-2 text-[#477366]" aria-hidden="true">·</span>
+                        <span>
+                          {liveModeEnabled
+                            ? liveRinging
+                              ? 'Ringing until assistant answers…'
+                              : liveActive
+                                ? 'Live (speak freely or interrupt)'
+                                : 'Instant natural conversation'
+                            : wsStatus === 'connected'
+                              ? 'Connected'
+                              : wsStatus === 'reconnecting'
+                                ? 'Reconnecting…'
+                                : 'Standard mode'}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <select
+                          aria-label="Spoken voice"
+                          value={voiceName}
+                          onChange={(e) => setVoiceName(e.target.value as typeof voiceName)}
+                          disabled={liveActive}
+                          className="rounded-xl border border-[#306356] bg-[#174A3E] px-3 py-1.5 text-[12px] text-[#F7F8F5] disabled:opacity-60"
                         >
-                          {useClassicMode ? 'Switch to Live' : 'Classic mode'}
+                          <option value="Kore">Voice: Kore</option>
+                          <option value="Puck">Voice: Puck</option>
+                          <option value="Charon">Voice: Charon</option>
+                          <option value="Fenrir">Voice: Fenrir</option>
+                          <option value="Zephyr">Voice: Zephyr</option>
+                        </select>
+                        {config?.liveVoiceAvailable && engineMode === 'gemini' && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              stopLiveVoice();
+                              stopPlayback();
+                              stopMicrophone();
+                              setUseClassicMode((v) => !v);
+                            }}
+                            className="text-[12px] text-[#CBE0D6] underline-offset-2 hover:text-white hover:underline cursor-pointer"
+                          >
+                            {useClassicMode ? 'Switch to Live' : 'Classic mode'}
+                          </button>
+                        )}
+                        <button
+                          onClick={() => {
+                            if (autoSpeak) {
+                              stopRingback();
+                              stopPlayback();
+                              clearLivePlaybackQueue();
+                              setAutoSpeak(false);
+                              setVoiceState('muted');
+                            } else {
+                              setAutoSpeak(true);
+                              setVoiceState(liveActive ? (liveMicMuted ? 'muted' : 'listening') : 'idle');
+                            }
+                          }}
+                          className="inline-flex items-center gap-1.5 text-[12px] text-[#DDEAE4] hover:text-white cursor-pointer"
+                        >
+                          {autoSpeak ? <Volume2 className="h-4 w-4 text-[#E6B84A]" /> : <VolumeX className="h-4 w-4 text-[#B7C9C0]" />}
+                          {autoSpeak ? 'Audio on' : 'Muted'}
                         </button>
-                      )}
+                      </div>
+                    </div>
+
+                    <VoiceWaveVisualizer state={voiceState} level={micLevel} variant="dark" />
+
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        {liveModeEnabled ? (
+                          liveActive || liveConnecting ? (
+                            <>
+                              <button
+                                onClick={toggleLiveMicMute}
+                                disabled={liveConnecting}
+                                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                                  liveMicMuted
+                                    ? 'bg-[#E6B84A] text-[#123B32] hover:bg-[#ECC563]'
+                                    : 'border border-[#3D7A69] bg-[#1A4E41] text-white hover:bg-[#226252]'
+                                }`}
+                              >
+                                {liveMicMuted ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+                                {liveMicMuted ? 'Unmute Mic' : 'Mute Mic'}
+                              </button>
+                              <button
+                                onClick={stopLiveVoice}
+                                className="inline-flex items-center gap-2 rounded-xl bg-[#B93838] px-5 py-2.5 text-[13px] font-medium text-white hover:bg-[#9E2D2D] cursor-pointer whitespace-nowrap shrink-0"
+                              >
+                                <PhoneOff className="h-4 w-4" />
+                                End Conversation
+                              </button>
+                            </>
+                          ) : (
+                            <button
+                              onClick={() => void startLiveVoice('web_voice')}
+                              className="inline-flex items-center gap-2 rounded-xl bg-[#16845B] px-5 py-2.5 text-[13px] font-medium text-white hover:bg-[#1A996A] cursor-pointer whitespace-nowrap shrink-0"
+                            >
+                              <Mic className="h-4 w-4" />
+                              Start Live Conversation
+                            </button>
+                          )
+                        ) : (
+                          <button
+                            onClick={toggleVoiceRecording}
+                            disabled={voiceState === 'processing'}
+                            className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                              voiceState === 'listening'
+                                ? 'bg-[#B93838] text-white hover:bg-[#9E2D2D]'
+                                : voiceState === 'speaking'
+                                  ? 'bg-[#E6B84A] text-[#123B32] hover:bg-[#ECC563]'
+                                  : 'bg-[#16845B] text-white hover:bg-[#1A996A]'
+                            }`}
+                          >
+                            {voiceState === 'listening' ? (
+                              <>
+                                <MicOff className="h-4 w-4" />
+                                Stop &amp; Transcribe
+                              </>
+                            ) : voiceState === 'speaking' ? (
+                              <>
+                                <Square className="h-3.5 w-3.5 fill-current" />
+                                Interrupt Playback
+                              </>
+                            ) : (
+                              <>
+                                <Mic className="h-4 w-4" />
+                                {voiceState === 'processing' ? 'Processing…' : 'Start Speaking'}
+                              </>
+                            )}
+                          </button>
+                        )}
+                      </div>
+                      <p className="text-[12px] text-[#B8CFC5]">
+                        {liveModeEnabled
+                          ? 'Talk naturally without clicking Stop · Interrupt anytime · Live captions appear below'
+                          : ttsSourceNote ?? 'Tap to speak · Switch to text anytime below'}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
+
+            {channel === 'telephone' && (
+              <div className="relative overflow-hidden border-b border-[#1E4F43] bg-[#123B32] p-6 text-[#F7F8F5] sm:p-7">
+                <ParticleCanvas variant="dark" density={34} energyBoost={callActive || callRinging ? 1.65 : 0.8} />
+                <div className="relative space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                      <p className="text-[13px] font-semibold text-[#E6B84A]">
+                        {liveActive && channel === 'telephone'
+                          ? 'Live Voice Call · Two-Way Conversation'
+                          : 'Inbound Call Line · Hands-Free'}
+                      </p>
+                      <p className="mt-1 text-[14px] text-[#DDEAE4]">
+                        {callRinging || liveRinging
+                          ? 'Ringing… waiting for the call agent to pick up'
+                          : liveConnecting
+                            ? 'Connecting your call…'
+                            : callActive
+                              ? liveActive
+                                ? `Connected (${callSid}) · ${formatDuration(callDurationSec)} · Live hands-free call`
+                                : voiceState === 'listening'
+                                  ? `Connected (${callSid}) · ${formatDuration(callDurationSec)} · Listening, just speak naturally`
+                                  : `Connected (${callSid}) · ${formatDuration(callDurationSec)} · Hands-free call active`
+                              : 'Rings until the agent picks up, introduces itself warmly, and converses with you.'}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2.5">
                       <button
                         onClick={() => {
                           if (autoSpeak) {
@@ -1512,459 +1654,344 @@ export function AssistantView({
                             setAutoSpeak(false);
                             setVoiceState('muted');
                           } else {
+                            ensureUnlockedTtsContext();
                             setAutoSpeak(true);
                             setVoiceState(liveActive ? (liveMicMuted ? 'muted' : 'listening') : 'idle');
                           }
                         }}
-                        className="inline-flex items-center gap-1.5 text-[12px] text-[#DDEAE4] hover:text-white cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#306356] bg-[#174A3E] px-3.5 py-2 text-[12px] text-[#DDEAE4] hover:text-white cursor-pointer"
                       >
-                        {autoSpeak ? <Volume2 className="h-4 w-4 text-[#E6B84A]" /> : <VolumeX className="h-4 w-4 text-[#B7C9C0]" />}
-                        {autoSpeak ? 'Audio on' : 'Muted'}
+                        {autoSpeak ? <Volume2 className="h-3.5 w-3.5 text-[#E6B84A]" /> : <VolumeX className="h-3.5 w-3.5 text-[#B7C9C0]" />}
+                        {autoSpeak ? 'Speaker on' : 'Muted'}
                       </button>
-                    </div>
-                  </div>
-
-                  <VoiceWaveVisualizer state={voiceState} level={micLevel} variant="dark" />
-
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      {liveModeEnabled ? (
-                        liveActive || liveConnecting ? (
-                          <>
+                      {!callActive && !callRinging && !liveConnecting ? (
+                        <button
+                          onClick={() => void handleStartCall()}
+                          className="inline-flex items-center gap-2 rounded-xl bg-[#16845B] px-5 py-2.5 text-[13px] font-medium text-white hover:bg-[#1B9A6B] cursor-pointer whitespace-nowrap shrink-0"
+                        >
+                          <PhoneCall className="h-4 w-4" />
+                          Dial Inbound Call
+                        </button>
+                      ) : (
+                        <>
+                          {liveActive ? (
                             <button
                               onClick={toggleLiveMicMute}
                               disabled={liveConnecting}
-                              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-medium cursor-pointer whitespace-nowrap shrink-0 ${
                                 liveMicMuted
-                                  ? 'bg-[#E6B84A] text-[#123B32] hover:bg-[#ECC563]'
+                                  ? 'bg-[#E6B84A] text-[#123B32] hover:bg-[#EDC666]'
                                   : 'border border-[#3D7A69] bg-[#1A4E41] text-white hover:bg-[#226252]'
                               }`}
                             >
                               {liveMicMuted ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
                               {liveMicMuted ? 'Unmute Mic' : 'Mute Mic'}
                             </button>
-                            <button
-                              onClick={stopLiveVoice}
-                              className="inline-flex items-center gap-2 rounded-lg bg-[#B93838] px-5 py-2.5 text-[13px] font-medium text-white hover:bg-[#9E2D2D] cursor-pointer whitespace-nowrap shrink-0"
-                            >
-                              <PhoneOff className="h-4 w-4" />
-                              End Conversation
-                            </button>
-                          </>
-                        ) : (
-                          <button
-                            onClick={() => void startLiveVoice('web_voice')}
-                            className="inline-flex items-center gap-2 rounded-lg bg-[#16845B] px-5 py-2.5 text-[13px] font-medium text-white hover:bg-[#1A996A] cursor-pointer whitespace-nowrap shrink-0"
-                          >
-                            <Mic className="h-4 w-4" />
-                            Start Live Conversation
-                          </button>
-                        )
-                      ) : (
-                        <button
-                          onClick={toggleVoiceRecording}
-                          disabled={voiceState === 'processing'}
-                          className={`inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                            voiceState === 'listening'
-                              ? 'bg-[#B93838] text-white hover:bg-[#9E2D2D]'
-                              : voiceState === 'speaking'
-                                ? 'bg-[#E6B84A] text-[#123B32] hover:bg-[#ECC563]'
-                                : 'bg-[#16845B] text-white hover:bg-[#1A996A]'
-                          }`}
-                        >
-                          {voiceState === 'listening' ? (
-                            <>
-                              <MicOff className="h-4 w-4" />
-                              Stop &amp; Transcribe
-                            </>
-                          ) : voiceState === 'speaking' ? (
-                            <>
-                              <Square className="h-3.5 w-3.5 fill-current" />
-                              Interrupt Playback
-                            </>
                           ) : (
-                            <>
-                              <Mic className="h-4 w-4" />
-                              {voiceState === 'processing' ? 'Processing…' : 'Start Speaking'}
-                            </>
-                          )}
-                        </button>
-                      )}
-                    </div>
-                    <p className="text-[12px] text-[#B8CFC5]">
-                      {liveModeEnabled
-                        ? 'Talk naturally without clicking Stop · Interrupt anytime · Live captions appear below'
-                        : ttsSourceNote ?? 'Tap to speak · Switch to text anytime below'}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            );
-          })()}
-
-          {channel === 'telephone' && (
-            <div className="relative overflow-hidden border-b border-[#1E4F43] bg-[#123B32] p-6 text-[#F7F8F5]">
-              <ParticleCanvas variant="dark" density={32} energyBoost={callActive || callRinging ? 1.65 : 0.8} />
-              <div className="relative space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <p className="text-[13px] font-medium text-[#E6B84A]">
-                      {liveActive && channel === 'telephone'
-                        ? 'Live Voice Call · Two-Way Conversation'
-                        : 'Inbound Call Line · Hands-Free'}
-                    </p>
-                    <p className="mt-1 text-[14px] text-[#DDEAE4]">
-                      {callRinging || liveRinging
-                        ? 'Ringing… waiting for the call agent to pick up'
-                        : liveConnecting
-                          ? 'Connecting your call…'
-                          : callActive
-                            ? liveActive
-                              ? `Connected (${callSid}) · ${formatDuration(callDurationSec)} · Live hands-free call`
-                              : voiceState === 'listening'
-                                ? `Connected (${callSid}) · ${formatDuration(callDurationSec)} · Listening, just speak naturally`
-                                : `Connected (${callSid}) · ${formatDuration(callDurationSec)} · Hands-free call active`
-                            : 'Rings until the agent picks up, introduces itself warmly, and converses with you.'}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <button
-                      onClick={() => {
-                        if (autoSpeak) {
-                          stopRingback();
-                          stopPlayback();
-                          clearLivePlaybackQueue();
-                          setAutoSpeak(false);
-                          setVoiceState('muted');
-                        } else {
-                          ensureUnlockedTtsContext();
-                          setAutoSpeak(true);
-                          setVoiceState(liveActive ? (liveMicMuted ? 'muted' : 'listening') : 'idle');
-                        }
-                      }}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#306356] bg-[#174A3E] px-3 py-2 text-[12px] text-[#DDEAE4] hover:text-white cursor-pointer"
-                    >
-                      {autoSpeak ? <Volume2 className="h-3.5 w-3.5 text-[#E6B84A]" /> : <VolumeX className="h-3.5 w-3.5 text-[#B7C9C0]" />}
-                      {autoSpeak ? 'Speaker on' : 'Muted'}
-                    </button>
-                    {!callActive && !callRinging && !liveConnecting ? (
-                      <button
-                        onClick={() => void handleStartCall()}
-                        className="inline-flex items-center gap-2 rounded-lg bg-[#16845B] px-5 py-2.5 text-[13px] font-medium text-white hover:bg-[#1B9A6B] cursor-pointer whitespace-nowrap shrink-0"
-                      >
-                        <PhoneCall className="h-4 w-4" />
-                        Dial Inbound Call
-                      </button>
-                    ) : (
-                      <>
-                        {liveActive ? (
-                          <button
-                            onClick={toggleLiveMicMute}
-                            disabled={liveConnecting}
-                            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-[13px] font-medium cursor-pointer whitespace-nowrap shrink-0 ${
-                              liveMicMuted
-                                ? 'bg-[#E6B84A] text-[#123B32] hover:bg-[#EDC666]'
-                                : 'border border-[#3D7A69] bg-[#1A4E41] text-white hover:bg-[#226252]'
-                            }`}
-                          >
-                            {liveMicMuted ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
-                            {liveMicMuted ? 'Unmute Mic' : 'Mute Mic'}
-                          </button>
-                        ) : (
-                          callActive && (
-                            <button
-                              onClick={toggleCallMicMute}
-                              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-[13px] font-medium cursor-pointer whitespace-nowrap shrink-0 ${
-                                callMicMuted
-                                  ? 'bg-[#E6B84A] text-[#123B32] hover:bg-[#EDC666]'
-                                  : 'border border-[#3D7A69] bg-[#1A4E41] text-white hover:bg-[#226252]'
-                              }`}
-                            >
-                              {callMicMuted ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
-                              {callMicMuted ? 'Unmute Mic' : 'Mute Mic'}
-                            </button>
-                          )
-                        )}
-                        <button
-                          onClick={() => void handleEndCall()}
-                          className="inline-flex items-center gap-2 rounded-lg bg-[#B93838] px-4 py-2.5 text-[13px] font-medium text-white hover:bg-[#9E2D2D] cursor-pointer whitespace-nowrap shrink-0"
-                        >
-                          <PhoneOff className="h-4 w-4" />
-                          Hang Up
-                        </button>
-                      </>
-                    )}
-                  </div>
-                </div>
-
-                {(callActive || callRinging || liveConnecting) && (
-                  <VoiceWaveVisualizer state={callRinging || liveRinging ? 'processing' : voiceState} level={micLevel} variant="dark" />
-                )}
-
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#B8CFC5]">
-                  <span>
-                    {callActive
-                      ? 'Audio is not recorded · Keep passwords & OTPs private · Camp directions spoken aloud'
-                      : 'Independent NYSC guidance line · Rings until answered'}
-                  </span>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Transcript Stream */}
-          <div ref={transcriptScrollRef} className="flex-1 space-y-6 overflow-y-auto p-6">
-            {messages.length === 0 ? (
-              <div className="flex h-full flex-col justify-center py-6">
-                <h2 className="font-display text-[22px] font-semibold text-[#123B32]">
-                  Ask anything about public NYSC guidance
-                </h2>
-                <p className="mt-2 max-w-lg text-[14px] leading-relaxed text-[#718078]">
-                  Choose a common serving or prospective corps member question below, or type your own.
-                  Do not paste passwords, OTPs, BVN, NIN, or private portal details.
-                </p>
-                <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  {STARTER_PROMPTS.map((q) => (
-                    <button
-                      key={q}
-                      onClick={() => void sendMessage(q)}
-                      className="civic-card-hover rounded-lg border border-[#E2E8E3] bg-[#F7F8F5] px-4 py-3 text-left text-[13.5px] leading-snug text-[#202B28] hover:bg-white cursor-pointer"
-                    >
-                      {q}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              messages.map((msg) => {
-                const isUser = msg.role === 'user';
-                const isSelected = msg.id === selectedMessage?.id;
-                return (
-                  <div key={msg.id} className={`animate-fade-soft flex flex-col ${isUser ? 'items-end' : 'items-start'}`}>
-                    <div className="mb-1.5 flex items-center gap-2 text-[12px] text-[#718078]">
-                      <span className="font-medium text-[#202B28]">{isUser ? 'You' : 'Naija Corper'}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>
-                        {msg.channel === 'web_voice' ? 'Browser Voice' : msg.channel === 'telephone' ? 'Telephone' : 'Text'}
-                      </span>
-                      {!isUser && msg.outcome && msg.outcome !== 'answer' && (
-                        <>
-                          <span aria-hidden="true">·</span>
-                          <span className="font-medium text-[#946200] capitalize">{msg.outcome.replace('_', ' ')}</span>
-                        </>
-                      )}
-                    </div>
-
-                    <div
-                      onClick={() => !isUser && setSelectedMessageId(msg.id)}
-                      className={`max-w-[90%] rounded-xl px-4.5 py-3.5 ${
-                        isUser
-                          ? 'bg-[#16845B] text-white'
-                          : `border bg-[#F7F8F5] text-[#202B28] cursor-pointer transition-colors ${
-                              isSelected ? 'border-[#16845B]' : 'border-[#E2E8E3] hover:border-[#9EB5AA]'
-                            }`
-                      }`}
-                    >
-                      {isUser ? (
-                        <p className="text-[15px] leading-relaxed">{msg.content}</p>
-                      ) : (
-                        <>
-                          {msg.outcome === 'privacy_warning' && (
-                            <div className="mb-2.5 flex items-center gap-2 text-[13px] font-medium text-[#B93838]">
-                              <ShieldAlert className="h-4 w-4" />
-                              Credential safety shield triggered
-                            </div>
-                          )}
-                          <RichText content={msg.content} />
-                          {msg.navigationAction?.route === 'directions' && (
-                            <div className="mt-3.5">
+                            callActive && (
                               <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  onNavigateToDirectionsRef.current?.({
-                                    campId: msg.navigationAction?.campId,
-                                    originQuery: msg.navigationAction?.originQuery,
-                                  });
-                                }}
-                                className="inline-flex items-center gap-1.5 rounded-lg bg-[#16845B] px-3.5 py-2 text-[12.5px] font-medium text-white transition-colors hover:bg-[#123B32] cursor-pointer"
+                                onClick={toggleCallMicMute}
+                                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-medium cursor-pointer whitespace-nowrap shrink-0 ${
+                                  callMicMuted
+                                    ? 'bg-[#E6B84A] text-[#123B32] hover:bg-[#EDC666]'
+                                    : 'border border-[#3D7A69] bg-[#1A4E41] text-white hover:bg-[#226252]'
+                                }`}
                               >
-                                <MapPin className="h-3.5 w-3.5" />
-                                Open Directions Map
-                                {msg.navigationAction.campState ? ` (${msg.navigationAction.campState})` : ''}
+                                {callMicMuted ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+                                {callMicMuted ? 'Unmute Mic' : 'Mute Mic'}
                               </button>
-                            </div>
+                            )
                           )}
-                          {msg.citations && msg.citations.length > 0 && (
-                            <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#E2E8E3] pt-2.5 text-[12px] text-[#718078]">
-                              <span className="font-medium text-[#16845B]">
-                                {msg.citations.length} source{msg.citations.length > 1 ? 's' : ''} cited
-                              </span>
-                              <span aria-hidden="true">·</span>
-                              <span className="font-mono tabular-nums">
-                                {msg.trace?.latencyMetrics.totalMs ?? 0}ms
-                              </span>
-                            </div>
-                          )}
+                          <button
+                            onClick={() => void handleEndCall()}
+                            className="inline-flex items-center gap-2 rounded-xl bg-[#B93838] px-4 py-2.5 text-[13px] font-medium text-white hover:bg-[#9E2D2D] cursor-pointer whitespace-nowrap shrink-0"
+                          >
+                            <PhoneOff className="h-4 w-4" />
+                            Hang Up
+                          </button>
                         </>
                       )}
                     </div>
-
-                    {!isUser &&
-                      msg.followUpSuggestions &&
-                      msg.followUpSuggestions.length > 0 &&
-                      msg.id === messages[messages.length - 1]?.id && (
-                        <div className="mt-3 flex flex-wrap gap-2">
-                          {msg.followUpSuggestions.map((s) => (
-                            <button
-                              key={s}
-                              onClick={() => void sendMessage(s)}
-                              className="rounded-lg border border-[#E2E8E3] bg-white px-3 py-1.5 text-[12.5px] text-[#202B28] transition-colors hover:border-[#16845B] hover:text-[#16845B] cursor-pointer"
-                            >
-                              {s}
-                            </button>
-                          ))}
-                        </div>
-                      )}
                   </div>
-                );
-              })
-            )}
 
-            {loading && (
-              <div className="flex flex-col items-start">
-                <p className="mb-1.5 text-[12px] text-[#718078]">Retrieving evidence &amp; composing answer…</p>
-                <div className="relative h-2 w-48 overflow-hidden rounded-full bg-[#EAF3EE]">
-                  <div className="animate-sweep h-full w-20 rounded-full bg-[#16845B]" />
+                  {(callActive || callRinging || liveConnecting) && (
+                    <VoiceWaveVisualizer state={callRinging || liveRinging ? 'processing' : voiceState} level={micLevel} variant="dark" />
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#B8CFC5]">
+                    <span>
+                      {callActive
+                        ? 'Audio is not recorded · Keep passwords & OTPs private · Camp directions spoken aloud'
+                        : 'Independent NYSC guidance line · Rings until answered'}
+                    </span>
+                  </div>
                 </div>
               </div>
             )}
 
-            {conflictBanner && (
-              <div className="flex items-start gap-2.5 rounded-lg border border-[#E8D09A] bg-[#FCF7EC] px-4 py-3 text-[13px] text-[#946200]">
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#946200]" />
-                <span>{conflictBanner}</span>
-              </div>
-            )}
+            {/* Transcript Stream */}
+            <div ref={transcriptScrollRef} className="flex-1 space-y-6 overflow-y-auto p-6 sm:p-8">
+              {messages.length === 0 ? (
+                <div className="flex h-full flex-col justify-center py-4">
+                  <h2 className="font-display text-[clamp(1.45rem,2.4vw,1.9rem)] font-bold tracking-[-0.025em] text-[#123B32]">
+                    Ask anything about public NYSC guidance
+                  </h2>
+                  <p className="mt-2 max-w-lg text-[14.5px] leading-relaxed text-[#62756C]">
+                    Pick a starter prompt below or type your own question. For your safety, never paste
+                    passwords, OTPs, BVN, NIN, or private portal credentials.
+                  </p>
+                  <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {STARTER_PROMPTS.map((q, idx) => (
+                      <button
+                        key={q}
+                        onClick={() => void sendMessage(q)}
+                        className="naija-surface-soft group rounded-2xl border border-[#E6EEE9] p-4.5 text-left cursor-pointer"
+                      >
+                        <span className="font-mono text-[11.5px] font-semibold text-[#16845B] tabular-nums">
+                          {String(idx + 1).padStart(2, '0')}.
+                        </span>
+                        <p className="mt-1.5 font-display text-[14px] font-semibold leading-snug text-[#123B32] group-hover:text-[#0F4C36]">
+                          {q}
+                        </p>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                messages.map((msg) => {
+                  const isUser = msg.role === 'user';
+                  const isSelected = msg.id === selectedMessage?.id;
+                  return (
+                    <div key={msg.id} className={`animate-fade-soft flex flex-col ${isUser ? 'items-end' : 'items-start'}`}>
+                      <div className="mb-1.5 flex items-center gap-2 text-[12px] text-[#718078]">
+                        <span className="font-semibold text-[#123B32]">{isUser ? 'You' : 'Naija Corper'}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>
+                          {msg.channel === 'web_voice' ? 'Browser Voice' : msg.channel === 'telephone' ? 'Telephone' : 'Text'}
+                        </span>
+                        {!isUser && msg.outcome && msg.outcome !== 'answer' && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="font-medium text-[#946200] capitalize">{msg.outcome.replace('_', ' ')}</span>
+                          </>
+                        )}
+                      </div>
 
-            {errorMsg && (
-              <div className="rounded-lg border border-[#E4BEBE] bg-[#FDF3F3] px-4 py-3 text-[13px] text-[#B93838]">
-                {errorMsg}
-              </div>
-            )}
-          </div>
+                      <div
+                        onClick={() => !isUser && setSelectedMessageId(msg.id)}
+                        className={`max-w-[90%] rounded-2xl px-5 py-4 ${
+                          isUser
+                            ? 'bg-[#123B32] text-white shadow-sm'
+                            : `border bg-[#F5F9F6] text-[#202B28] cursor-pointer transition-all duration-200 ${
+                                isSelected ? 'border-[#16845B] bg-white shadow-[0_14px_30px_-20px_rgba(18,59,50,0.22)]' : 'border-[#E2ECE6] hover:border-[#A8C4B6]'
+                              }`
+                        }`}
+                      >
+                        {isUser ? (
+                          <p className="text-[15px] leading-relaxed">{msg.content}</p>
+                        ) : (
+                          <>
+                            {msg.outcome === 'privacy_warning' && (
+                              <div className="mb-2.5 flex items-center gap-2 text-[13px] font-semibold text-[#B93838]">
+                                <ShieldAlert className="h-4 w-4" />
+                                Credential safety shield triggered
+                              </div>
+                            )}
+                            <RichText content={msg.content} />
+                            {msg.navigationAction?.route === 'directions' && (
+                              <div className="mt-4">
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    onNavigateToDirectionsRef.current?.({
+                                      campId: msg.navigationAction?.campId,
+                                      originQuery: msg.navigationAction?.originQuery,
+                                    });
+                                  }}
+                                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#16845B] px-4 py-2 text-[12.5px] font-medium text-white transition-colors hover:bg-[#123B32] cursor-pointer"
+                                >
+                                  <MapPin className="h-3.5 w-3.5" />
+                                  Open Directions Map
+                                  {msg.navigationAction.campState ? ` (${msg.navigationAction.campState})` : ''}
+                                </button>
+                              </div>
+                            )}
+                            {msg.citations && msg.citations.length > 0 && (
+                              <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#E2E8E3] pt-2.5 text-[12px] text-[#718078]">
+                                <span className="font-semibold text-[#16845B]">
+                                  {msg.citations.length} source{msg.citations.length > 1 ? 's' : ''} cited
+                                </span>
+                                <span aria-hidden="true">·</span>
+                                <span className="font-mono tabular-nums">
+                                  {msg.trace?.latencyMetrics.totalMs ?? 0}ms
+                                </span>
+                              </div>
+                            )}
+                          </>
+                        )}
+                      </div>
 
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              void sendMessage(draft);
-            }}
-            className="border-t border-[#E2E8E3] bg-[#F7F8F5] p-4"
-          >
-            <div className="flex items-end gap-2.5">
-              <textarea
-                rows={1}
-                value={draft}
-                onChange={(e) => setDraft(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && !e.shiftKey) {
-                    e.preventDefault();
-                    void sendMessage(draft);
-                  }
-                }}
-                placeholder={
-                  channel === 'telephone'
-                    ? callActive
-                      ? 'Type or speak what the caller asks…'
-                      : 'Dial the inbound test call first, or type a question directly…'
-                    : 'Ask about NYSC clearance, camp, CDS, PPA, relocation, leave, or certificates…'
-                }
-                className="flex-1 resize-none rounded-lg border border-[#E2E8E3] bg-white px-4 py-2.5 text-[14.5px] text-[#202B28] placeholder:text-[#718078] focus:border-[#16845B] focus:outline-none"
-              />
-              <button
-                type="submit"
-                disabled={loading || !draft.trim()}
-                aria-label="Send question"
-                className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-lg bg-[#16845B] text-white transition-colors hover:bg-[#123B32] disabled:opacity-40 cursor-pointer"
-              >
-                <ArrowUp className="h-4.5 w-4.5" />
-              </button>
+                      {!isUser &&
+                        msg.followUpSuggestions &&
+                        msg.followUpSuggestions.length > 0 &&
+                        msg.id === messages[messages.length - 1]?.id && (
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            {msg.followUpSuggestions.map((s) => (
+                              <button
+                                key={s}
+                                onClick={() => void sendMessage(s)}
+                                className="rounded-xl border border-[#DCE7E0] bg-white px-3.5 py-1.5 text-[12.5px] font-medium text-[#123B32] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#16845B] hover:text-[#16845B] cursor-pointer"
+                              >
+                                {s}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                    </div>
+                  );
+                })
+              )}
+
+              {loading && (
+                <div className="flex flex-col items-start">
+                  <p className="mb-1.5 text-[12px] text-[#62756C]">Retrieving evidence &amp; composing answer…</p>
+                  <div className="relative h-2 w-48 overflow-hidden rounded-full bg-[#EAF3EE]">
+                    <div className="animate-sweep h-full w-20 rounded-full bg-[#16845B]" />
+                  </div>
+                </div>
+              )}
+
+              {conflictBanner && (
+                <div className="flex items-start gap-2.5 rounded-2xl border border-[#E8D09A] bg-[#FCF7EC] px-4 py-3 text-[13px] text-[#946200]">
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#946200]" />
+                  <span>{conflictBanner}</span>
+                </div>
+              )}
+
+              {errorMsg && (
+                <div className="rounded-2xl border border-[#E4BEBE] bg-[#FDF3F3] px-4 py-3 text-[13px] text-[#B93838]">
+                  {errorMsg}
+                </div>
+              )}
             </div>
-          </form>
-        </div>
 
-        {/* Right: Clean Public Sources & Evidence */}
-        <aside className="flex flex-col overflow-hidden rounded-xl border border-[#E2E8E3] bg-white lg:col-span-5">
-          <div className="flex items-center justify-between border-b border-[#E2E8E3] px-5 py-3.5">
-            <h2 className="text-[13px] font-semibold text-[#123B32]">
-              Sources &amp; Evidence ({citations.length})
-            </h2>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void sendMessage(draft);
+              }}
+              className="border-t border-[#E4ECE7] bg-[#F5F9F6] p-4 sm:p-5"
+            >
+              <div className="flex items-end gap-3">
+                <textarea
+                  rows={1}
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                      e.preventDefault();
+                      void sendMessage(draft);
+                    }
+                  }}
+                  placeholder={
+                    channel === 'telephone'
+                      ? callActive
+                        ? 'Type or speak what the caller asks…'
+                        : 'Dial the inbound test call first, or type a question directly…'
+                      : 'Ask about NYSC clearance, camp, CDS, PPA, relocation, leave, or certificates…'
+                  }
+                  className="flex-1 resize-none rounded-2xl border border-[#D4E2DA] bg-white px-4 py-3 text-[14.5px] text-[#202B28] placeholder:text-[#718078] focus:border-[#16845B] focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={loading || !draft.trim()}
+                  aria-label="Send question"
+                  className="inline-flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-2xl bg-[#123B32] text-white transition-all duration-200 hover:bg-[#16845B] active:scale-[0.97] disabled:opacity-40 cursor-pointer"
+                >
+                  <ArrowUp className="h-4.5 w-4.5" />
+                </button>
+              </div>
+            </form>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-5">
-            {citations.length === 0 ? (
-              <div className="py-10 text-center">
-                <FileText className="mx-auto h-6 w-6 text-[#96A59D]" />
-                <p className="mt-3 text-[14px] font-medium text-[#202B28]">No sources selected yet</p>
-                <p className="mx-auto mt-1 max-w-xs text-[13px] leading-relaxed text-[#718078]">
-                  Ask a policy or procedure question to inspect the exact supporting passages, source
-                  freshness status, and official links.
-                </p>
-              </div>
-            ) : (
-              <div className="space-y-5 divide-y divide-[#E2E8E3]">
-                {citations.map((c, idx) => (
-                  <div key={`${c.documentId}-${idx}`} className={idx > 0 ? 'pt-5' : ''}>
-                    <div className="flex items-start justify-between gap-3">
-                      <h3 className="text-[14.5px] font-semibold leading-snug text-[#123B32]">{c.title}</h3>
-                      <span className="shrink-0 font-mono text-[11.5px] tabular-nums text-[#718078]">
-                        {c.status}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-[12.5px] text-[#718078]">
-                      {c.issuingOrganisation}
-                      <span className="mx-1.5" aria-hidden="true">·</span>
-                      {c.sectionHeading}
-                    </p>
-                    <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#2F3E3A]">{c.excerpt}</p>
-                    <a
-                      href={c.sourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2.5 inline-flex items-center gap-1 text-[12.5px] font-medium text-[#16845B] hover:underline"
+          {/* Right: Clean Floating Evidence Rail */}
+          <aside className="naija-panel-elevated animate-rise-delay-2 flex flex-col overflow-hidden rounded-3xl border border-[#DCE7E0] bg-gradient-to-b from-[#F5FAF7] via-white to-white lg:col-span-4">
+            <div className="border-b border-[#E4ECE7] px-6 py-4.5">
+              <p className="text-[11.5px] font-medium text-[#62756C]">Verification Rail</p>
+              <h2 className="font-display text-[17px] font-bold text-[#123B32]">
+                Sources &amp; Evidence ({citations.length})
+              </h2>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-5 sm:p-6">
+              {citations.length === 0 ? (
+                <div className="flex h-full flex-col items-center justify-center py-12 text-center">
+                  <div className="animate-float-slow flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF3EE] text-[#16845B]">
+                    <FileText className="h-5 w-5" />
+                  </div>
+                  <p className="mt-4 font-display text-[16px] font-bold text-[#123B32]">No sources selected yet</p>
+                  <p className="mx-auto mt-1.5 max-w-xs text-[13px] leading-relaxed text-[#62756C]">
+                    Ask a procedure or policy question to inspect exact supporting passages, freshness status, and official links.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {citations.map((c, idx) => (
+                    <div
+                      key={`${c.documentId}-${idx}`}
+                      className="naija-card-motion rounded-2xl border border-[#E2ECE6] bg-white p-4.5"
                     >
-                      Verify on {new URL(c.sourceUrl).hostname}
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  </div>
-                ))}
-
-                {retrievedChunks.length > 0 && (
-                  <div className="pt-5">
-                    <p className="text-[12px] font-medium text-[#718078]">Matched sections</p>
-                    <div className="mt-2.5 space-y-2">
-                      {retrievedChunks.map((rc) => (
-                        <div
-                          key={rc.chunk.id}
-                          className="flex items-center justify-between text-[12px] text-[#2F3E3A]"
-                        >
-                          <span className="truncate pr-3">{rc.chunk.sectionHeading}</span>
-                          <span className="shrink-0 font-mono tabular-nums text-[#16845B]">
-                            {Math.min(99, Math.max(10, Math.round(rc.score * 100)))}% match
-                          </span>
-                        </div>
-                      ))}
+                      <div className="flex items-start justify-between gap-3">
+                        <h3 className="font-display text-[14.5px] font-bold leading-snug text-[#123B32]">{c.title}</h3>
+                      </div>
+                      <p className="mt-1 text-[12px] text-[#718078]">
+                        {c.issuingOrganisation}
+                        <span className="mx-1.5" aria-hidden="true">·</span>
+                        {c.sectionHeading}
+                        <span className="mx-1.5" aria-hidden="true">·</span>
+                        <span className="capitalize text-[#16845B]">{c.status}</span>
+                      </p>
+                      <p className="mt-2.5 text-[13px] leading-relaxed text-[#35463C]">{c.excerpt}</p>
+                      <a
+                        href={c.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-3 inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#16845B] hover:underline"
+                      >
+                        Verify on {new URL(c.sourceUrl).hostname}
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
                     </div>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
+                  ))}
 
-          <div className="border-t border-[#E2E8E3] bg-[#F7F8F5] px-5 py-3 text-[11.5px] leading-relaxed text-[#718078]">
-            Independent project, not endorsed by or connected to NYSC portals.
-          </div>
-        </aside>
+                  {retrievedChunks.length > 0 && (
+                    <div className="rounded-2xl bg-[#F2F7F4] p-4">
+                      <p className="text-[12px] font-semibold text-[#123B32]">Matched sections</p>
+                      <div className="mt-2.5 space-y-2">
+                        {retrievedChunks.map((rc) => (
+                          <div
+                            key={rc.chunk.id}
+                            className="flex items-center justify-between text-[12px] text-[#35463C]"
+                          >
+                            <span className="truncate pr-3">{rc.chunk.sectionHeading}</span>
+                            <span className="shrink-0 font-mono font-medium tabular-nums text-[#16845B]">
+                              {Math.min(99, Math.max(10, Math.round(rc.score * 100)))}%
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div className="border-t border-[#E4ECE7] bg-[#F5F9F6] px-6 py-3.5 text-[11.5px] leading-relaxed text-[#62756C]">
+              Independent project, not endorsed by or connected to NYSC portals.
+            </div>
+          </aside>
+        </div>
       </div>
     </div>
   );

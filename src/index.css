@@ -47,11 +47,82 @@
     linear-gradient(180deg, #f3faf6 0%, #f7f8f5 100%);
 }
 
-/* Subtle emerald highlight card matching modern bento layout */
+/* Distinct subtle aurora header washes for inner pages (same DNA, varied mood) */
+.naija-aurora-mint {
+  background:
+    radial-gradient(58% 72% at 82% 28%, rgba(22, 132, 91, 0.2) 0%, rgba(22, 132, 91, 0.05) 52%, transparent 78%),
+    radial-gradient(40% 60% at 14% 72%, rgba(230, 184, 74, 0.12) 0%, transparent 72%),
+    linear-gradient(180deg, #eff8f3 0%, #f7f8f5 100%);
+}
+
+.naija-aurora-sage {
+  background:
+    radial-gradient(52% 68% at 18% 22%, rgba(22, 132, 91, 0.15) 0%, transparent 72%),
+    radial-gradient(46% 64% at 86% 68%, rgba(18, 59, 50, 0.1) 0%, transparent 76%),
+    linear-gradient(180deg, #f2f8f5 0%, #f7f8f5 100%);
+}
+
+.naija-aurora-warm {
+  background:
+    radial-gradient(55% 70% at 76% 24%, rgba(230, 184, 74, 0.16) 0%, rgba(230, 184, 74, 0.03) 54%, transparent 78%),
+    radial-gradient(48% 65% at 18% 36%, rgba(22, 132, 91, 0.15) 0%, transparent 72%),
+    linear-gradient(180deg, #f5f9f4 0%, #f7f8f5 100%);
+}
+
+.naija-aurora-slate {
+  background:
+    radial-gradient(56% 74% at 24% 30%, rgba(18, 59, 50, 0.13) 0%, transparent 72%),
+    radial-gradient(48% 66% at 84% 26%, rgba(22, 132, 91, 0.17) 0%, transparent 74%),
+    linear-gradient(180deg, #f1f7f4 0%, #f7f8f5 100%);
+}
+
+.naija-aurora-trust {
+  background:
+    radial-gradient(50% 66% at 50% 18%, rgba(22, 132, 91, 0.19) 0%, rgba(22, 132, 91, 0.04) 52%, transparent 76%),
+    radial-gradient(42% 58% at 14% 76%, rgba(230, 184, 74, 0.13) 0%, transparent 72%),
+    radial-gradient(40% 54% at 88% 72%, rgba(18, 59, 50, 0.09) 0%, transparent 70%),
+    linear-gradient(180deg, #f1faf5 0%, #f7f8f5 100%);
+}
+
+/* Subtle emerald highlight card matching modern reference bento layout */
 .naija-card-featured {
   background:
     radial-gradient(110% 90% at 50% 100%, rgba(22, 132, 91, 0.18) 0%, rgba(22, 132, 91, 0.04) 55%, rgba(255, 255, 255, 0.96) 100%),
     #ffffff;
+}
+
+/* Soft tinted fill card (reference image clean borderless feel) */
+.naija-surface-soft {
+  background: linear-gradient(180deg, #f4f8f6 0%, #eef5f1 100%);
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), background 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.naija-surface-soft:hover {
+  transform: translateY(-3px);
+  background:
+    radial-gradient(110% 90% at 50% 100%, rgba(22, 132, 91, 0.12) 0%, rgba(255, 255, 255, 0.96) 72%),
+    #ffffff;
+  box-shadow: 0 20px 44px -26px rgba(18, 59, 50, 0.25);
+}
+
+/* Crisp elevated workspace shell */
+.naija-panel-elevated {
+  box-shadow: 0 24px 60px -36px rgba(18, 59, 50, 0.22);
+}
+
+/* Smooth GPU-composited card hover motion */
+.naija-card-motion {
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.naija-card-motion:hover {
+  transform: translateY(-4px);
+  border-color: #a9c6b8;
+  box-shadow: 0 22px 46px -26px rgba(18, 59, 50, 0.26);
 }
 
 @keyframes riseIn {
@@ -92,6 +163,15 @@
   }
 }
 
+@keyframes ambientDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, -12px, 0) scale(1.04);
+  }
+}
+
 @keyframes drawRoute {
   from {
     stroke-dashoffset: 220;
@@ -120,19 +200,23 @@
 }
 
 .animate-rise-in {
-  animation: riseIn 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: riseIn 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-rise-delay-1 {
-  animation: riseIn 650ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
+  animation: riseIn 620ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
 }
 
 .animate-rise-delay-2 {
-  animation: riseIn 700ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+  animation: riseIn 660ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
 }
 
 .animate-rise-delay-3 {
-  animation: riseIn 750ms cubic-bezier(0.16, 1, 0.3, 1) 210ms both;
+  animation: riseIn 700ms cubic-bezier(0.16, 1, 0.3, 1) 210ms both;
+}
+
+.animate-rise-delay-4 {
+  animation: riseIn 720ms cubic-bezier(0.16, 1, 0.3, 1) 280ms both;
 }
 
 .animate-fade-soft {
@@ -151,6 +235,10 @@
   animation: gentleFloat 6.2s ease-in-out 1.2s infinite;
 }
 
+.animate-ambient-drift {
+  animation: ambientDrift 12s ease-in-out infinite;
+}
+
 .animate-draw-route {
   stroke-dasharray: 220;
   animation: drawRoute 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -167,7 +255,7 @@
 }
 
 .civic-card-hover {
-  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 220ms ease, background-color 200ms ease;
 }
 
 .civic-card-hover:hover {
@@ -206,22 +294,55 @@
   animation: modalPop 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Leaflet map tile & control polish */
+.leaflet-container {
+  background-color: #eaf2ed;
+  font-family: var(--font-sans);
+}
+
+.leaflet-container img.leaflet-tile,
+.leaflet-container .leaflet-tile-pane img {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid rgba(220, 231, 224, 0.95) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow: 0 10px 26px -14px rgba(18, 59, 50, 0.35) !important;
+}
+
+.leaflet-control-zoom a {
+  color: #123b32 !important;
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-color: #e6ece8 !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #eaf3ee !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-rise-in,
   .animate-rise-delay-1,
   .animate-rise-delay-2,
   .animate-rise-delay-3,
+  .animate-rise-delay-4,
   .animate-fade-soft,
   .animate-modal-pop,
   .animate-sweep,
   .animate-float-slow,
   .animate-float-delayed,
+  .animate-ambient-drift,
   .animate-draw-route,
   .animate-eq-bar,
   .animate-scene-progress {
     animation: none !important;
   }
-  .civic-card-hover:hover {
+  .civic-card-hover:hover,
+  .naija-card-motion:hover,
+  .naija-surface-soft:hover {
     transform: none;
   }
   html {

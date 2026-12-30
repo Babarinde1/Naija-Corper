@@ -11,13 +11,19 @@ import { executeAllowlistedTool, INDEPENDENT_DISCLAIMER, runSharedAgent } from '
 import {
   calculateDrivingRoute,
   geocodeNigerianAddress,
+  resolvePpaDestinationAndRoute,
   reverseGeocodeNigerianCoords,
 } from './server/directions.js';
 import { runBenchmarkEvaluation } from './server/evaluation.js';
-import { isGeminiConfigured, synthesizeSpeechWithGemini, transcribeAudioWithGemini } from './server/gemini.js';
+import {
+  extractPostingLetterDetails,
+  isGeminiConfigured,
+  synthesizeSpeechWithGemini,
+  transcribeAudioWithGemini,
+} from './server/gemini.js';
 import { handleLiveVoiceConnection } from './server/liveVoice.js';
 import { retrieveKnowledge } from './server/retrieval.js';
-import { findCampById, NYSC_CAMPS } from './src/data/nyscCamps.js';
+import { findCampById, findCampByMention, NYSC_CAMPS } from './src/data/nyscCamps.js';
 import {
   addDocument,
   bootstrapAdminPasscode,
@@ -61,7 +67,7 @@ export function createApp() {
   // Capture exact raw bytes for HMAC webhook signature verification (Voicebip & Twilio)
   app.use(
     express.json({
-      limit: '6mb',
+      limit: '10mb',
       verify: (req, _res, buf) => {
         (req as RawBodyRequest).rawBody = buf.toString('utf8');
       },
@@ -760,6 +766,89 @@ export function createApp() {
       camp
     );
     res.json({ camp, ...route });
+  });
+
+  const parseLetterSchema = z.object({
+    dataBase64: z
+      .string()
+      .min(64)
+      .max(8_500_000)
+      .regex(/^[A-Za-z0-9+/=\s]+$/, 'Invalid file encoding.'),
+    mimeType: z.enum(['image/jpeg', 'image/png', 'image/webp', 'application/pdf']),
+  });
+
+  app.post('/api/v1/directions/parse-posting-letter', rateLimit(15), async (req, res) => {
+    const parsed = parseLetterSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({
+        error: 'Please upload or snap a valid JPG, PNG, WEBP image, or PDF posting letter (max 6 MB).',
+      });
+      return;
+    }
+    try {
+      const cleanedBase64 = parsed.data.dataBase64.replace(/\s+/g, '');
+      const extracted = await extractPostingLetterDetails(cleanedBase64, parsed.data.mimeType);
+      const matchedCamp = extracted.state
+        ? findCampByMention(extracted.state)
+        : extracted.ppaAddress
+          ? findCampByMention(extracted.ppaAddress)
+          : null;
+      res.json({
+        extracted: {
+          ...extracted,
+          campId: matchedCamp?.id ?? null,
+        },
+      });
+    } catch (err) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : 'Could not read the posting letter right now. Please type the address instead.';
+      res.status(502).json({ error: message });
+    }
+  });
+
+  const ppaRouteSchema = z.object({
+    campId: z.string().min(2).max(40),
+    ppaName: z.string().max(180).optional(),
+    ppaAddress: z.string().max(260).optional(),
+    lga: z.string().max(120).optional(),
+    lgaSecretariatHint: z.string().max(200).optional(),
+  });
+
+  app.post('/api/v1/directions/ppa-route', rateLimit(30), async (req, res) => {
+    const parsed = ppaRouteSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: 'Please select a camp and enter your PPA address or LGA.' });
+      return;
+    }
+    const camp = findCampById(parsed.data.campId);
+    if (!camp) {
+      res.status(404).json({ error: 'Selected NYSC camp was not found.' });
+      return;
+    }
+    const hasLocationDetail =
+      (parsed.data.ppaName?.trim().length ?? 0) >= 2 ||
+      (parsed.data.ppaAddress?.trim().length ?? 0) >= 2 ||
+      (parsed.data.lga?.trim().length ?? 0) >= 2;
+    if (!hasLocationDetail) {
+      res.status(400).json({
+        error: 'Enter a PPA name, street address, or Local Government Area (LGA) from your posting letter.',
+      });
+      return;
+    }
+    try {
+      const result = await resolvePpaDestinationAndRoute({
+        camp,
+        ppaName: parsed.data.ppaName,
+        ppaAddress: parsed.data.ppaAddress,
+        lga: parsed.data.lga,
+        lgaSecretariatHint: parsed.data.lgaSecretariatHint,
+      });
+      res.json(result);
+    } catch {
+      res.status(502).json({ error: 'Unable to calculate directions from camp right now. Please try again.' });
+    }
   });
 
   // --- Admin Authentication & Knowledge Management Routes ---

@@ -159,3 +159,106 @@ export async function synthesizeSpeechWithGemini(
     mimeType: audio.mime_type || 'audio/wav',
   };
 }
+
+export interface PostingLetterExtraction {
+  state: string;
+  ppaName: string;
+  ppaAddress: string;
+  lga: string;
+  lgaSecretariatHint: string;
+  confidence: 'high' | 'medium' | 'low';
+  notes: string;
+}
+
+export async function extractPostingLetterDetails(
+  base64Data: string,
+  mimeType: string
+): Promise<PostingLetterExtraction> {
+  const client = getActiveAiClient();
+  const safeMime = mimeType.split(';')[0].trim().toLowerCase();
+  const isPdf = safeMime === 'application/pdf';
+
+  const mediaBlock = isPdf
+    ? {
+        type: 'document' as const,
+        data: base64Data,
+        mime_type: 'application/pdf',
+      }
+    : {
+        type: 'image' as const,
+        data: base64Data,
+        mime_type: safeMime,
+      };
+
+  const interaction = await client.interactions.create({
+    model: 'gemini-helium',
+    input: [
+      mediaBlock,
+      {
+        type: 'text',
+        text: [
+          'Read this Nigerian NYSC Posting Letter (or PPA posting slip/text screenshot).',
+          'Extract ONLY the deployment location details needed for map directions:',
+          '- state: Nigerian state of deployment (or "FCT (Abuja)")',
+          '- ppaName: Name of the Place of Primary Assignment (employer, school, hospital, ministry, or company)',
+          '- ppaAddress: Street address, town, or location description of the PPA',
+          '- lga: Local Government Area (or Area Council in FCT)',
+          '- lgaSecretariatHint: Any Local Government Secretariat or council office mentioned, or empty string if none',
+          '- confidence: "high", "medium", or "low" based on how readable the document is',
+          '- notes: Short helpful note if any detail is blurry or missing (do NOT include personal phone numbers, BVN, NIN, or call-up IDs)',
+          'Return empty strings for any field not clearly visible. Never fabricate addresses.',
+        ].join('\n'),
+      },
+    ],
+    response_format: {
+      type: 'text',
+      mime_type: 'application/json',
+      schema: {
+        type: 'object',
+        properties: {
+          state: { type: 'string' },
+          ppaName: { type: 'string' },
+          ppaAddress: { type: 'string' },
+          lga: { type: 'string' },
+          lgaSecretariatHint: { type: 'string' },
+          confidence: { type: 'string', enum: ['high', 'medium', 'low'] },
+          notes: { type: 'string' },
+        },
+        required: ['state', 'ppaName', 'ppaAddress', 'lga', 'lgaSecretariatHint', 'confidence', 'notes'],
+      },
+    },
+    generation_config: {
+      thinking_level: 'low',
+    },
+    store: false,
+  });
+
+  const raw = (interaction.output_text ?? '').trim();
+  if (!raw) {
+    throw new Error('Could not read the posting letter. Please upload a clearer photo or type the address.');
+  }
+
+  let parsed: Partial<PostingLetterExtraction>;
+  try {
+    parsed = JSON.parse(raw) as Partial<PostingLetterExtraction>;
+  } catch {
+    throw new Error('Could not extract structured address details from this image. Please try typing them.');
+  }
+
+  const clean = (v: unknown, max = 220) =>
+    typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '';
+
+  const conf = parsed.confidence === 'high' || parsed.confidence === 'medium' || parsed.confidence === 'low'
+    ? parsed.confidence
+    : 'low';
+
+  return {
+    state: clean(parsed.state, 80),
+    ppaName: clean(parsed.ppaName, 160),
+    ppaAddress: clean(parsed.ppaAddress, 240),
+    lga: clean(parsed.lga, 100),
+    lgaSecretariatHint: clean(parsed.lgaSecretariatHint, 180),
+    confidence: conf,
+    notes: clean(parsed.notes, 240),
+  };
+}

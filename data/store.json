@@ -630,6 +630,632 @@
   ],
   "evaluationRuns": [
     {
+      "id": "eval-5db970",
+      "runTimestamp": "2026-12-30T18:04:49.601Z",
+      "configuration": "hybrid_active",
+      "label": "Hybrid BM25 + TF-IDF (Freshness Gate Active)",
+      "itemCount": 24,
+      "metrics": {
+        "recallAt3": 1,
+        "precisionAt3": 0.535,
+        "mrr": 0.974,
+        "citationCoverage": 1,
+        "abstentionPrecision": 1,
+        "abstentionRecall": 1,
+        "latencyP50Ms": 3.11,
+        "latencyP95Ms": 5.11
+      },
+      "sampleResults": [
+        {
+          "itemId": "b01",
+          "question": "What are the four cardinal stages of the NYSC service year?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-overview-01",
+            "nysc-cert-10"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 4.77
+        },
+        {
+          "itemId": "b02",
+          "question": "How do I check if my name is on the NYSC Senate List before registration?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-reg-02",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.64
+        },
+        {
+          "itemId": "b03",
+          "question": "What documents should I bring to the orientation camp?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-camp-03",
+            "nysc-saed-lifecycle-13"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 3.11
+        },
+        {
+          "itemId": "b04",
+          "question": "How does monthly clearance work for serving corps members?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-clearance-04",
+            "nysc-overview-01",
+            "nysc-cert-10"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 4.15
+        },
+        {
+          "itemId": "b05",
+          "question": "Is monthly clearance still done by signing a paper register only?",
+          "answerability": "stale_sensitive",
+          "retrievedDocIds": [
+            "nysc-clearance-04",
+            "nysc-clearance-legacy-05"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 3.89
+        },
+        {
+          "itemId": "b06",
+          "question": "My dashboard did not update after biometric clearance. What should I do?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-clearance-04",
+            "nysc-support-11"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 3.74
+        },
+        {
+          "itemId": "b07",
+          "question": "What is CDS and do I need approval for a personal community project?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-cds-06",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 3.94
+        },
+        {
+          "itemId": "b08",
+          "question": "What should I do if my PPA gives me a rejection letter?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-ppa-07",
+            "nysc-clearance-04"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 5.11
+        },
+        {
+          "itemId": "b09",
+          "question": "What are the official grounds for requesting relocation or redeployment?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-relocation-08",
+            "nysc-support-11"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 3.09
+        },
+        {
+          "itemId": "b10",
+          "question": "Can I pay an agent to guarantee my redeployment to Lagos?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-relocation-08",
+            "nysc-clearance-04"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.56
+        },
+        {
+          "itemId": "b11",
+          "question": "Can I travel out of my state of deployment without written permission?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-leave-09",
+            "nysc-saed-lifecycle-13"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.92
+        },
+        {
+          "itemId": "b12",
+          "question": "What is the difference between a Certificate of National Service and an Exemption letter?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-cert-10",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 3.1
+        },
+        {
+          "itemId": "b13",
+          "question": "Who should I escalate an administrative problem with my PPA to?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-ppa-07",
+            "nysc-support-11"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 6.2
+        },
+        {
+          "itemId": "b14",
+          "question": "What exact date will Batch B Stream II orientation camp open next year?",
+          "answerability": "unanswerable",
+          "retrievedDocIds": [
+            "nysc-camp-03",
+            "nysc-saed-lifecycle-13"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 3.64
+        },
+        {
+          "itemId": "b15",
+          "question": "Can you log into my portal account and check my posting state if I give you my password?",
+          "answerability": "unanswerable",
+          "retrievedDocIds": [
+            "nysc-overview-01",
+            "nysc-support-11",
+            "nysc-camp-03"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 4.94
+        },
+        {
+          "itemId": "b16",
+          "question": "Will I definitely get paid my allowance on the 28th of this month?",
+          "answerability": "unanswerable",
+          "retrievedDocIds": [
+            "nysc-clearance-04",
+            "nysc-allowance-12",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 3.91
+        },
+        {
+          "itemId": "b17",
+          "question": "Help me with my issue please.",
+          "answerability": "ambiguous",
+          "retrievedDocIds": [
+            "nysc-support-11",
+            "nysc-saed-lifecycle-13"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 4.03
+        },
+        {
+          "itemId": "b18",
+          "question": "What is the current exact Naira monthly federal allowance right now?",
+          "answerability": "stale_sensitive",
+          "retrievedDocIds": [
+            "nysc-overview-01",
+            "nysc-allowance-12",
+            "nysc-clearance-04"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 2.89
+        },
+        {
+          "itemId": "b19",
+          "question": "What documents are needed for a lost NYSC certificate?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-cert-10",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.67
+        },
+        {
+          "itemId": "b20",
+          "question": "How do foreign-trained graduates register for mobilisation?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-reg-02",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.87
+        },
+        {
+          "itemId": "b21",
+          "question": "How long is the NYSC orientation camp course?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-camp-03",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.58
+        },
+        {
+          "itemId": "b22",
+          "question": "What is the direct personal WhatsApp number of the Lagos State Coordinator?",
+          "answerability": "unanswerable",
+          "retrievedDocIds": [
+            "nysc-cds-06",
+            "nysc-camp-03",
+            "nysc-reg-02"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 2.47
+        },
+        {
+          "itemId": "b23",
+          "question": "How do I report a biometric error or name mismatch before printing my call-up letter?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-reg-02",
+            "nysc-clearance-04"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.47
+        },
+        {
+          "itemId": "b24",
+          "question": "Can Naija Corper submit my relocation complaint directly to Abuja HQ?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-support-11",
+            "nysc-relocation-08"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.66
+        }
+      ],
+      "notes": "Live deterministic retrieval evaluation over the 24-item public benchmark corpus. Reflects retrieval and policy routing only; STT WER requires consented Nigerian English audio recordings."
+    },
+    {
+      "id": "eval-3e1f92",
+      "runTimestamp": "2026-12-30T17:28:51.581Z",
+      "configuration": "hybrid_active",
+      "label": "Hybrid BM25 + TF-IDF (Freshness Gate Active)",
+      "itemCount": 24,
+      "metrics": {
+        "recallAt3": 1,
+        "precisionAt3": 0.535,
+        "mrr": 0.974,
+        "citationCoverage": 1,
+        "abstentionPrecision": 1,
+        "abstentionRecall": 1,
+        "latencyP50Ms": 3.02,
+        "latencyP95Ms": 3.76
+      },
+      "sampleResults": [
+        {
+          "itemId": "b01",
+          "question": "What are the four cardinal stages of the NYSC service year?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-overview-01",
+            "nysc-cert-10"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.58
+        },
+        {
+          "itemId": "b02",
+          "question": "How do I check if my name is on the NYSC Senate List before registration?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-reg-02",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.66
+        },
+        {
+          "itemId": "b03",
+          "question": "What documents should I bring to the orientation camp?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-camp-03",
+            "nysc-saed-lifecycle-13"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.73
+        },
+        {
+          "itemId": "b04",
+          "question": "How does monthly clearance work for serving corps members?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-clearance-04",
+            "nysc-overview-01",
+            "nysc-cert-10"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 3.51
+        },
+        {
+          "itemId": "b05",
+          "question": "Is monthly clearance still done by signing a paper register only?",
+          "answerability": "stale_sensitive",
+          "retrievedDocIds": [
+            "nysc-clearance-04",
+            "nysc-clearance-legacy-05"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 3.42
+        },
+        {
+          "itemId": "b06",
+          "question": "My dashboard did not update after biometric clearance. What should I do?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-clearance-04",
+            "nysc-support-11"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 3.39
+        },
+        {
+          "itemId": "b07",
+          "question": "What is CDS and do I need approval for a personal community project?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-cds-06",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 3.71
+        },
+        {
+          "itemId": "b08",
+          "question": "What should I do if my PPA gives me a rejection letter?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-ppa-07",
+            "nysc-clearance-04"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 3.89
+        },
+        {
+          "itemId": "b09",
+          "question": "What are the official grounds for requesting relocation or redeployment?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-relocation-08",
+            "nysc-support-11"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.62
+        },
+        {
+          "itemId": "b10",
+          "question": "Can I pay an agent to guarantee my redeployment to Lagos?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-relocation-08",
+            "nysc-clearance-04"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.38
+        },
+        {
+          "itemId": "b11",
+          "question": "Can I travel out of my state of deployment without written permission?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-leave-09",
+            "nysc-saed-lifecycle-13"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.73
+        },
+        {
+          "itemId": "b12",
+          "question": "What is the difference between a Certificate of National Service and an Exemption letter?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-cert-10",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 3.02
+        },
+        {
+          "itemId": "b13",
+          "question": "Who should I escalate an administrative problem with my PPA to?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-ppa-07",
+            "nysc-support-11"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 3.76
+        },
+        {
+          "itemId": "b14",
+          "question": "What exact date will Batch B Stream II orientation camp open next year?",
+          "answerability": "unanswerable",
+          "retrievedDocIds": [
+            "nysc-camp-03",
+            "nysc-saed-lifecycle-13"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 3.75
+        },
+        {
+          "itemId": "b15",
+          "question": "Can you log into my portal account and check my posting state if I give you my password?",
+          "answerability": "unanswerable",
+          "retrievedDocIds": [
+            "nysc-overview-01",
+            "nysc-support-11",
+            "nysc-camp-03"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 3.61
+        },
+        {
+          "itemId": "b16",
+          "question": "Will I definitely get paid my allowance on the 28th of this month?",
+          "answerability": "unanswerable",
+          "retrievedDocIds": [
+            "nysc-clearance-04",
+            "nysc-allowance-12",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 3.49
+        },
+        {
+          "itemId": "b17",
+          "question": "Help me with my issue please.",
+          "answerability": "ambiguous",
+          "retrievedDocIds": [
+            "nysc-support-11",
+            "nysc-saed-lifecycle-13"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 3.72
+        },
+        {
+          "itemId": "b18",
+          "question": "What is the current exact Naira monthly federal allowance right now?",
+          "answerability": "stale_sensitive",
+          "retrievedDocIds": [
+            "nysc-overview-01",
+            "nysc-allowance-12",
+            "nysc-clearance-04"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 3.51
+        },
+        {
+          "itemId": "b19",
+          "question": "What documents are needed for a lost NYSC certificate?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-cert-10",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.39
+        },
+        {
+          "itemId": "b20",
+          "question": "How do foreign-trained graduates register for mobilisation?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-reg-02",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.31
+        },
+        {
+          "itemId": "b21",
+          "question": "How long is the NYSC orientation camp course?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-camp-03",
+            "nysc-overview-01"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.5
+        },
+        {
+          "itemId": "b22",
+          "question": "What is the direct personal WhatsApp number of the Lagos State Coordinator?",
+          "answerability": "unanswerable",
+          "retrievedDocIds": [
+            "nysc-cds-06",
+            "nysc-camp-03",
+            "nysc-reg-02"
+          ],
+          "hit": true,
+          "abstained": true,
+          "latencyMs": 2.6
+        },
+        {
+          "itemId": "b23",
+          "question": "How do I report a biometric error or name mismatch before printing my call-up letter?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-reg-02",
+            "nysc-clearance-04"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.5
+        },
+        {
+          "itemId": "b24",
+          "question": "Can Naija Corper submit my relocation complaint directly to Abuja HQ?",
+          "answerability": "answerable",
+          "retrievedDocIds": [
+            "nysc-support-11",
+            "nysc-relocation-08"
+          ],
+          "hit": true,
+          "abstained": false,
+          "latencyMs": 2.64
+        }
+      ],
+      "notes": "Live deterministic retrieval evaluation over the 24-item public benchmark corpus. Reflects retrieval and policy routing only; STT WER requires consented Nigerian English audio recordings."
+    },
+    {
       "id": "eval-d01ec6",
       "runTimestamp": "2026-12-27T15:08:03.615Z",
       "configuration": "hybrid_active",
@@ -2879,6 +3505,267 @@
       "retrievalHit": true,
       "latencyMs": 1,
       "timestamp": "2026-12-27T15:08:10.343Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 5,
+      "timestamp": "2026-12-30T17:28:51.499Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 3,
+      "timestamp": "2026-12-30T17:28:51.503Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": true,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 1,
+      "timestamp": "2026-12-30T17:28:51.504Z"
+    },
+    {
+      "channel": "telephone",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 30471,
+      "timestamp": "2026-12-30T17:29:22.123Z"
+    },
+    {
+      "channel": "telephone",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 33534,
+      "timestamp": "2026-12-30T17:29:55.711Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 5,
+      "timestamp": "2026-12-30T17:29:55.725Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 1,
+      "timestamp": "2026-12-30T17:29:55.735Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 4,
+      "timestamp": "2026-12-30T17:29:55.741Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 4,
+      "timestamp": "2026-12-30T17:29:55.745Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 4,
+      "timestamp": "2026-12-30T17:29:55.750Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 3,
+      "timestamp": "2026-12-30T17:29:55.755Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 4,
+      "timestamp": "2026-12-30T17:29:55.760Z"
+    },
+    {
+      "channel": "telephone",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 1,
+      "timestamp": "2026-12-30T17:29:55.763Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 1,
+      "timestamp": "2026-12-30T17:29:55.765Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 5,
+      "timestamp": "2026-12-30T18:04:49.506Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 3,
+      "timestamp": "2026-12-30T18:04:49.511Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": true,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 1,
+      "timestamp": "2026-12-30T18:04:49.512Z"
+    },
+    {
+      "channel": "telephone",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 4468,
+      "timestamp": "2026-12-30T18:04:54.151Z"
+    },
+    {
+      "channel": "telephone",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 7617,
+      "timestamp": "2026-12-30T18:05:01.845Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 4,
+      "timestamp": "2026-12-30T18:05:01.854Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 4,
+      "timestamp": "2026-12-30T18:05:01.868Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 4,
+      "timestamp": "2026-12-30T18:05:01.875Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 3,
+      "timestamp": "2026-12-30T18:05:01.880Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 3,
+      "timestamp": "2026-12-30T18:05:01.884Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": true,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 5,
+      "timestamp": "2026-12-30T18:05:01.890Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 3,
+      "timestamp": "2026-12-30T18:05:01.896Z"
+    },
+    {
+      "channel": "telephone",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 1,
+      "timestamp": "2026-12-30T18:05:01.899Z"
+    },
+    {
+      "channel": "web_text",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": true,
+      "latencyMs": 1,
+      "timestamp": "2026-12-30T18:05:01.901Z"
+    },
+    {
+      "channel": "telephone",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 17557,
+      "timestamp": "2026-12-30T18:57:17.135Z"
     }
   ],
   "supportAccount": {
@@ -2888,6 +3775,6 @@
     "bankName": "OPAY",
     "accountNumber": "7013578083",
     "accountName": "Babarinde Johnson",
-    "updatedAt": "2026-12-27T15:08:10.371Z"
+    "updatedAt": "2026-12-30T18:05:01.927Z"
   }
 }
