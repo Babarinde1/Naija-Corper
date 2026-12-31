@@ -3766,6 +3766,15 @@
       "retrievalHit": false,
       "latencyMs": 17557,
       "timestamp": "2026-12-30T18:57:17.135Z"
+    },
+    {
+      "channel": "telephone",
+      "abstained": false,
+      "privacyWarning": false,
+      "hadError": false,
+      "retrievalHit": false,
+      "latencyMs": 36758,
+      "timestamp": "2026-12-31T09:22:29.074Z"
     }
   ],
   "supportAccount": {
